@@ -1,0 +1,65 @@
+{
+  "version": 1, "id": "b1", "field": "angle", "level": 1,
+  "title": "ブーメランの形",
+  "statement": "図の角アの大きさは何度ですか。",
+  "view": [-5.2, -8.8, 6.5, 0],
+  "params": { "a": { "value": 60, "min": 40, "max": 70, "step": 1, "label": "角Aの大きさ", "unit": "°" } },
+  "points": {
+    "A": { "xy": [0, 0] },
+    "X": { "xy": [10, 0] },
+    "B": { "rotate": "X", "center": "A", "deg": -120 },
+    "Ac": { "rotate": "X", "center": "A", "deg": { "add": [-120, { "param": "a" }] } },
+    "Bx": { "translate": "B", "by": [6, 0] },
+    "D": { "rotate": "Bx", "center": "B", "deg": 35 },
+    "Dx": { "translate": "D", "by": [5, 0] },
+    "Dc": { "rotate": "Dx", "center": "D", "deg": { "sub": [{ "param": "a" }, 90] } },
+    "C": { "intersect": [["A", "Ac"], ["D", "Dc"]] },
+    "E": { "intersect": [["B", "D"], ["A", "C"]] }
+  },
+  "elements": {
+    "quad": { "polygon": ["A", "B", "D", "C"], "color": "main" },
+    "t1": { "polygon": ["A", "B", "E"], "color": "accent" },
+    "t2": { "polygon": ["C", "D", "E"], "color": "sub" },
+    "line": { "polygon": ["A", "B", "D", "C"], "color": "base" },
+    "de": { "segment": ["D", "E"], "color": "sub", "dash": true },
+    "aA": { "angle": ["B", "A", "C"], "color": "base" },
+    "aB": { "angle": ["A", "B", "D"], "color": "base", "size": 1.5 },
+    "aC": { "angle": ["A", "C", "D"], "color": "base", "size": 1.3 },
+    "x": { "angle": ["B", "D", "C"], "color": "main", "text": "ア" },
+    "xv": { "angle": ["B", "D", "C"], "color": "main" },
+    "aE": { "angle": ["B", "E", "C"], "color": "accent", "size": 0.8 },
+    "nA": { "label": "A", "text": "A", "dir": "n" }, "nB": { "label": "B", "text": "B", "dir": "sw" },
+    "nC": { "label": "C", "text": "C", "dir": "se" }, "nD": { "label": "D", "text": "D", "dir": "n" },
+    "nE": { "label": "E", "text": "E", "dir": "ne" }
+  },
+  "initial": { "show": ["quad", "line", "aA", "aB", "aC", "x", "nA", "nB", "nC", "nD"] },
+  "hints": [
+    { "text": "このままでは、三角形がありません。線を1本のばして、三角形を作ってみよう。", "highlight": ["line"] },
+    { "text": "三角形の外角は、となり合わない2つの内角の和と等しくなります。", "highlight": ["line"] }
+  ],
+  "steps": [
+    { "text": "BDをのばして、ACと交わる点をEとします。この[de:補助線]で、三角形が2つできました。",
+      "show": ["de", "nE"], "highlight": ["de", "line"] },
+    { "text": "[t1:三角形ABE]に注目します。Eの外角は、角Aと角Bの和です。",
+      "formula": "60+25=85", "show": ["t1", "aE"], "hide": ["quad", "x"], "highlight": ["t1", "line", "de"] },
+    { "text": "次は[t2:三角形CDE]です。角アはDの外角なので、Eの85°と角Cの30°の和になります。",
+      "formula": "85+30=115", "show": ["t2", "xv"], "hide": ["t1"], "highlight": ["t2", "line", "de"] }
+  ],
+  "explore": {
+    "params": ["a"],
+    "readouts": [
+      { "label": "角ア", "value": { "angle": ["B", "D", "C"] }, "unit": "°" },
+      { "label": "角A+角B+角C", "value": { "add": [{ "angle": ["B", "A", "C"] }, { "angle": ["A", "B", "D"] }, { "angle": ["A", "C", "D"] }] }, "unit": "°" }
+    ]
+  },
+  "answer": {
+    "text": "115°",
+    "checks": [
+      { "value": { "angle": ["B", "D", "C"] }, "equals": 115 },
+      { "value": { "angle": ["B", "A", "C"] }, "equals": 60 },
+      { "value": { "angle": ["A", "B", "D"] }, "equals": 25 },
+      { "value": { "angle": ["A", "C", "D"] }, "equals": 30 }
+    ]
+  },
+  "point": "へこんだ角の大きさは、ほかの3つの角の和になります。線をのばして三角形を作り、外角を使おう。"
+}

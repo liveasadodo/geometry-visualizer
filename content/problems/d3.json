@@ -1,0 +1,64 @@
+{
+  "version": 1, "id": "d3", "field": "solid", "level": 2,
+  "title": "いちばん短い糸",
+  "statement": "高さ9cmの直方体の、横の長さが4cmと8cmの2つの側面を通って、点Aから点Bまで糸をかけます。糸が最も短くなる時、辺PQのどこを通りますか。Pから何cmかを答えましょう。",
+  "view": [-6.1, -4.9, 6.1, 7.2],
+  "params": {
+    "o": { "value": 0, "min": 0, "max": 1, "step": 0.01, "label": "側面を開く" },
+    "q": { "value": 3, "min": 0, "max": 9, "step": 0.5, "label": "PRの長さ", "unit": "cm" }
+  },
+  "space": {
+    "P": { "xyz": [0, 0, 0] }, "Q": { "xyz": [0, 0, 9] }, "R": { "xyz": [0, 0, { "param": "q" }] },
+    "u0": { "xyz": [-4, 0, 0] }, "u1": { "xyz": [-4, 0, 9] }, "v0": { "xyz": [8, 0, 0] }, "v1": { "xyz": [8, 0, 9] },
+    "A": { "rotateZ": "u0", "center": "P", "deg": { "mul": [-45, { "sub": [1, { "param": "o" }] }] } },
+    "A9": { "rotateZ": "u1", "center": "P", "deg": { "mul": [-45, { "sub": [1, { "param": "o" }] }] } },
+    "B0": { "rotateZ": "v0", "center": "P", "deg": { "mul": [45, { "sub": [1, { "param": "o" }] }] } },
+    "B": { "rotateZ": "v1", "center": "P", "deg": { "mul": [45, { "sub": [1, { "param": "o" }] }] } },
+    "fA": { "rotateZ": "u0", "center": "P", "deg": -45 }, "fA9": { "rotateZ": "u1", "center": "P", "deg": -45 },
+    "fB0": { "rotateZ": "v0", "center": "P", "deg": 45 }, "fB": { "rotateZ": "v1", "center": "P", "deg": 45 },
+    "K0": { "xyz": [2.8284271247461903, 8.485281374238571, 0] }, "K9": { "xyz": [2.8284271247461903, 8.485281374238571, 9] }
+  },
+  "camera": { "yaw": 0, "pitch": { "mul": [18, { "sub": [1, { "param": "o" }] }] }, "target": [2, 0, 4.5] },
+  "elements": {
+    "box": { "solid": [["fA", "P", "fB0", "K0"], ["fA9", "Q", "fB", "K9"], ["fA", "P", "Q", "fA9"], ["P", "fB0", "fB", "Q"], ["fB0", "K0", "K9", "fB"], ["K0", "fA", "fA9", "K9"]], "color": "base" },
+    "f1": { "polygon": ["A", "P", "Q", "A9"], "color": "main" },
+    "f2": { "polygon": ["P", "B0", "B", "Q"], "color": "accent" },
+    "t2": { "polygon": ["A", "B0", "B"], "color": "accent" },
+    "t1": { "polygon": ["A", "P", "R"], "color": "main" },
+    "pq": { "segment": ["P", "Q"], "color": "base" },
+    "s1": { "segment": ["A", "R"], "color": "sub" }, "s2": { "segment": ["R", "B"], "color": "sub" },
+    "r": { "dot": "R", "color": "sub" },
+    "d4": { "dimension": ["A", "P"], "value": 4, "unit": "cm" }, "d8": { "dimension": ["P", "B0"], "value": 8, "unit": "cm" },
+    "d9": { "dimension": ["B0", "B"], "value": 9, "unit": "cm" },
+    "dR": { "dimension": ["P", "R"], "value": { "param": "q" }, "unit": "cm" },
+    "nA": { "label": "A", "text": "A", "dir": "sw" }, "nB": { "label": "B", "text": "B", "dir": "ne" },
+    "nP": { "label": "P", "text": "P", "dir": "s" }, "nQ": { "label": "Q", "text": "Q", "dir": "n" }, "nR": { "label": "R", "text": "R", "dir": "nw" }
+  },
+  "initial": { "show": ["box", "s1", "s2", "r", "d4", "d8", "d9", "nA", "nB", "nP", "nQ", "nR"] },
+  "hints": [
+    { "text": "立体のままだと、[s1:糸]は折れ曲がって見えます。2つの側面を、平らに開いたらどうなるかな?", "highlight": ["s1", "s2", "r", "box"] },
+    { "text": "平らな面の上で、2つの点を結ぶ最も短い線は、どんな線かな?", "highlight": ["s1", "s2", "r"] }
+  ],
+  "steps": [
+    { "text": "[f1:4cmの側面]と[f2:8cmの側面]を、平らに開きます。これは展開図の一部です。",
+      "show": ["f1", "f2", "pq"], "hide": ["box"], "highlight": ["f1", "f2", "pq", "s1", "s2", "r"], "animate": { "o": 1 }, "seconds": 2.5 },
+    { "text": "展開図の上で糸が最も短くなるのは、AとBをまっすぐ結んだ時です。PQと交わる点をRとします。",
+      "highlight": ["s1", "s2", "r", "pq"] },
+    { "text": "[t1:小さい三角形]と[t2:大きい三角形]は相似です。横の長さの比は、4:(4+8)=1:3です。",
+      "show": ["t1", "t2"], "hide": ["f1", "f2"], "highlight": ["t1", "t2", "s1", "s2", "r"] },
+    { "text": "たての長さの比も1:3です。大きい三角形のたては9cmなので、PRはその3分の1です。",
+      "formula": "9÷3=3", "show": ["dR", "f1", "f2"], "hide": ["t2"], "highlight": ["t1", "s1", "s2", "r", "pq"] }
+  ],
+  "explore": {
+    "params": ["q", "o"],
+    "readouts": [{ "label": "糸の長さ", "value": { "add": [{ "length": ["A", "R"] }, { "length": ["R", "B"] }] }, "unit": "cm" }]
+  },
+  "answer": {
+    "text": "3cm",
+    "checks": [
+      { "value": { "length": ["P", "R"] }, "equals": 3 },
+      { "at": "end", "value": { "sub": [{ "add": [{ "length": ["A", "R"] }, { "length": ["R", "B"] }] }, { "length": ["A", "B"] }] }, "equals": 0 }
+    ]
+  },
+  "point": "立体の表面を通る最も短い線は、展開図の上でまっすぐな線になります。まず、通る面だけを開いてみよう。"
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1, "id": "b3", "field": "angle", "level": 2,
+  "title": "正方形の中の正三角形",
+  "statement": "正方形ABCDの内側に、辺BCを1辺とする正三角形EBCがあります。角AEDの大きさは何度ですか。",
+  "view": [0, 0, 10, 10],
+  "points": {
+    "A": { "xy": [0, 10] }, "B": { "xy": [0, 0] }, "C": { "xy": [10, 0] }, "D": { "xy": [10, 10] },
+    "E": { "rotate": "C", "center": "B", "deg": 60 }
+  },
+  "elements": {
+    "ebc": { "polygon": ["E", "B", "C"], "color": "accent" },
+    "bae": { "polygon": ["B", "A", "E"], "color": "main" },
+    "aed": { "polygon": ["A", "E", "D"], "color": "sub" },
+    "sq": { "polygon": ["A", "B", "C", "D"], "color": "base" },
+    "be": { "segment": ["B", "E"], "color": "base" }, "ce": { "segment": ["C", "E"], "color": "base" },
+    "ae": { "segment": ["A", "E"], "color": "base" }, "de": { "segment": ["D", "E"], "color": "base" },
+    "tAB": { "segment": ["A", "B"], "color": "sub", "ticks": 2 }, "tBE": { "segment": ["B", "E"], "color": "sub", "ticks": 2 },
+    "tBC": { "segment": ["B", "C"], "color": "sub", "ticks": 2 }, "tCE": { "segment": ["C", "E"], "color": "sub", "ticks": 2 },
+    "tCD": { "segment": ["C", "D"], "color": "sub", "ticks": 2 },
+    "a60": { "angle": ["E", "B", "C"], "color": "accent" },
+    "a30": { "angle": ["A", "B", "E"], "color": "main", "size": 1.8 },
+    "a75": { "angle": ["B", "A", "E"], "color": "main" }, "e75": { "angle": ["A", "E", "B"], "color": "main" },
+    "a15": { "angle": ["D", "A", "E"], "color": "sub", "size": 1.6 }, "d15": { "angle": ["A", "D", "E"], "color": "sub", "size": 1.6 },
+    "x": { "angle": ["A", "E", "D"], "color": "sub", "text": "?", "size": 0.8 },
+    "xv": { "angle": ["A", "E", "D"], "color": "sub", "size": 0.8 },
+    "nA": { "label": "A", "text": "A", "dir": "nw" }, "nB": { "label": "B", "text": "B", "dir": "sw" },
+    "nC": { "label": "C", "text": "C", "dir": "se" }, "nD": { "label": "D", "text": "D", "dir": "ne" },
+    "nE": { "label": "E", "text": "E", "dir": "s" }
+  },
+  "initial": { "show": ["sq", "be", "ce", "ae", "de", "x", "nA", "nB", "nC", "nD", "nE"] },
+  "hints": [
+    { "text": "正方形も正三角形も、辺の長さが全部等しい形です。同じ長さの辺に、印をつけてみよう。", "highlight": ["sq", "be", "ce"] },
+    { "text": "印をつけると、二等辺三角形が見えてきます。どこにあるかな?", "highlight": ["ae", "be", "sq"] }
+  ],
+  "steps": [
+    { "text": "正方形と正三角形は、辺BCがいっしょです。だから、[tAB:印をつけた辺]は全部同じ長さです。",
+      "show": ["tAB", "tBE", "tBC", "tCE", "tCD"], "highlight": ["tAB", "tBE", "tBC", "tCE", "tCD"] },
+    { "text": "正方形の角は90°、[ebc:正三角形]の角は60°です。残りの角ABEを求めます。",
+      "formula": "90−60=30", "show": ["ebc", "a60", "a30"], "hide": ["x"], "highlight": ["ebc", "sq", "tAB", "tBE"] },
+    { "text": "BAとBEが同じ長さなので、[bae:三角形BAE]は二等辺三角形です。残り2つの角は等しくなります。",
+      "formula": "(180−30)÷2=75", "show": ["bae", "a75", "e75"], "hide": ["ebc", "a60"], "highlight": ["bae", "tAB", "tBE"] },
+    { "text": "正方形の角90°から75°をひくと、角EADです。左右が同じ形なので、角EDAも同じ大きさです。",
+      "formula": "90−75=15", "show": ["aed", "a15", "d15"], "hide": ["bae", "a30", "e75"], "highlight": ["aed", "sq"] },
+    { "text": "[aed:三角形AED]の3つの角の和は180°です。",
+      "formula": "180−15×2=150", "show": ["xv"], "hide": ["a75"], "highlight": ["aed"] }
+  ],
+  "answer": {
+    "text": "150°",
+    "checks": [
+      { "value": { "angle": ["A", "E", "D"] }, "equals": 150 },
+      { "value": { "angle": ["B", "A", "E"] }, "equals": 75 },
+      { "value": { "length": ["B", "E"] }, "equals": 10 }
+    ]
+  },
+  "point": "正方形や正三角形があったら、同じ長さの辺に印をつけよう。かくれた二等辺三角形が見つかります。"
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1, "id": "c2", "field": "motion", "level": 2,
+  "title": "長方形のまわりを転がる円",
+  "statement": "たて6cm、横8cmの長方形の外側を、半径1cmの円が、辺にそって転がりながら1周します。円の中心が動いた長さは何cmですか。円周率は3.14とします。",
+  "view": [-2, -2, 10, 8],
+  "params": {
+    "d": { "value": 3, "min": 0, "max": 34.2831853, "step": 0.0001, "label": "円の位置" },
+    "g": { "value": 0 }
+  },
+  "points": {
+    "A": { "xy": [0, 6] }, "B": { "xy": [0, 0] }, "C": { "xy": [8, 0] }, "D": { "xy": [8, 6] }, "G": { "xy": [4, 3] },
+    "O": { "offsetPath": ["A", "D", "C", "B"], "radius": 1, "distance": { "param": "d" } },
+    "S0": { "translate": "O", "by": [0, -1] },
+    "S": { "rotate": "S0", "center": "O", "deg": { "mul": [{ "param": "d" }, -57.29577951308232] } },
+    "a1": { "xy": [0, 7] }, "a2": { "xy": [8, 7] }, "b1": { "xy": [9, 6] }, "b2": { "xy": [9, 0] },
+    "c1": { "xy": [8, -1] }, "c2": { "xy": [0, -1] }, "d1": { "xy": [-1, 0] }, "d2": { "xy": [-1, 6] },
+    "KA": { "along": ["A", "G"], "ratio": { "param": "g" } }, "FA": { "translate": "KA", "by": [-1, 0] },
+    "KD": { "along": ["D", "G"], "ratio": { "param": "g" } }, "FD": { "translate": "KD", "by": [0, 1] },
+    "KC": { "along": ["C", "G"], "ratio": { "param": "g" } }, "FC": { "translate": "KC", "by": [1, 0] },
+    "KB": { "along": ["B", "G"], "ratio": { "param": "g" } }, "FB": { "translate": "KB", "by": [0, -1] }
+  },
+  "elements": {
+    "rect": { "polygon": ["A", "B", "C", "D"], "color": "base" },
+    "path": { "trace": "O", "param": "d", "from": 0, "every": 0.1, "color": "sub" },
+    "l1": { "segment": ["a1", "a2"], "color": "sub" }, "l2": { "segment": ["b1", "b2"], "color": "sub" },
+    "l3": { "segment": ["c1", "c2"], "color": "sub" }, "l4": { "segment": ["d1", "d2"], "color": "sub" },
+    "k1": { "sector": "KA", "from": "FA", "sweep": -90, "color": "accent" }, "k2": { "sector": "KD", "from": "FD", "sweep": -90, "color": "accent" },
+    "k3": { "sector": "KC", "from": "FC", "sweep": -90, "color": "accent" }, "k4": { "sector": "KB", "from": "FB", "sweep": -90, "color": "accent" },
+    "ball": { "circle": "O", "radius": 1, "color": "main" },
+    "spoke": { "segment": ["O", "S"], "color": "main" },
+    "o": { "dot": "O", "color": "main" },
+    "dV": { "dimension": ["B", "A"], "value": 6, "unit": "cm" },
+    "dH": { "dimension": ["C", "B"], "value": 8, "unit": "cm" }
+  },
+  "initial": { "show": ["rect", "ball", "spoke", "o", "dV", "dH"] },
+  "hints": [
+    { "text": "[ball:円]を転がして、中心がどんな線をかくか想像してみよう。角を曲がる時に注意です。", "highlight": ["ball", "o", "spoke", "rect"] },
+    { "text": "中心は、辺の上ではまっすぐ進みます。角では、長方形の頂点を中心に回ります。", "highlight": ["ball", "o", "spoke", "rect"] }
+  ],
+  "steps": [
+    { "text": "[ball:円]を1周させて、中心の[path:通ったあと]をかきます。角の所だけ、曲がった線になります。",
+      "show": ["path"], "highlight": ["ball", "o", "spoke", "path", "rect"], "animate": { "d": 34.2831853 }, "seconds": 7 },
+    { "text": "[l1:まっすぐな部分]は、長方形の辺と同じ長さです。4本合わせると、長方形のまわりの長さになります。",
+      "formula": "(6+8)×2=28", "show": ["l1", "l2", "l3", "l4"], "hide": ["ball", "spoke", "o"], "highlight": ["l1", "l2", "l3", "l4", "rect"] },
+    { "text": "[k1:角の部分]は、半径1cmの円の4分の1です。4つ集めると、ちょうど円1つ分になります。",
+      "formula": "1×2×3.14=6.28", "show": ["k1", "k2", "k3", "k4"], "hide": ["dV", "dH"], "highlight": ["k1", "k2", "k3", "k4"], "animate": { "g": 1 }, "seconds": 2.5 },
+    { "text": "まっすぐな部分と、角の部分をたします。",
+      "formula": "28+6.28=34.28", "show": ["ball", "spoke", "o", "dV", "dH"], "hide": ["l1", "l2", "l3", "l4"], "highlight": ["path", "k1", "k2", "k3", "k4", "rect", "ball", "spoke", "o"], "animate": { "g": 0 } }
+  ],
+  "explore": { "params": ["d"], "readouts": [] },
+  "answer": {
+    "text": "34.28cm",
+    "checks": [
+      { "value": { "add": [
+        { "length": ["a1", "a2"] }, { "length": ["b1", "b2"] }, { "length": ["c1", "c2"] }, { "length": ["d1", "d2"] },
+        { "arc": "k1" }, { "arc": "k2" }, { "arc": "k3" }, { "arc": "k4" }
+      ] }, "equals": 34.28 }
+    ]
+  },
+  "point": "円が角を曲がる時、中心は曲線をかきます。1周すると、角の曲線は合わせて円1つ分になります。"
+}

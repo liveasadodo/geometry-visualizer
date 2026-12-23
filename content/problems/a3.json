@@ -1,0 +1,42 @@
+{
+  "version": 1, "id": "a3", "field": "area", "level": 1,
+  "title": "葉っぱの形",
+  "statement": "1辺10cmの正方形の中に、半径10cmのおうぎ形を2つかきました。色のついた、葉っぱの形の部分の面積は何cm²ですか。円周率は3.14とします。",
+  "view": [0, 0, 10, 10],
+  "params": { "u": { "value": 0 }, "v": { "value": 0 } },
+  "points": {
+    "A": { "xy": [0, 10] }, "B": { "xy": [0, 0] }, "C": { "xy": [10, 0] }, "D": { "xy": [10, 10] }
+  },
+  "elements": {
+    "s1": { "sector": "B", "from": "C", "sweep": { "param": "u" }, "color": "sub" },
+    "s2": { "sector": "D", "from": "A", "sweep": { "param": "v" }, "color": "accent" },
+    "leaf": { "overlap": ["o1", "o2"], "color": "main" },
+    "o1": { "sector": "B", "from": "C", "sweep": 90, "color": "base" },
+    "o2": { "sector": "D", "from": "A", "sweep": 90, "color": "base" },
+    "dBC": { "dimension": ["B", "C"], "value": 10, "unit": "cm" },
+    "nA": { "label": "A", "text": "A", "dir": "nw" }, "nB": { "label": "B", "text": "B", "dir": "sw" },
+    "nC": { "label": "C", "text": "C", "dir": "se" }, "nD": { "label": "D", "text": "D", "dir": "ne" }
+  },
+  "initial": { "show": ["o1", "o2", "leaf", "dBC", "nA", "nB", "nC", "nD"] },
+  "hints": [
+    { "text": "[leaf:葉っぱの形]の面積を、そのまま求める公式はありません。中心がB、Dのおうぎ形に注目しよう。", "highlight": ["o1", "o2", "leaf"] },
+    { "text": "おうぎ形を2つ重ねると、2回ぬられるのはどこかな?", "highlight": ["o1", "o2"] }
+  ],
+  "steps": [
+    { "text": "Bを中心とする[s1:おうぎ形]をぬります。半径10cmの円の4分の1です。",
+      "formula": "10×10×3.14÷4=78.5", "show": ["s1"], "hide": ["leaf"], "highlight": ["s1", "o1"], "animate": { "u": 90 }, "seconds": 1.5 },
+    { "text": "Dを中心とする[s2:おうぎ形]も重ねてぬります。面積は同じ78.5cm²です。",
+      "show": ["s2"], "highlight": ["s1", "s2", "o1", "o2"], "animate": { "v": 90 }, "seconds": 1.5 },
+    { "text": "正方形は全部ぬれました。[leaf:葉っぱの形]だけは、2回ぬられています。",
+      "show": ["leaf"], "highlight": ["leaf", "o1", "o2"] },
+    { "text": "おうぎ形2つ分の面積は、正方形より[leaf:葉っぱの形]の分だけ大きくなります。だから、正方形をひきます。",
+      "formula": "78.5×2−10×10=57", "highlight": ["leaf", "s1", "s2", "o1", "o2"] }
+  ],
+  "answer": {
+    "text": "57cm²",
+    "checks": [
+      { "value": { "sub": [{ "add": [{ "sectorArea": "o1" }, { "sectorArea": "o2" }] }, { "area": ["A", "B", "C", "D"] }] }, "equals": 57 }
+    ]
+  },
+  "point": "重なった部分は、「全部たしてから、全体をひく」と求められます。2回ぬられた所をさがそう。"
+}

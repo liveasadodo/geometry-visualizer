@@ -1,0 +1,59 @@
+{
+  "version": 1, "id": "c1", "field": "motion", "level": 2,
+  "title": "動く点と三角形の面積",
+  "statement": "たて6cm、横10cmの長方形ABCDがあります。点PはAを出発し、B、Cを通ってDまで、辺の上を毎秒2cmで動きます。三角形APDの面積が20cm²になるのは、出発して何秒後と何秒後ですか。",
+  "view": [0, 0, 26.5, 6.5],
+  "params": { "t": { "value": 1.5, "min": 0, "max": 11, "step": 0.5, "label": "出発してからの時間", "unit": "秒" } },
+  "points": {
+    "A": { "xy": [0, 6] }, "B": { "xy": [0, 0] }, "C": { "xy": [10, 0] }, "D": { "xy": [10, 6] },
+    "P": { "onPath": ["A", "B", "C", "D"], "distance": { "mul": [2, { "param": "t" }] } },
+    "H0": { "xy": [0, 2] }, "H1": { "xy": [10, 2] }
+  },
+  "elements": {
+    "tri": { "polygon": ["A", "P", "D"], "color": "main" },
+    "rect": { "polygon": ["A", "B", "C", "D"], "color": "base" },
+    "h": { "segment": ["H0", "H1"], "color": "sub", "dash": true },
+    "p": { "dot": "P", "color": "main" },
+    "graph": {
+      "graph": {
+        "param": "t", "value": { "area": "tri" }, "x": [0, 11], "y": [0, 30], "every": 0.5,
+        "box": [17, 0, 26, 6], "xTicks": [3, 8, 11], "yTicks": [20, 30], "xLabel": "秒", "yLabel": "cm²", "guide": 20
+      },
+      "color": "main"
+    },
+    "dAB": { "dimension": ["A", "B"], "value": 6, "unit": "cm" },
+    "dBC": { "dimension": ["B", "C"], "value": 10, "unit": "cm" },
+    "dA": { "dimension": ["A", "H0"], "value": 4, "unit": "cm" },
+    "dD": { "dimension": ["H1", "D"], "value": 4, "unit": "cm" },
+    "nA": { "label": "A", "text": "A", "dir": "nw" }, "nB": { "label": "B", "text": "B", "dir": "sw" },
+    "nC": { "label": "C", "text": "C", "dir": "se" }, "nD": { "label": "D", "text": "D", "dir": "ne" },
+    "nP": { "label": "P", "text": "P", "dir": "se" }
+  },
+  "initial": { "show": ["tri", "rect", "p", "dAB", "dBC", "nA", "nB", "nC", "nD", "nP"] },
+  "hints": [
+    { "text": "[tri:三角形APD]の底辺をADと考えます。点Pが動くと、高さはどう変わるかな?", "highlight": ["tri", "p"] },
+    { "text": "PがAB、BC、CDのどの辺の上にいるかで、場面を分けて考えよう。", "highlight": ["rect", "p"] }
+  ],
+  "steps": [
+    { "text": "点Pを動かして、[tri:三角形APD]の面積をグラフにします。20cm²になる時は、2回あります。",
+      "show": ["graph"], "highlight": ["tri", "p", "rect"], "animate": { "t": 11 }, "seconds": 6 },
+    { "text": "底辺をADとすると、いつも10cmです。面積が20cm²になる高さを求めます。Pが[h:この線]の高さに来る時です。",
+      "formula": "20×2÷10=4", "show": ["h", "dA"], "hide": ["dAB"], "highlight": ["h", "rect"] },
+    { "text": "1回目は、PがABの上にいる時です。APが4cmになるので、毎秒2cmで割ります。",
+      "formula": "4÷2=2", "highlight": ["tri", "p", "rect", "h"], "animate": { "t": 2 }, "seconds": 2.5 },
+    { "text": "2回目は、PがCDの上にいる時です。DPが4cmなので、Cから2cm進んだ所です。",
+      "formula": "(6+10+2)÷2=9", "show": ["dD"], "hide": ["dA"], "highlight": ["tri", "p", "rect", "h"], "animate": { "t": 9 }, "seconds": 3.5 }
+  ],
+  "explore": {
+    "params": ["t"],
+    "readouts": [{ "label": "三角形APDの面積", "value": { "area": "tri" }, "unit": "cm²" }]
+  },
+  "answer": {
+    "text": "2秒後と9秒後",
+    "checks": [
+      { "with": { "t": 2 }, "value": { "area": "tri" }, "equals": 20 },
+      { "with": { "t": 9 }, "value": { "area": "tri" }, "equals": 20 }
+    ]
+  },
+  "point": "動く点の問題は、「点がどの辺の上にいるか」で場面を分けよう。グラフにすると、答えがいくつあるかもわかります。"
+}

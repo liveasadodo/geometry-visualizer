@@ -1,0 +1,136 @@
+:root {
+  --ink: #1b2a38;
+  --soft: #536474;
+  --line: #c3d0da;
+  --desk: #e9f0f4;
+  --paper: #ffffff;
+  --main: #1d62c4;
+  --sub: #b8480b;
+  --accent: #0b7a53;
+  color: var(--ink);
+  background: var(--desk);
+  font: 17px/1.9 'BIZ UDPGothic', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, ul { margin: 0; padding: 0; }
+h1 { font-size: 1.15rem; line-height: 1.6; }
+h2 { font-size: 0.9rem; line-height: 1.6; color: var(--soft); }
+ruby { ruby-align: center; }
+rt { font-size: 0.5em; font-weight: 400; }
+
+.c-base { --c: var(--ink); }
+.c-main { --c: var(--main); }
+.c-sub { --c: var(--sub); }
+.c-accent { --c: var(--accent); }
+.term { color: var(--c); }
+
+button, .button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 1.1rem;
+  font: inherit; font-weight: 700; line-height: 1.3; text-decoration: none;
+  color: var(--ink); background: var(--paper);
+  border: 2px solid var(--line); border-radius: 10px; cursor: pointer;
+}
+button:hover:enabled { border-color: var(--soft); }
+button:disabled { color: var(--soft); background: transparent; cursor: default; }
+.primary { color: #fff; background: var(--main); border-color: var(--main); }
+.primary:hover, .primary:hover:enabled { background: #174f9f; border-color: #174f9f; }
+:focus-visible { outline: 3px solid var(--sub); outline-offset: 2px; }
+
+#root { min-height: 100dvh; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 0.75rem; padding: 0.25rem 1rem; }
+.top h1 { flex: 1; min-width: 0; }
+.home { display: inline-flex; align-items: center; min-height: 44px; color: var(--main); font-weight: 700; }
+.switch { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+.switch input { width: 20px; height: 20px; accent-color: var(--main); }
+
+/* 問題画面: 狭い画面は 図 → 解説 → さわる図の操作 → ボタン の順に積む。図は、スクロールしても見えるように上に残す */
+.problem { flex: 1; display: flex; flex-direction: column; }
+.stage { position: sticky; top: 0; z-index: 1; background: var(--paper); border-block: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; }
+/* 横長の図では枠を低くし、解説の場所を広くとる。92pxと80pxは、文字の余白の分 */
+.figure { height: min(calc((100vw - 92px) * var(--ratio) + 80px), 42dvh); overflow: hidden; }
+.figure svg { display: block; }
+.panel { flex: 1; padding: 0.5rem 1rem 1rem; min-width: 0; }
+.controls {
+  position: sticky; bottom: 0; z-index: 1; display: flex; gap: 0.6rem; padding: 0.6rem 1rem;
+  background: var(--desk); border-top: 1px solid var(--line);
+}
+.controls > * { flex: 1; padding-inline: 0.4rem; }
+.controls .primary { flex: 1.5; }
+
+.statement summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; font-size: 0.9rem; color: var(--soft); cursor: pointer; }
+.statement summary::after { content: 'を見る'; }
+.statement[open] summary::after { content: ''; }
+.talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 0.5rem; }
+.step, .hint { font-size: 1.1rem; }
+.formula { margin-top: 0.4rem; font-size: 1.3rem; line-height: 1.5; font-weight: 700; word-break: keep-all; }
+.answer { display: flex; align-items: baseline; gap: 0.75rem; padding-top: 0.75rem; border-top: 2px solid var(--ink); }
+.answer strong { font-size: 1.7rem; line-height: 1.4; }
+.point { padding: 0.75rem 1rem; background: #fff6d6; border-radius: 10px; }
+
+.explore { background: var(--paper); padding: 0.6rem 1rem 0.8rem; border-top: 1px solid var(--line); }
+.explore-head { display: flex; align-items: center; justify-content: space-between; }
+.explore-head button { min-height: 44px; font-size: 0.85rem; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 1.5rem; }
+.sliders label { display: block; font-size: 0.9rem; }
+.sliders input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--main); cursor: pointer; }
+.readout strong { font-size: 1.3rem; color: var(--main); }
+
+/* 図 */
+.turnable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.turnable:active { cursor: grabbing; }
+.turnable:focus-visible { outline-offset: -4px; }
+.stage > .turn-note { position: absolute; top: 4px; right: 8px; font-size: 0.75rem; color: var(--soft); pointer-events: none; }
+.stage > button.turn-note { min-height: 44px; pointer-events: auto; color: var(--ink); }
+.wire { stroke: var(--c); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire .face { stroke: none; fill: color-mix(in srgb, var(--c) 16%, var(--paper)); fill-opacity: 0.6; }
+.wire.c-base .face { fill: var(--paper); fill-opacity: 0.5; }
+.wire .hidden-line { stroke-width: 1.6; stroke-dasharray: 5 5; stroke-opacity: 0.75; }
+.angle path { fill: none; stroke: var(--c); stroke-width: 2; }
+.angle text { font-size: 16px; font-weight: 700; fill: var(--c); }
+.graph .axis { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.graph .guide { stroke: var(--sub); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.graph .line { fill: none; stroke: var(--c); stroke-width: 3; stroke-linejoin: round; }
+.graph text { font-size: 13px; }
+.mini .poly, .mini .wire { stroke-width: 1.8; }
+.mini .seg { stroke-width: 2; }
+.poly { stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round; fill: none; }
+.poly:not(.c-base) { fill: var(--c); fill-opacity: 0.24; }
+.seg { stroke: var(--c); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--c); stroke: #fff; stroke-width: 2; }
+svg text { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+.name { font-size: 17px; font-weight: 700; }
+.dimension path { fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.dimension text { font-size: 16px; stroke-width: 8px; }
+
+.list { width: min(100%, 1080px); margin: 0 auto; padding: 1rem; display: grid; gap: 1.5rem; }
+.list h2 { font-size: 1.05rem; color: var(--ink); }
+.list ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(250px, 31%), 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
+.list a { display: grid; gap: 0.2rem; height: 100%; padding: 0.7rem 1.1rem 0.9rem; min-height: 44px; color: inherit; font-weight: 700; text-decoration: none; background: var(--paper); border: 2px solid var(--line); border-radius: 10px; }
+.list a:hover { border-color: var(--main); }
+.list .figure { height: 120px; }
+.list small { display: flex; justify-content: space-between; align-items: center; font-weight: 400; color: var(--soft); }
+.mark { padding: 0 0.7rem; border-radius: 6px; font-weight: 700; color: var(--ink); background: var(--desk); }
+.mark.ok { color: #fff; background: var(--accent); }
+.mark.again { background: #ffe39a; }
+.marks { display: flex; gap: 0.6rem; }
+.marks button { flex: 1; }
+.marks button[aria-pressed='true'] { border-color: var(--accent); background: #dcf2e8; }
+.marks button[aria-pressed='true']::before { content: '✓'; margin-right: 0.4rem; }
+.message { margin: 4rem auto; display: grid; gap: 1rem; justify-items: center; }
+
+@media (min-width: 900px) {
+  #root { height: 100dvh; }
+  .problem {
+    min-height: 0; display: grid;
+    grid-template: 'stage panel' minmax(0, 1fr) 'explore panel' auto 'explore controls' auto / minmax(0, 1.65fr) minmax(320px, 1fr);
+  }
+  .stage { grid-area: stage; position: relative; border-bottom: 0; }
+  .problem:not(:has(.explore)) .stage { grid-row: 1 / 4; }
+  .explore { grid-area: explore; }
+  .figure { flex: 1; height: auto; min-height: 0; }
+  .panel { grid-area: panel; padding: 0.5rem 1.5rem 1rem; overflow-y: auto; }
+  .talk { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .talk:empty { display: none; }
+  .controls { grid-area: controls; position: static; padding: 0.75rem 1.5rem 1.25rem; }
+}

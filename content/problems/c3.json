@@ -1,0 +1,55 @@
+{
+  "version": 1, "id": "c3", "field": "motion", "level": 3,
+  "title": "転がる正三角形",
+  "statement": "1辺6cmの正三角形ABCが、直線の上をすべらずに右へ転がります。頂点Bが次に直線につくまでに、Bが動いた長さは何cmですか。円周率は3.14とします。",
+  "view": [-0.5, 0, 18.5, 6],
+  "params": { "u": { "value": 0, "min": 0, "max": 240, "step": 1, "label": "転がった角度", "unit": "°" } },
+  "points": {
+    "B": { "xy": [0, 0] }, "C": { "xy": [6, 0] }, "Q": { "xy": [12, 0] }, "Z": { "xy": [18, 0] },
+    "g0": { "xy": [-0.5, 0] }, "g1": { "xy": [18.5, 0] },
+    "A": { "rotate": "C", "center": "B", "deg": 60 },
+    "A1": { "rotate": "A", "center": "C", "deg": { "mul": [-1, { "min": [{ "param": "u" }, 120] }] } },
+    "B1": { "rotate": "B", "center": "C", "deg": { "mul": [-1, { "min": [{ "param": "u" }, 120] }] } },
+    "A2": { "rotate": "A1", "center": "Q", "deg": { "mul": [-1, { "max": [{ "sub": [{ "param": "u" }, 120] }, 0] }] } },
+    "B2": { "rotate": "B1", "center": "Q", "deg": { "mul": [-1, { "max": [{ "sub": [{ "param": "u" }, 120] }, 0] }] } },
+    "C2": { "rotate": "C", "center": "Q", "deg": { "mul": [-1, { "max": [{ "sub": [{ "param": "u" }, 120] }, 0] }] } },
+    "M": { "along": ["B2", "C2"], "ratio": 0.5 }, "G": { "along": ["A2", "M"], "ratio": { "div": [2, 3] } },
+    "T": { "rotate": "B", "center": "C", "deg": -120 }
+  },
+  "elements": {
+    "v1": { "sector": "C", "from": "B", "sweep": -120, "color": "accent" },
+    "v2": { "sector": "Q", "from": "T", "sweep": -120, "color": "accent" },
+    "ground": { "segment": ["g0", "g1"], "color": "base" },
+    "ghost": { "polygon": ["A", "B", "C"], "color": "base", "dash": true },
+    "tri": { "polygon": ["A2", "B2", "C2"], "color": "main" },
+    "path": { "trace": "B2", "param": "u", "from": 0, "every": 2, "color": "sub" },
+    "b": { "dot": "B2", "color": "sub" },
+    "w1": { "angle": ["B", "C", "T"], "color": "accent" }, "w2": { "angle": ["T", "Q", "Z"], "color": "accent" },
+    "d": { "dimension": ["B", "C"], "value": 6, "unit": "cm" },
+    "nA": { "label": "A2", "text": "A", "away": "G" }, "nB": { "label": "B2", "text": "B", "away": "G" }, "nC": { "label": "C2", "text": "C", "away": "G" }
+  },
+  "initial": { "show": ["ground", "tri", "b", "d", "nA", "nB", "nC"] },
+  "hints": [
+    { "text": "転がる時は、直線についている頂点のうち、1つが止まったままです。はじめはどの頂点かな?", "highlight": ["tri", "ground"] },
+    { "text": "止まっている頂点を中心に、Bは円の一部をかいて動きます。", "highlight": ["tri", "b", "ground"] }
+  ],
+  "steps": [
+    { "text": "はじめは、頂点Cが止まっています。[tri:正三角形]はCを中心に回り、Bは[path:この線]の上を動きます。",
+      "show": ["path", "ghost"], "highlight": ["tri", "path", "b", "ground"], "animate": { "u": 120 }, "seconds": 2.5 },
+    { "text": "Aが直線につくと、次はAを中心に回ります。Bが直線について、終わりです。",
+      "highlight": ["tri", "path", "b", "ground"], "animate": { "u": 240 }, "seconds": 2.5 },
+    { "text": "正三角形の1つの角は60°です。1回に回る角度は、一直線の180°から60°をひいた大きさです。",
+      "formula": "180−60=120", "show": ["v1", "v2", "w1", "w2"], "highlight": ["v1", "v2", "path", "ghost", "ground"] },
+    { "text": "Bが動いたのは、[v1:半径6cm、120°のおうぎ形]の弧2つ分です。",
+      "formula": "6×2×3.14×120÷360×2=25.12", "highlight": ["v1", "v2", "path", "ground"] }
+  ],
+  "explore": { "params": ["u"], "readouts": [] },
+  "answer": {
+    "text": "25.12cm",
+    "checks": [
+      { "value": { "add": [{ "arc": "v1" }, { "arc": "v2" }] }, "equals": 25.12 },
+      { "at": "end", "value": { "length": ["B2", "Z"] }, "equals": 0 }
+    ]
+  },
+  "point": "転がる図形は、「どこを中心に、何度回ったか」を順番に調べよう。中心がかわるたびに、新しいおうぎ形になります。"
+}

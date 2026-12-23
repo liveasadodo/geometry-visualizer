@@ -1,0 +1,54 @@
+{
+  "version": 1, "id": "a2", "field": "area", "level": 2,
+  "title": "平行四辺形とちょうちょ形",
+  "statement": "面積60cm²の平行四辺形ABCDがあります。辺BCの上に、BE:EC=2:1となる点Eをとり、AEとBDの交わる点をFとします。三角形ABFの面積は何cm²ですか。",
+  "view": [0, 0, 13, 6],
+  "points": {
+    "A": { "xy": [3, 6] }, "B": { "xy": [0, 0] }, "C": { "xy": [10, 0] }, "D": { "xy": [13, 6] },
+    "E": { "along": ["B", "C"], "ratio": { "div": [2, 3] } },
+    "F": { "intersect": [["A", "E"], ["B", "D"]] }
+  },
+  "elements": {
+    "abd": { "polygon": ["A", "B", "D"], "color": "accent" },
+    "fda": { "polygon": ["F", "D", "A"], "color": "accent" },
+    "fbe": { "polygon": ["F", "B", "E"], "color": "sub" },
+    "abf": { "polygon": ["A", "B", "F"], "color": "main" },
+    "para": { "polygon": ["A", "B", "C", "D"], "color": "base" },
+    "ae": { "segment": ["A", "E"], "color": "base" },
+    "bd": { "segment": ["B", "D"], "color": "base" },
+    "rBE": { "dimension": ["B", "E"], "text": "②" },
+    "rEC": { "dimension": ["E", "C"], "text": "①" },
+    "rAD": { "dimension": ["D", "A"], "text": "③" },
+    "rBF": { "dimension": ["B", "F"], "text": "2" },
+    "rFD": { "dimension": ["F", "D"], "text": "3" },
+    "nA": { "label": "A", "text": "A", "dir": "nw" }, "nB": { "label": "B", "text": "B", "dir": "sw" },
+    "nC": { "label": "C", "text": "C", "dir": "se" }, "nD": { "label": "D", "text": "D", "dir": "ne" },
+    "nE": { "label": "E", "text": "E", "dir": "s" }, "nF": { "label": "F", "text": "F", "dir": "n" }
+  },
+  "initial": { "show": ["abf", "para", "ae", "bd", "rBE", "rEC", "nA", "nB", "nC", "nD", "nE", "nF"] },
+  "hints": [
+    { "text": "まず、平行四辺形の面積から、すぐにわかる三角形をさがしてみよう。", "highlight": ["para", "bd"] },
+    { "text": "ADとBCは平行です。点Fをはさんで向かい合う、形の同じ三角形はどれかな?", "highlight": ["para", "ae", "bd"] }
+  ],
+  "steps": [
+    { "text": "[abd:三角形ABD]は、平行四辺形を対角線BDで切ったちょうど半分です。",
+      "formula": "60÷2=30", "show": ["abd"], "hide": ["abf"], "highlight": ["abd", "para"] },
+    { "text": "ADとBCは平行なので、[fbe:三角形FBE]と[fda:三角形FDA]は相似です。向かい合う形が、ちょうちょに見えます。",
+      "show": ["fbe", "fda"], "hide": ["abd"], "highlight": ["fbe", "fda"] },
+    { "text": "BCは②+①=③だから、ADも③です。BE:AD=2:3なので、BF:FDも2:3になります。",
+      "show": ["rAD", "rBF", "rFD"], "highlight": ["fbe", "fda", "bd"] },
+    { "text": "[abf:三角形ABF]と[fda:三角形AFD]は、BDを底辺と見ると高さが同じです。だから面積の比も、底辺の比と同じ2:3です。",
+      "show": ["abf"], "hide": ["fbe", "rBE", "rEC", "rAD"], "highlight": ["abf", "fda", "bd"] },
+    { "text": "三角形ABDの30cm²を2:3に分けた、2の方が[abf:三角形ABF]です。",
+      "formula": "30÷(2+3)×2=12", "highlight": ["abf", "bd"] }
+  ],
+  "answer": {
+    "text": "12cm²",
+    "checks": [
+      { "value": { "area": "abf" }, "equals": 12 },
+      { "value": { "area": "para" }, "equals": 60 },
+      { "value": { "div": [{ "length": ["B", "F"] }, { "length": ["F", "D"] }] }, "equals": 0.6666666666666666 }
+    ]
+  },
+  "point": "平行線にはさまれた「ちょうちょ形」は相似です。長さの比がわかったら、高さが同じ三角形の面積の比に使おう。"
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1, "id": "d1", "field": "solid", "level": 3,
+  "title": "立方体の切断",
+  "statement": "1辺6cmの立方体ABCD-EFGHがあります。ABの真ん中の点M、ADの真ん中の点Nと、F、Hを通る平面で切ります。Aをふくむ方の立体の体積は何cm³ですか。",
+  "view": [-6.2, -7.4, 6, 8.2],
+  "params": { "g": { "value": 0, "min": 0, "max": 4, "step": 0.1, "label": "2つの立体のすきま" } },
+  "space": {
+    "A": { "xyz": [0, 0, 6] }, "B": { "xyz": [6, 0, 6] }, "C": { "xyz": [6, 6, 6] }, "D": { "xyz": [0, 6, 6] },
+    "E": { "xyz": [0, 0, 0] }, "F": { "xyz": [6, 0, 0] }, "G": { "xyz": [6, 6, 0] }, "H": { "xyz": [0, 6, 0] },
+    "M": { "along": ["A", "B"], "ratio": 0.5 }, "N": { "along": ["A", "D"], "ratio": 0.5 },
+    "s": { "translate": "E", "by": [{ "mul": [-1, { "param": "g" }] }, { "mul": [-1, { "param": "g" }] }, 0] },
+    "A1": { "translate": "s", "by": [0, 0, 6] }, "M1": { "translate": "s", "by": [3, 0, 6] }, "N1": { "translate": "s", "by": [0, 3, 6] },
+    "E1": { "translate": "s", "by": [0, 0, 0] }, "F1": { "translate": "s", "by": [6, 0, 0] }, "H1": { "translate": "s", "by": [0, 6, 0] },
+    "O": { "translate": "s", "by": [0, 0, 12] }
+  },
+  "camera": { "yaw": -22, "pitch": 24, "target": [3, 3, 4] },
+  "elements": {
+    "cube": { "solid": [["A", "B", "C", "D"], ["E", "F", "G", "H"], ["A", "B", "F", "E"], ["B", "C", "G", "F"], ["C", "D", "H", "G"], ["D", "A", "E", "H"]], "color": "base" },
+    "rest": { "solid": [["M", "B", "C", "D", "N"], ["F", "G", "H"], ["M", "B", "F"], ["B", "C", "G", "F"], ["C", "D", "H", "G"], ["D", "N", "H"], ["M", "N", "H", "F"]], "color": "base" },
+    "big": { "solid": [["O", "E1", "F1"], ["O", "F1", "H1"], ["O", "H1", "E1"], ["E1", "F1", "H1"]], "color": "accent" },
+    "part": { "solid": [["A1", "M1", "N1"], ["E1", "F1", "H1"], ["A1", "M1", "F1", "E1"], ["A1", "N1", "H1", "E1"], ["M1", "N1", "H1", "F1"]], "color": "main" },
+    "small": { "solid": [["O", "A1", "M1"], ["O", "M1", "N1"], ["O", "N1", "A1"], ["A1", "M1", "N1"]], "color": "sub" },
+    "cut": { "polygon": ["M", "N", "H", "F"], "color": "sub" },
+    "mn": { "segment": ["M", "N"], "color": "sub" }, "fh": { "segment": ["F", "H"], "color": "sub", "dash": true },
+    "mf": { "segment": ["M", "F"], "color": "sub" }, "nh": { "segment": ["N", "H"], "color": "sub" },
+    "pM": { "dot": "M1", "color": "base" }, "pN": { "dot": "N1", "color": "base" },
+    "dE": { "dimension": ["E1", "A1"], "value": 6, "unit": "cm" },
+    "dO": { "dimension": ["A1", "O"], "value": 6, "unit": "cm" },
+    "nA": { "label": "A1", "text": "A", "dir": "nw" }, "nE": { "label": "E1", "text": "E", "dir": "sw" },
+    "nM": { "label": "M1", "text": "M", "dir": "s" }, "nN": { "label": "N1", "text": "N", "dir": "n" },
+    "nF": { "label": "F1", "text": "F", "dir": "s" }, "nH": { "label": "H1", "text": "H", "dir": "nw" },
+    "nB": { "label": "B", "text": "B", "dir": "se" }, "nC": { "label": "C", "text": "C", "dir": "ne" },
+    "nD": { "label": "D", "text": "D", "dir": "nw" }, "nG": { "label": "G", "text": "G", "dir": "se" },
+    "nO": { "label": "O", "text": "O", "dir": "n" }
+  },
+  "initial": { "show": ["cube", "pM", "pN", "dE", "nA", "nB", "nC", "nD", "nE", "nF", "nG", "nH", "nM", "nN"] },
+  "hints": [
+    { "text": "切り口の線は、立方体の面の上にできます。同じ面の上にある2つの点を結んでみよう。", "highlight": ["cube"] },
+    { "text": "切り取った立体は、柱でもすい体でもありません。辺をのばすと、大きなすい体が見えてきます。", "highlight": ["cube"] }
+  ],
+  "steps": [
+    { "text": "同じ面の上にある点を結びます。[mn:MとN]、[mf:MとF]、[nh:NとH]、[fh:FとH]の4本です。",
+      "show": ["mn", "mf", "nh", "fh"], "highlight": ["mn", "mf", "nh", "fh"] },
+    { "text": "[cut:切り口]は台形です。立方体を2つに分けて、[part:Aをふくむ方]を取り出します。",
+      "show": ["cut", "part", "rest"], "hide": ["cube", "mn", "mf", "nh", "fh"], "highlight": ["cut", "part"], "animate": { "g": 3 }, "seconds": 2 },
+    { "text": "EA、FM、HNをのばすと、1つの点Oで交わります。AM:EF=1:2なので、OA:OE=1:2、OAは6cmです。",
+      "show": ["small", "dO", "nO"], "hide": ["cut", "rest", "pM", "pN", "nB", "nC", "nD", "nG"], "highlight": ["part", "small"], "animate": { "g": 0 }, "seconds": 1.5 },
+    { "text": "[big:大きい三角すいO-EFH]の体積です。底面は直角をはさむ辺が6cmの三角形、高さは12cmです。",
+      "formula": "6×6÷2×12÷3=72", "show": ["big"], "hide": ["part", "small"], "highlight": ["big"] },
+    { "text": "[small:小さい三角すいO-AMN]の体積です。底面は直角をはさむ辺が3cmの三角形、高さは6cmです。",
+      "formula": "3×3÷2×6÷3=9", "show": ["small", "part"], "hide": ["big"], "highlight": ["small"] },
+    { "text": "大きい三角すいから、小さい三角すいをひくと、[part:Aをふくむ方]の体積になります。",
+      "formula": "72−9=63", "show": ["rest", "nB", "nC", "nD", "nG"], "hide": ["small", "dO", "nO"], "highlight": ["part"], "animate": { "g": 2.5 }, "seconds": 1.5 }
+  ],
+  "explore": { "params": ["g"], "readouts": [] },
+  "answer": {
+    "text": "63cm³",
+    "checks": [
+      { "value": { "volume": "part" }, "equals": 63 },
+      { "value": { "sub": [{ "volume": "big" }, { "volume": "small" }] }, "equals": 63 },
+      { "value": { "add": [{ "volume": "part" }, { "volume": "rest" }] }, "equals": 216 }
+    ]
+  },
+  "point": "切り口は、同じ面の上の2点を結んでかこう。切られた立体は、辺をのばして大きなすい体にもどすと体積が求められます。"
+}

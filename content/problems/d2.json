@@ -1,0 +1,56 @@
+{
+  "version": 1, "id": "d2", "field": "solid", "level": 2,
+  "title": "台形を回転させた立体",
+  "statement": "上底4cm、下底8cm、高さ3cmの、図のような台形があります。8cmの辺を軸にして1回転させてできる立体の体積は何cm³ですか。円周率は3.14とします。",
+  "view": [-4, -5.6, 4, 6.4],
+  "params": {
+    "w": { "value": 0, "min": 0, "max": 360, "step": 1, "label": "回転した角度", "unit": "°" },
+    "l": { "value": 0 }
+  },
+  "space": {
+    "a0": { "xyz": [0, 0, 0] }, "a1": { "xyz": [3, 0, 0] }, "a2": { "xyz": [3, 0, 4] }, "a3": { "xyz": [0, 0, 8] },
+    "p1": { "rotateZ": "a1", "center": "a0", "deg": { "param": "w" } }, "p2": { "rotateZ": "a2", "center": "a0", "deg": { "param": "w" } },
+    "x0": { "xyz": [0, 0, -1] }, "x1": { "xyz": [0, 0, 9.4] },
+    "m": { "xyz": [0, 0, 4] },
+    "b0": { "xyz": [0, 0, { "add": [4, { "param": "l" }] }] }, "b3": { "xyz": [0, 0, { "add": [8, { "param": "l" }] }] }, "b1": { "xyz": [3, 0, { "add": [4, { "param": "l" }] }] }
+  },
+  "camera": { "yaw": 0, "pitch": 20, "target": [0, 0, 4] },
+  "elements": {
+    "whole": { "revolve": [[0, 0], [3, 0], [3, 4], [0, 8]], "sweep": { "param": "w" }, "color": "main" },
+    "cyl": { "revolve": [[0, 0], [3, 0], [3, 4], [0, 4]], "sweep": 360, "color": "sub" },
+    "cone": { "revolve": [[0, 4], [3, 4], [0, 8]], "sweep": 360, "lift": { "param": "l" }, "color": "accent" },
+    "trap": { "polygon": ["a0", "p1", "p2", "a3"], "color": "main" },
+    "axis": { "segment": ["x0", "x1"], "color": "sub", "dash": true },
+    "d8": { "dimension": ["a3", "a0"], "value": 8, "unit": "cm" },
+    "d4": { "dimension": ["a1", "a2"], "value": 4, "unit": "cm" },
+    "d3": { "dimension": ["a0", "a1"], "value": 3, "unit": "cm" },
+    "hCone": { "dimension": ["b3", "b0"], "value": 4, "unit": "cm" },
+    "rCone": { "dimension": ["b0", "b1"], "value": 3, "unit": "cm" }
+  },
+  "initial": { "show": ["trap", "axis", "d8", "d4", "d3"] },
+  "hints": [
+    { "text": "[trap:台形]を[axis:軸]のまわりに回すと、どんな立体になるかな? まず、上と下に分けて想像しよう。", "highlight": ["trap", "axis"] },
+    { "text": "台形は、長方形と直角三角形に分けられます。それぞれを回してできる立体は、よく知っている形です。", "highlight": ["trap", "axis"] }
+  ],
+  "steps": [
+    { "text": "[trap:台形]を、[axis:軸]のまわりに1回転させます。",
+      "show": ["whole"], "hide": ["d8", "d4", "d3"], "highlight": ["whole", "trap", "axis"], "animate": { "w": 360 }, "seconds": 3.5 },
+    { "text": "上と下に分けると、下は[cyl:円柱]、上は[cone:円すい]です。円すいの高さは、8−4=4cmです。",
+      "show": ["cyl", "cone", "d4", "hCone", "d3"], "hide": ["whole", "trap", "axis"], "highlight": ["cyl", "cone"], "animate": { "l": 1.6 }, "seconds": 1.5 },
+    { "text": "[cyl:円柱]の体積は、底面の円×高さです。3.14のかけ算は、最後にまとめてします。",
+      "formula": "3×3×3.14×4=36×3.14", "highlight": ["cyl"] },
+    { "text": "[cone:円すい]の体積は、底面の円×高さ÷3です。",
+      "formula": "3×3×3.14×4÷3=12×3.14", "highlight": ["cone"] },
+    { "text": "2つをたします。3.14をまとめると、計算が1回ですみます。",
+      "formula": "(36+12)×3.14=150.72", "show": ["whole", "trap", "axis"], "hide": ["cyl", "cone", "d4", "hCone", "d3"], "highlight": ["whole", "trap", "axis"], "animate": { "l": 0 } }
+  ],
+  "explore": { "params": ["w"], "readouts": [] },
+  "answer": {
+    "text": "150.72cm³",
+    "checks": [
+      { "value": { "volume": "whole" }, "equals": 150.72 },
+      { "value": { "add": [{ "volume": "cyl" }, { "volume": "cone" }] }, "equals": 150.72 }
+    ]
+  },
+  "point": "回転体は、軸に垂直な線で分けると、円柱と円すいになります。3.14の計算は、最後にまとめよう。"
+}

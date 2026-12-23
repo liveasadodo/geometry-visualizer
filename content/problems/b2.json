@@ -1,0 +1,58 @@
+{
+  "version": 1, "id": "b2", "field": "angle", "level": 1,
+  "title": "折り返したテープ",
+  "statement": "まっすぐなテープを、EFを折り目にして折りました。図の角アの大きさは何度ですか。",
+  "view": [-8, 0, 8, 8.6],
+  "params": {
+    "c": { "value": 65, "min": 50, "max": 80, "step": 1, "label": "折り目の角", "unit": "°" },
+    "k": { "value": 1 }
+  },
+  "points": {
+    "F": { "xy": [0, 0] }, "X": { "xy": [10, 0] },
+    "Cd": { "rotate": "X", "center": "F", "deg": { "param": "c" } },
+    "T0": { "xy": [0, 3] }, "T1": { "xy": [10, 3] },
+    "E": { "intersect": [["F", "Cd"], ["T0", "T1"]] },
+    "L0": { "xy": [-8, 0] }, "L1": { "xy": [-8, 3] }, "R0": { "xy": [8, 0] }, "R1": { "xy": [8, 3] },
+    "S0": { "reflect": "R0", "line": ["F", "Cd"] }, "S1": { "reflect": "R1", "line": ["F", "Cd"] },
+    "P0": { "along": ["R0", "S0"], "ratio": { "param": "k" } }, "P1": { "along": ["R1", "S1"], "ratio": { "param": "k" } }
+  },
+  "elements": {
+    "left": { "polygon": ["L0", "F", "E", "L1"], "color": "base" },
+    "ghost": { "polygon": ["F", "R0", "R1", "E"], "color": "base", "dash": true },
+    "flap": { "polygon": ["F", "P0", "P1", "E"], "color": "main" },
+    "ef": { "segment": ["E", "F"], "color": "sub" },
+    "g1": { "angle": ["E", "F", "S0"], "color": "sub", "size": 1.7 },
+    "g2": { "angle": ["R0", "F", "E"], "color": "sub", "size": 1.7 },
+    "x": { "angle": ["S0", "F", "L0"], "color": "accent", "text": "ア", "size": 1.2 },
+    "xv": { "angle": ["S0", "F", "L0"], "color": "accent", "size": 1.2 },
+    "nE": { "label": "E", "text": "E", "dir": "ne" }, "nF": { "label": "F", "text": "F", "dir": "s" }
+  },
+  "initial": { "show": ["left", "flap", "ef", "g1", "x", "nE", "nF"] },
+  "hints": [
+    { "text": "折る前のテープは、どこにあったかな? 頭の中で、もとにもどしてみよう。", "highlight": ["flap", "ef"] },
+    { "text": "折っても、角の大きさは変わりません。折り目の反対側にも、同じ大きさの角があります。", "highlight": ["ef", "flap"] }
+  ],
+  "steps": [
+    { "text": "[flap:折ったテープ]を、折る前にもどします。テープのふちは、一直線です。",
+      "show": ["ghost"], "hide": ["g1", "x"], "highlight": ["flap", "ef", "left"], "animate": { "k": 0 }, "seconds": 2 },
+    { "text": "もう一度折ります。折る前の角と折った後の角は、ぴったり重なるので等しく、どちらも65°です。",
+      "show": ["g2", "g1"], "highlight": ["flap", "ef", "ghost"], "animate": { "k": 1 }, "seconds": 2 },
+    { "text": "点Fのまわりで、テープのふちは一直線なので180°です。ここから65°を2つひきます。",
+      "formula": "180−65×2=50", "show": ["xv"], "highlight": ["left", "ghost", "ef", "flap"] }
+  ],
+  "explore": {
+    "params": ["c"],
+    "readouts": [
+      { "label": "角ア", "value": { "angle": ["S0", "F", "L0"] }, "unit": "°" },
+      { "label": "180°−折り目の角×2", "value": { "sub": [180, { "mul": [{ "param": "c" }, 2] }] }, "unit": "°" }
+    ]
+  },
+  "answer": {
+    "text": "50°",
+    "checks": [
+      { "value": { "angle": ["S0", "F", "L0"] }, "equals": 50 },
+      { "value": { "angle": ["E", "F", "S0"] }, "equals": 65 }
+    ]
+  },
+  "point": "折り返しの問題では、折る前の形をかきこもう。折った角と、もとの角は等しくなります。"
+}

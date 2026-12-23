@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "a1",
+  "field": "area",
+  "level": 2,
+  "title": "ならんだ正方形",
+  "statement": "1辺10cmの正方形ABCDと、1辺6cmの正方形CEFGが、図のようにならんでいます。三角形BDFの面積は何cm²ですか。",
+  "view": [0, 0, 19, 10],
+  "params": {
+    "s": { "value": 6, "min": 3, "max": 9, "step": 1, "label": "小さい正方形の1辺", "unit": "cm" },
+    "k": { "value": 0, "min": 0, "max": 1, "step": 0.01, "label": "頂点の位置(FからCへ)" }
+  },
+  "points": {
+    "A": { "xy": [0, 10] },
+    "B": { "xy": [0, 0] },
+    "C": { "xy": [10, 0] },
+    "D": { "xy": [10, 10] },
+    "E": { "xy": [{ "add": [10, { "param": "s" }] }, 0] },
+    "F": { "xy": [{ "add": [10, { "param": "s" }] }, { "param": "s" }] },
+    "G": { "xy": [10, { "param": "s" }] },
+    "P": { "along": ["F", "C"], "ratio": { "param": "k" } }
+  },
+  "elements": {
+    "big": { "polygon": ["A", "B", "C", "D"], "color": "base" },
+    "small": { "polygon": ["C", "E", "F", "G"], "color": "base" },
+    "tri": { "polygon": ["B", "D", "P"], "color": "main" },
+    "bd": { "segment": ["B", "D"], "color": "sub", "parallel": true },
+    "cf": { "segment": ["C", "F"], "color": "sub", "dash": true, "parallel": true },
+    "p": { "dot": "P", "color": "main" },
+    "dimBig": { "dimension": ["B", "C"], "value": 10, "unit": "cm" },
+    "dimSmall": { "dimension": ["C", "E"], "value": { "param": "s" }, "unit": "cm" },
+    "nA": { "label": "A", "text": "A", "dir": "nw" },
+    "nB": { "label": "B", "text": "B", "dir": "sw" },
+    "nC": { "label": "C", "text": "C", "dir": "s" },
+    "nD": { "label": "D", "text": "D", "dir": "ne" },
+    "nE": { "label": "E", "text": "E", "dir": "se" },
+    "nF": { "label": "F", "text": "F", "dir": "ne" },
+    "nG": { "label": "G", "text": "G", "dir": "nw" }
+  },
+  "initial": {
+    "show": ["big", "small", "tri", "dimBig", "dimSmall", "nA", "nB", "nC", "nD", "nE", "nF", "nG"]
+  },
+  "hints": [
+    { "text": "[tri:三角形BDF]は、このままでは高さがわかりません。面積を変えずに、わかりやすい形に変えられないかな?", "highlight": ["tri"] },
+    { "text": "BDは大きい正方形の対角線です。小さい正方形にも、同じ向きの対角線がひけます。", "highlight": ["small", "tri"] }
+  ],
+  "steps": [
+    {
+      "text": "面積を求めたいのは[tri:三角形BDF]です。BDを底辺と見ても、高さがすぐにはわかりません。",
+      "highlight": ["tri"]
+    },
+    {
+      "text": "小さい正方形に、補助線[cf:CF]をひきます。[bd:BD]と[cf:CF]はどちらも正方形の対角線で、かたむきが同じなので平行です。",
+      "show": ["bd", "cf"],
+      "highlight": ["bd", "cf", "tri"]
+    },
+    {
+      "text": "底辺BDはそのままで、頂点Fを平行線[cf:CF]にそってCまで動かします。高さが変わらないので、面積も変わりません。",
+      "show": ["p"],
+      "highlight": ["tri", "bd", "cf", "p"],
+      "animate": { "k": 1 }
+    },
+    {
+      "text": "[tri:三角形BDC]になりました。これは大きい正方形のちょうど半分です。",
+      "formula": "10×10÷2=50",
+      "hide": ["bd", "p"],
+      "highlight": ["tri", "big"]
+    }
+  ],
+  "explore": {
+    "params": ["s", "k"],
+    "readouts": [{ "label": "三角形の面積", "value": { "area": "tri" }, "unit": "cm²" }]
+  },
+  "answer": {
+    "text": "50cm²",
+    "checks": [
+      { "at": "start", "value": { "area": "tri" }, "equals": 50 },
+      { "at": "end", "value": { "area": "tri" }, "equals": 50 }
+    ]
+  },
+  "point": "平行線を見つけたら、頂点を平行線にそって動かしてみよう。面積を変えずに、形だけを変えられます(等積変形)。"
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1, "id": "b5", "field": "angle", "level": 2,
+  "title": "くっついた正六角形と正五角形",
+  "statement": "正六角形ABCDEFと正五角形ABGHIが、辺ABでぴったりくっついています。FとIを結んだ時、角AFIの大きさは何度ですか。",
+  "view": [-6.93, -6, 6.16, 2],
+  "points": {
+    "A": { "xy": [0, 0] }, "B": { "xy": [0, -4] },
+    "F": { "rotate": "B", "center": "A", "deg": -120 }, "E": { "rotate": "A", "center": "F", "deg": -120 },
+    "D": { "rotate": "F", "center": "E", "deg": -120 }, "C": { "rotate": "E", "center": "D", "deg": -120 },
+    "I": { "rotate": "B", "center": "A", "deg": 108 }, "H": { "rotate": "A", "center": "I", "deg": 108 }, "G": { "rotate": "I", "center": "H", "deg": 108 }
+  },
+  "elements": {
+    "six": { "polygon": ["A", "B", "C", "D", "E", "F"], "color": "main" },
+    "five": { "polygon": ["A", "B", "G", "H", "I"], "color": "accent" },
+    "afi": { "polygon": ["A", "F", "I"], "color": "sub" },
+    "fi": { "segment": ["F", "I"], "color": "sub" },
+    "tAF": { "segment": ["A", "F"], "color": "sub", "ticks": 2 }, "tAB": { "segment": ["A", "B"], "color": "sub", "ticks": 2 }, "tAI": { "segment": ["A", "I"], "color": "sub", "ticks": 2 },
+    "a6": { "angle": ["F", "A", "B"], "color": "main" }, "a5": { "angle": ["I", "A", "B"], "color": "accent" },
+    "gap": { "angle": ["F", "A", "I"], "color": "sub", "text": "", "size": 1.2 },
+    "x": { "angle": ["A", "F", "I"], "color": "sub", "text": "?", "size": 1.3 },
+    "xv": { "angle": ["A", "F", "I"], "color": "sub", "size": 1.3 },
+    "nA": { "label": "A", "text": "A", "dir": "n" }, "nB": { "label": "B", "text": "B", "dir": "s" },
+    "nC": { "label": "C", "text": "C", "dir": "s" }, "nD": { "label": "D", "text": "D", "dir": "sw" }, "nE": { "label": "E", "text": "E", "dir": "nw" },
+    "nF": { "label": "F", "text": "F", "dir": "n" }, "nI": { "label": "I", "text": "I", "dir": "ne" },
+    "nH": { "label": "H", "text": "H", "dir": "e" }, "nG": { "label": "G", "text": "G", "dir": "s" }
+  },
+  "initial": { "show": ["six", "five", "fi", "x", "nA", "nB", "nC", "nD", "nE", "nF", "nG", "nH", "nI"] },
+  "hints": [
+    { "text": "まず、正六角形と正五角形の1つの内角を求めよう。外角の和は、どんな多角形でも360°です。", "highlight": ["six", "five"] },
+    { "text": "辺ABがいっしょなので、2つの図形の辺の長さは全部同じです。三角形AFIは、どんな三角形かな?", "highlight": ["fi", "six", "five"] }
+  ],
+  "steps": [
+    { "text": "外角の和は360°です。[six:正六角形]の1つの外角は360÷6=60°なので、内角は120°です。",
+      "formula": "180−360÷6=120", "show": ["a6"], "hide": ["x"], "highlight": ["six"] },
+    { "text": "[five:正五角形]の1つの外角は360÷5=72°なので、内角は108°です。",
+      "formula": "180−360÷5=108", "show": ["a5"], "highlight": ["five"] },
+    { "text": "点Aのまわりは360°です。2つの内角をひいて、[afi:三角形AFI]の角FAIを求めます。",
+      "formula": "360−120−108=132", "show": ["afi", "gap"], "highlight": ["afi", "fi"] },
+    { "text": "辺ABがいっしょなので、[tAF:印をつけた辺]は同じ長さです。[afi:三角形AFI]は二等辺三角形です。",
+      "show": ["tAF", "tAB", "tAI"], "hide": ["a6", "a5"], "highlight": ["afi", "fi", "tAF", "tAB", "tAI"] },
+    { "text": "残り2つの角は等しいので、180°から132°をひいて、2でわります。",
+      "formula": "(180−132)÷2=24", "show": ["xv"], "hide": ["tAB", "tAF", "tAI"], "highlight": ["afi", "fi"] }
+  ],
+  "answer": {
+    "text": "24°",
+    "checks": [
+      { "value": { "angle": ["A", "F", "I"] }, "equals": 24 },
+      { "value": { "angle": ["F", "A", "I"] }, "equals": 132 },
+      { "value": { "angle": ["B", "C", "D"] }, "equals": 120 },
+      { "value": { "angle": ["B", "G", "H"] }, "equals": 108 },
+      { "value": { "length": ["B", "C"] }, "equals": 4 },
+      { "value": { "length": ["B", "G"] }, "equals": 4 }
+    ]
+  },
+  "point": "正多角形の1つの外角は、360°÷角の数です。内角は、180°から外角をひくと、すぐに求められます。"
+}

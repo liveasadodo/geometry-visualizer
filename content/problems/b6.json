@@ -1,0 +1,65 @@
+{
+  "version": 1, "id": "b6", "field": "angle", "level": 2,
+  "title": "折り返したおうぎ形",
+  "statement": "中心角100°のおうぎ形OABを、ACを折り目にして折ったところ、中心Oが弧ABの上の点Dに重なりました。角DCBの大きさは何度ですか。",
+  "view": [-1.75, 0, 10, 10],
+  "params": {
+    "c": { "value": 100, "min": 70, "max": 100, "step": 5, "label": "おうぎ形の中心角", "unit": "°" },
+    "k": { "value": 1 }
+  },
+  "points": {
+    "O": { "xy": [0, 0] }, "A": { "xy": [10, 0] },
+    "B": { "rotate": "A", "center": "O", "deg": { "param": "c" } }, "D": { "rotate": "A", "center": "O", "deg": 60 },
+    "M": { "along": ["O", "D"], "ratio": 0.5 },
+    "C": { "intersect": [["O", "B"], ["A", "M"]] },
+    "P": { "along": ["O", "D"], "ratio": { "param": "k" } }
+  },
+  "elements": {
+    "fan": { "sector": "O", "from": "A", "sweep": { "param": "c" }, "color": "base" },
+    "oad": { "polygon": ["O", "A", "D"], "color": "accent" },
+    "oac": { "polygon": ["O", "A", "C"], "color": "sub" },
+    "flap": { "polygon": ["A", "C", "P"], "color": "main" },
+    "ac": { "segment": ["A", "C"], "color": "sub" },
+    "tOA": { "segment": ["O", "A"], "color": "accent", "ticks": 2 }, "tOD": { "segment": ["O", "D"], "color": "accent", "ticks": 2 }, "tAD": { "segment": ["A", "D"], "color": "accent", "ticks": 2 },
+    "aO": { "angle": ["A", "O", "B"], "color": "base" },
+    "aA": { "angle": ["O", "A", "C"], "color": "sub", "size": 2 },
+    "c1": { "angle": ["O", "C", "A"], "color": "sub", "size": 1.2 }, "c2": { "angle": ["A", "C", "D"], "color": "main", "size": 1.2 },
+    "x": { "angle": ["D", "C", "B"], "color": "accent", "text": "?", "size": 0.8 },
+    "xv": { "angle": ["D", "C", "B"], "color": "accent", "size": 0.8 },
+    "nO": { "label": "O", "text": "O", "dir": "sw" }, "nA": { "label": "A", "text": "A", "dir": "e" }, "nB": { "label": "B", "text": "B", "dir": "n" },
+    "nC": { "label": "C", "text": "C", "dir": "w" }, "nD": { "label": "D", "text": "D", "dir": "ne" }
+  },
+  "initial": { "show": ["fan", "flap", "ac", "aO", "x", "nO", "nA", "nB", "nC", "nD"] },
+  "hints": [
+    { "text": "点Dは弧の上にあります。中心OとDを結ぶと、その長さはどこと同じかな?", "highlight": ["fan", "flap"] },
+    { "text": "折っても、長さは変わりません。だから、ADはAOと同じ長さです。", "highlight": ["flap", "ac"] }
+  ],
+  "steps": [
+    { "text": "[flap:折った部分]を、折る前にもどします。ADは、もとはAOだったので、2つは同じ長さです。",
+      "hide": ["x"], "highlight": ["flap", "ac", "fan"], "animate": { "k": 0 }, "seconds": 2 },
+    { "text": "もう一度折り、OとDを結びます。ODも半径なので、3つの辺が等しい[oad:三角形OAD]は正三角形です。",
+      "show": ["oad", "tOA", "tOD", "tAD"], "hide": ["aO"], "highlight": ["oad", "tOA", "tOD", "tAD"], "animate": { "k": 1 }, "seconds": 2 },
+    { "text": "角OADは60°です。[ac:折り目AC]は、この角をちょうど半分に分けます。",
+      "formula": "60÷2=30", "show": ["aA"], "highlight": ["oad", "ac"] },
+    { "text": "[oac:三角形OAC]の、残りの角OCAを求めます。",
+      "formula": "180−100−30=50", "show": ["oac", "aO", "c1"], "hide": ["oad", "tOA", "tOD", "tAD"], "highlight": ["oac", "ac"] },
+    { "text": "折り目の反対側の角ACDも50°です。OCBは一直線なので、180°から50°を2つひきます。",
+      "formula": "180−50×2=80", "show": ["c2", "xv"], "hide": ["oac", "aA"], "highlight": ["flap", "ac", "fan"] }
+  ],
+  "explore": {
+    "params": ["c"],
+    "readouts": [
+      { "label": "角OAD(いつも60°)", "value": { "angle": ["O", "A", "D"] }, "unit": "°" },
+      { "label": "角DCB", "value": { "angle": ["D", "C", "B"] }, "unit": "°" }
+    ]
+  },
+  "answer": {
+    "text": "80°",
+    "checks": [
+      { "value": { "angle": ["D", "C", "B"] }, "equals": 80 },
+      { "value": { "angle": ["O", "A", "C"] }, "equals": 30 },
+      { "value": { "sub": [{ "length": ["C", "D"] }, { "length": ["C", "O"] }] }, "equals": 0 }
+    ]
+  },
+  "point": "おうぎ形を折って中心が弧に重なったら、中心とその点を結ぼう。半径と同じ長さが3本できて、正三角形になります。"
+}

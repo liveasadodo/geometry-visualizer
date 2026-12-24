@@ -1,0 +1,60 @@
+{
+  "version": 1, "id": "d5", "field": "solid", "level": 2,
+  "title": "円すいを開く",
+  "statement": "底面の半径が4cm、母線の長さが12cmの円すいがあります。この円すいの表面積は何cm²ですか。円周率は3.14とします。",
+  "view": [-11, -20, 11, 0],
+  "params": { "w": { "value": 0 }, "t": { "value": 0 } },
+  "space": {
+    "top": { "xyz": [0, 0, 11.313708498984761] }, "mid": { "xyz": [0, 0, 0] }, "edge": { "xyz": [4, 0, 0] }
+  },
+  "camera": { "yaw": 0, "pitch": 15, "target": [0, 0, 11.313708498984761] },
+  "points": {
+    "O": { "xy": [0, 0] }, "S": { "xy": [0, -12] },
+    "L": { "rotate": "S", "center": "O", "deg": -60 }, "R": { "rotate": "S", "center": "O", "deg": 60 },
+    "N": { "xy": [0, -16] }, "N1": { "xy": [4, -16] },
+    "T": { "rotate": "L", "center": "O", "deg": { "param": "t" } },
+    "I": { "along": ["O", "T"], "ratio": { "div": [8, 12] } },
+    "J": { "rotate": "T", "center": "I", "deg": { "mul": [-3, { "param": "t" }] } }
+  },
+  "elements": {
+    "cone": { "revolve": [[0, 0], [4, 0], [0, 11.313708498984761]], "sweep": 360, "color": "main" },
+    "rad": { "segment": ["mid", "edge"], "color": "base", "dash": true },
+    "fan": { "sector": "O", "from": "L", "sweep": { "param": "w" }, "color": "main" },
+    "base": { "circle": "N", "radius": 4, "color": "accent" },
+    "nr": { "segment": ["N", "N1"], "color": "base", "dash": true },
+    "roll": { "circle": "I", "radius": 4, "color": "accent" }, "spoke": { "segment": ["I", "J"], "color": "accent" },
+    "arc": { "trace": "T", "param": "t", "from": 0, "every": 2, "color": "accent" },
+    "a120": { "angle": ["L", "O", "R"], "color": "main" },
+    "d12": { "dimension": ["edge", "top"], "value": 12, "unit": "cm" }, "d4": { "dimension": ["mid", "edge"], "value": 4, "unit": "cm" },
+    "e12": { "dimension": ["R", "O"], "value": 12, "unit": "cm" }, "e4": { "dimension": ["N", "N1"], "value": 4, "unit": "cm" }
+  },
+  "initial": { "show": ["cone", "rad", "d12", "d4"] },
+  "hints": [
+    { "text": "表面積は、展開図の面積です。[cone:円すい]を切り開くと、どんな形になるかな?", "highlight": ["cone"] },
+    { "text": "側面はおうぎ形になります。その弧は、組み立てると底面の円のまわりにぴったり重なります。", "highlight": ["cone"] }
+  ],
+  "steps": [
+    { "text": "円すいを開くと、側面は半径12cmの[fan:おうぎ形]、底面は半径4cmの[base:円]になります。",
+      "show": ["fan", "base", "nr", "e12", "e4"], "hide": ["cone", "rad", "d12", "d4"], "highlight": ["fan", "base", "nr"], "animate": { "w": 120 }, "seconds": 2.5 },
+    { "text": "[roll:底面の円]を弧にそって転がすと、ちょうど1回転で端に着きます。おうぎ形の弧と、円のまわりは同じ長さです。",
+      "show": ["roll", "spoke", "arc"], "highlight": ["roll", "spoke", "arc", "fan"], "animate": { "t": 120 }, "seconds": 5 },
+    { "text": "円のまわりの長さは、半径に比例します。だから[fan:おうぎ形]は、半径12cmの円の3分の1です。",
+      "formula": "4÷12=1÷3", "show": ["a120"], "hide": ["roll", "spoke"], "highlight": ["fan", "arc"] },
+    { "text": "[fan:側面]の面積は、半径12cmの円の3分の1です。3.14のかけ算は、最後にまとめてします。",
+      "formula": "12×12×3.14÷3=48×3.14", "hide": ["arc"], "highlight": ["fan"] },
+    { "text": "[base:底面]の円の面積を求めます。",
+      "formula": "4×4×3.14=16×3.14", "highlight": ["base", "nr"] },
+    { "text": "[fan:側面]と[base:底面]をたします。",
+      "formula": "(48+16)×3.14=200.96", "highlight": ["fan", "base", "nr"] }
+  ],
+  "answer": {
+    "text": "200.96cm²",
+    "checks": [
+      { "at": "end", "value": { "add": [{ "sectorArea": "fan" }, { "mul": [{ "length": ["N", "N1"] }, { "length": ["N", "N1"] }, 3.14] }] }, "equals": 200.96 },
+      { "at": "end", "value": { "sub": [{ "arc": "fan" }, { "mul": [{ "length": ["mid", "edge"] }, 2, 3.14] }] }, "equals": 0 },
+      { "value": { "length": ["edge", "top"] }, "equals": 12 },
+      { "at": "end", "value": { "length": ["T", "R"] }, "equals": 0 }
+    ]
+  },
+  "point": "円すいの側面は、母線を半径とする円の「底面の半径÷母線」にあたる、おうぎ形です。"
+}

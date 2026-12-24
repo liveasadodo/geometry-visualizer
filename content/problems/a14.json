@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "a14",
+  "field": "area",
+  "level": 3,
+  "title": "半径が分からないおうぎ形",
+  "statement": "中心角90°のおうぎ形OABの中に、正方形OPQRがぴったり入っていて、点Qは弧ABの上にあります。正方形の面積が20cm²の時、おうぎ形の面積は何cm²ですか。円周率は3.14とします。",
+  "view": [-4.48, 0, 6.33, 8.95],
+  "points": {
+    "O": {"xy": [0, 0]},
+    "P": {"xy": [4.47213595499958, 0]},
+    "Q": {"xy": [4.47213595499958, 4.47213595499958]},
+    "R": {"xy": [0, 4.47213595499958]},
+    "A": {"rotate": "Q", "center": "O", "deg": -45},
+    "B": {"rotate": "Q", "center": "O", "deg": 45},
+    "V": {"rotate": "O", "center": "Q", "deg": -90},
+    "W": {"rotate": "Q", "center": "O", "deg": 90},
+    "c": {"xy": [2.23606797749979, 1.83606797749979]}
+  },
+  "elements": {
+    "fan": {"sector": "O", "from": "A", "sweep": 90, "color": "main"},
+    "sq": {"polygon": ["O", "P", "Q", "R"], "color": "accent"},
+    "big": {"polygon": ["O", "Q", "V", "W"], "color": "sub"},
+    "half": {"polygon": ["O", "Q", "R"], "color": "accent"},
+    "oq": {"segment": ["O", "Q"], "color": "sub"},
+    "ov": {"segment": ["O", "V"], "color": "base"},
+    "qw": {"segment": ["Q", "W"], "color": "base"},
+    "t20": {"label": "c", "text": "20cm²", "dir": "n"},
+    "nO": {"label": "O", "text": "O", "dir": "sw"},
+    "nA": {"label": "A", "text": "A", "dir": "se"},
+    "nB": {"label": "B", "text": "B", "dir": "nw"},
+    "nP": {"label": "P", "text": "P", "dir": "s"},
+    "nQ": {"label": "Q", "text": "Q", "dir": "ne"},
+    "nR": {"label": "R", "text": "R", "dir": "w"}
+  },
+  "initial": {"show": ["fan", "sq", "t20", "nO", "nA", "nB", "nP", "nQ", "nR"]},
+  "hints": [
+    {"text": "おうぎ形の半径と同じ長さの線を、正方形の中にひけないかな?", "highlight": ["sq", "fan"]},
+    {"text": "円の面積は、半径×半径×3.14です。半径が分からなくても、半径×半径が分かれば求められます。", "highlight": ["fan"]}
+  ],
+  "steps": [
+    {"text": "OとQを結びます。Qは弧の上の点なので、[oq:OQ]はおうぎ形の半径です。", "show": ["oq"], "hide": ["t20"], "highlight": ["oq", "fan", "sq"]},
+    {"text": "[oq:OQ]を1辺とする[big:正方形]をかきます。この面積は、半径×半径です。", "show": ["big", "ov", "qw"], "hide": ["nB", "nR"], "highlight": ["big", "oq"]},
+    {"text": "[big:大きい正方形]は、[half:三角形OQR]4つ分です。三角形OQRは、面積20cm²の正方形の半分です。", "formula": "20÷2×4=40", "show": ["half", "nR"], "highlight": ["big", "half", "oq", "ov", "qw"]},
+    {"text": "半径×半径=40と分かりました。[fan:おうぎ形]は、円の4分の1です。", "formula": "40×3.14÷4=31.4", "show": ["nB"], "hide": ["big", "ov", "qw", "half"], "highlight": ["fan", "oq", "sq"]}
+  ],
+  "answer": {"text": "31.4cm²", "checks": [{"value": {"sectorArea": "fan"}, "equals": 31.4}, {"value": {"area": "sq"}, "equals": 20}, {"value": {"area": "big"}, "equals": 40}]},
+  "point": "半径が分からなくても、「半径×半径」が分かれば円の面積は求められます。半径を1辺とする正方形を考えよう。"
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "c8",
+  "field": "motion",
+  "level": 3,
+  "title": "円のまわりを回る円",
+  "statement": "半径6cmの大きい円の外側を、半径2cmの小さい円が、すべらずに転がって1周します。元の位置にもどるまでに、小さい円は何回転しますか。",
+  "view": [-10, -10, 10, 10],
+  "params": {
+    "w": {"value": 0, "min": 0, "max": 360, "step": 1, "label": "小さい円の位置", "unit": "°"}
+  },
+  "points": {
+    "O": {"xy": [0, 0]},
+    "H": {"xy": [0, 6]},
+    "K0": {"xy": [0, 8]},
+    "K": {"rotate": "K0", "center": "O", "deg": {"param": "w"}},
+    "S0": {"translate": "K", "by": [0, -2]},
+    "S": {"rotate": "S0", "center": "K", "deg": {"mul": [4, {"param": "w"}]}}
+  },
+  "elements": {
+    "big": {"circle": "O", "radius": 6, "color": "base"},
+    "path": {"trace": "K", "param": "w", "from": 0, "every": 4, "color": "sub"},
+    "ball": {"circle": "K", "radius": 2, "color": "main"},
+    "spoke": {"segment": ["K", "S"], "color": "main"},
+    "k": {"dot": "K", "color": "main"},
+    "o": {"dot": "O", "color": "base"},
+    "ok": {"segment": ["O", "K"], "color": "sub"},
+    "r6": {"dimension": ["O", "H"], "value": 6, "unit": "cm"},
+    "r2": {"dimension": ["H", "K0"], "value": 2, "unit": "cm"},
+    "r8": {"dimension": ["O", "K0"], "value": 8, "unit": "cm"}
+  },
+  "initial": {"show": ["big", "ball", "spoke", "k", "o", "r6", "r2"]},
+  "hints": [
+    {"text": "3回転と思った人は注意。小さい円の中心が、どれだけ動くかを考えよう。", "highlight": ["ball", "spoke", "k", "big"]},
+    {"text": "円が1回転すると、円の中心は、円のまわりの長さと同じだけ進みます。", "highlight": ["ball", "spoke", "k"]}
+  ],
+  "steps": [
+    {"text": "[ball:小さい円]を1周させて、中心の[path:通ったあと]をかきます。円の中の線が、何回まわるか数えてみよう。", "show": ["path"], "hide": ["r6", "r2"], "highlight": ["ball", "spoke", "k", "path", "big"], "animate": {"w": 360}, "seconds": 8},
+    {"text": "中心の[path:通ったあと]は円です。半径は、大きい円と小さい円の半径の和です。", "formula": "6+2=8", "show": ["ok", "r8"], "highlight": ["path", "ok", "k", "o", "big"]},
+    {"text": "[path:中心が動いた長さ]を求めます。", "formula": "8×2×3.14=50.24", "highlight": ["path", "ok", "k", "o"]},
+    {"text": "円が1回転すると、中心は[ball:小さい円]のまわりの長さだけ進みます。", "formula": "2×2×3.14=12.56", "show": ["r2"], "hide": ["r8", "ok"], "highlight": ["ball", "spoke", "k"]},
+    {"text": "中心が動いた長さを、1回転で進む長さでわります。大きい円のまわりを回る分、3回転より1回転多くなります。", "formula": "50.24÷12.56=4", "show": ["r6"], "highlight": ["path", "ball", "spoke", "k", "big"]}
+  ],
+  "explore": {"params": ["w"], "readouts": [{"label": "回転した数", "value": {"div": [{"mul": [4, {"param": "w"}]}, 360]}, "unit": "回転"}]},
+  "answer": {"text": "4回転", "checks": [{"value": {"div": [{"length": ["O", "K"]}, {"length": ["K", "S"]}]}, "equals": 4}]},
+  "point": "転がる円の回転の数は、「中心が動いた長さ÷円のまわりの長さ」です。"
+}

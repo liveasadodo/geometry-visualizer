@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "b7",
+  "field": "angle",
+  "level": 2,
+  "title": "星形の5つの角",
+  "statement": "5本のまっすぐな線で、図のような星形をかきました。角ア、イ、ウ、エ、オの和は何度ですか。",
+  "view": [0, 0, 10, 10],
+  "params": {
+    "a": {"value": 5, "min": 3, "max": 7, "step": 0.1, "label": "点Aの位置"}
+  },
+  "points": {
+    "A": {"xy": [{"param": "a"}, 10]},
+    "B": {"xy": [0, 6.4]},
+    "C": {"xy": [1.9, 0]},
+    "D": {"xy": [8.1, 0.2]},
+    "E": {"xy": [10, 6.6]},
+    "P": {"intersect": [["A", "C"], ["B", "E"]]},
+    "Q": {"intersect": [["A", "D"], ["B", "E"]]}
+  },
+  "elements": {
+    "pce": {"polygon": ["P", "C", "E"], "color": "accent"},
+    "qbd": {"polygon": ["Q", "B", "D"], "color": "main"},
+    "apq": {"polygon": ["A", "P", "Q"], "color": "sub"},
+    "ac": {"segment": ["A", "C"], "color": "base"},
+    "ce": {"segment": ["C", "E"], "color": "base"},
+    "eb": {"segment": ["E", "B"], "color": "base"},
+    "bd": {"segment": ["B", "D"], "color": "base"},
+    "da": {"segment": ["D", "A"], "color": "base"},
+    "gA": {"angle": ["C", "A", "D"], "color": "sub", "text": "ア", "size": 1},
+    "gB": {"angle": ["E", "B", "D"], "color": "main", "text": "イ", "size": 1},
+    "gC": {"angle": ["A", "C", "E"], "color": "accent", "text": "ウ", "size": 1},
+    "gD": {"angle": ["B", "D", "A"], "color": "main", "text": "エ", "size": 1},
+    "gE": {"angle": ["C", "E", "B"], "color": "accent", "text": "オ", "size": 1},
+    "xP": {"angle": ["A", "P", "E"], "color": "accent", "text": "ウ+オ", "size": 0.7},
+    "yP": {"angle": ["A", "P", "E"], "color": "accent", "text": "", "size": 0.7},
+    "xQ": {"angle": ["A", "Q", "B"], "color": "main", "text": "イ+エ", "size": 0.7},
+    "yQ": {"angle": ["A", "Q", "B"], "color": "main", "text": "", "size": 0.8},
+    "nA": {"label": "A", "text": "A", "dir": "n"},
+    "nB": {"label": "B", "text": "B", "dir": "w"},
+    "nC": {"label": "C", "text": "C", "dir": "sw"},
+    "nD": {"label": "D", "text": "D", "dir": "se"},
+    "nE": {"label": "E", "text": "E", "dir": "e"},
+    "nP": {"label": "P", "text": "P", "dir": "sw"},
+    "nQ": {"label": "Q", "text": "Q", "dir": "se"}
+  },
+  "initial": {"show": ["ac", "ce", "eb", "bd", "da", "gA", "gB", "gC", "gD", "gE", "nA", "nB", "nC", "nD", "nE"]},
+  "hints": [
+    {"text": "1つずつの角の大きさは分かりません。5つの角を、1つの三角形に集められないかな?", "highlight": ["ac", "ce", "eb", "bd", "da"]},
+    {"text": "三角形の外角は、となり合わない2つの内角の和です。ウとオをふくむ三角形をさがそう。", "highlight": ["ac", "ce", "eb"]}
+  ],
+  "steps": [
+    {"text": "[pce:三角形PCE]に注目します。点Pの所の外角は、となり合わない2つの内角、ウとオの和です。", "show": ["pce", "xP", "nP"], "hide": ["gA"], "highlight": ["pce", "ac", "ce", "eb"]},
+    {"text": "[qbd:三角形QBD]でも同じです。点Qの所の外角は、イとエの和です。", "show": ["qbd", "xQ", "yP", "nQ"], "hide": ["pce", "xP"], "highlight": ["qbd", "bd", "da", "eb"]},
+    {"text": "5つの角が、[apq:三角形APQ]に全部集まりました。アと、ウ+オと、イ+エで、三角形の3つの内角です。", "show": ["apq", "yQ", "gA"], "hide": ["qbd", "xQ"], "highlight": ["apq", "ac", "da", "eb"]},
+    {"text": "三角形の内角の和は180°です。だから、5つの角の和も180°です。", "highlight": ["apq", "ac", "ce", "eb", "bd", "da"]}
+  ],
+  "explore": {"params": ["a"], "readouts": [{"label": "5つの角の和", "value": {"add": [{"angle": ["C", "A", "D"]}, {"angle": ["E", "B", "D"]}, {"angle": ["A", "C", "E"]}, {"angle": ["B", "D", "A"]}, {"angle": ["C", "E", "B"]}]}, "unit": "°"}]},
+  "answer": {"text": "180°", "checks": [{"value": {"add": [{"angle": ["C", "A", "D"]}, {"angle": ["E", "B", "D"]}, {"angle": ["A", "C", "E"]}, {"angle": ["B", "D", "A"]}, {"angle": ["C", "E", "B"]}]}, "equals": 180}, {"value": {"sub": [{"angle": ["A", "P", "E"]}, {"add": [{"angle": ["A", "C", "E"]}, {"angle": ["C", "E", "B"]}]}]}, "equals": 0}]},
+  "point": "星形の角は、外角を使って1つの三角形に集めよう。どんな形の星形でも、5つの角の和は180°です。"
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "a13",
+  "field": "area",
+  "level": 2,
+  "title": "直角がぶつかる長方形",
+  "statement": "AB=8cm、BC=14cmの長方形ABCDがあります。辺BCの上にBE=4cmとなる点Eをとり、角AEFが90°になるように、辺CDの上に点Fをとります。CFの長さは何cmですか。",
+  "view": [0, 0, 14, 8],
+  "params": {
+    "e": {"value": 4, "min": 2, "max": 12, "step": 1, "label": "BEの長さ", "unit": "cm"}
+  },
+  "points": {
+    "A": {"xy": [0, 8]},
+    "B": {"xy": [0, 0]},
+    "C": {"xy": [14, 0]},
+    "D": {"xy": [14, 8]},
+    "E": {"xy": [{"param": "e"}, 0]},
+    "X": {"rotate": "A", "center": "E", "deg": -90},
+    "F": {"intersect": [["E", "X"], ["C", "D"]]}
+  },
+  "elements": {
+    "rect": {"polygon": ["A", "B", "C", "D"], "color": "base"},
+    "abe": {"polygon": ["A", "B", "E"], "color": "main"},
+    "ecf": {"polygon": ["E", "C", "F"], "color": "accent"},
+    "ae": {"segment": ["A", "E"], "color": "base"},
+    "ef": {"segment": ["E", "F"], "color": "base"},
+    "r": {"angle": ["A", "E", "F"], "color": "base", "text": ""},
+    "rB": {"angle": ["A", "B", "E"], "color": "base", "text": ""},
+    "rC": {"angle": ["E", "C", "F"], "color": "base", "text": ""},
+    "a1": {"angle": ["B", "A", "E"], "color": "sub", "text": "○", "size": 1.4},
+    "a2": {"angle": ["A", "E", "B"], "color": "main", "text": "×", "size": 0.7},
+    "a3": {"angle": ["C", "E", "F"], "color": "sub", "text": "○", "size": 1.4},
+    "a4": {"angle": ["E", "F", "C"], "color": "main", "text": "×", "size": 0.7},
+    "d8": {"dimension": ["A", "B"], "value": 8, "unit": "cm"},
+    "d4": {"dimension": ["B", "E"], "value": {"param": "e"}, "unit": "cm"},
+    "d10": {"dimension": ["E", "C"], "value": {"sub": [14, {"param": "e"}]}, "unit": "cm"},
+    "x": {"dimension": ["C", "F"], "text": "?"},
+    "d5": {"dimension": ["C", "F"], "value": {"div": [{"mul": [{"param": "e"}, {"sub": [14, {"param": "e"}]}]}, 8]}, "unit": "cm"},
+    "nA": {"label": "A", "text": "A", "dir": "nw"},
+    "nB": {"label": "B", "text": "B", "dir": "sw"},
+    "nC": {"label": "C", "text": "C", "dir": "se"},
+    "nD": {"label": "D", "text": "D", "dir": "ne"},
+    "nE": {"label": "E", "text": "E", "dir": "s"},
+    "nF": {"label": "F", "text": "F", "dir": "ne"}
+  },
+  "initial": {"show": ["rect", "ae", "ef", "r", "d8", "d4", "x", "nA", "nB", "nC", "nD", "nE", "nF"]},
+  "hints": [
+    {"text": "直角の両どなりに、直角三角形が2つあります。角の大きさをくらべてみよう。", "highlight": ["ae", "ef", "rect"]},
+    {"text": "同じ大きさの角に、○や×の印をつけてみよう。", "highlight": ["ae", "ef", "rect"]}
+  ],
+  "steps": [
+    {"text": "[abe:三角形ABE]の角に、○と×の印をつけます。角Bが90°なので、○と×を合わせると90°です。", "show": ["abe", "a1", "a2", "rB"], "hide": ["x"], "highlight": ["abe", "ae"]},
+    {"text": "点Eで、辺BCは一直線の180°です。90°をひくと、×と角FECで90°なので、角FECは○と同じ大きさです。", "show": ["ecf", "a3"], "highlight": ["abe", "ecf", "ae", "ef"]},
+    {"text": "2つの角が等しいので、[abe:三角形ABE]と[ecf:三角形ECF]は相似です。直角をはさむ辺の比は、8:4=2:1です。", "show": ["a4", "rC"], "highlight": ["abe", "ecf", "ae", "ef"]},
+    {"text": "[ecf:三角形ECF]でも、EC:CFは2:1です。まず、ECを求めます。", "formula": "14−4=10", "show": ["d10"], "hide": ["a1", "a2", "a3", "a4"], "highlight": ["ecf", "ef"]},
+    {"text": "CFは、ECの半分の長さです。", "formula": "10÷2=5", "show": ["d5"], "highlight": ["ecf", "ef", "abe", "ae"]}
+  ],
+  "explore": {"params": ["e"], "readouts": [{"label": "CFの長さ", "value": {"length": ["C", "F"]}, "unit": "cm"}]},
+  "answer": {"text": "5cm", "checks": [{"value": {"length": ["C", "F"]}, "equals": 5}, {"value": {"angle": ["A", "E", "F"]}, "equals": 90}]},
+  "point": "直角が直線にぶつかっていたら、両どなりの直角三角形は相似です。○と×をつけて確かめよう。"
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "c7",
+  "field": "motion",
+  "level": 2,
+  "title": "重なる正方形と長方形",
+  "statement": "1辺6cmの正方形が、直線の上を毎秒2cmで右へ動きます。はじめ、たて4cm、横10cmの長方形までは2cmはなれています。重なった部分の面積が16cm²になるのは、出発して何秒後と何秒後ですか。",
+  "view": [-8, -10, 16, 6],
+  "params": {
+    "t": {"value": 0, "min": 0, "max": 9, "step": 0.25, "label": "時間", "unit": "秒"},
+    "s": {"value": 0}
+  },
+  "points": {
+    "S0": {"xy": [{"sub": [{"mul": [2, {"param": "t"}]}, 8]}, 0]},
+    "S1": {"xy": [{"sub": [{"mul": [2, {"param": "t"}]}, 2]}, 0]},
+    "S2": {"xy": [{"sub": [{"mul": [2, {"param": "t"}]}, 2]}, 6]},
+    "S3": {"xy": [{"sub": [{"mul": [2, {"param": "t"}]}, 8]}, 6]},
+    "R0": {"xy": [0, 0]},
+    "R1": {"xy": [10, 0]},
+    "R2": {"xy": [10, 4]},
+    "R3": {"xy": [0, 4]},
+    "g0": {"xy": [-8, 0]},
+    "g1": {"xy": [16, 0]},
+    "M0": {"xy": [{"max": [0, {"sub": [{"mul": [2, {"param": "t"}]}, 8]}]}, 4]},
+    "M1": {"xy": [{"min": [10, {"sub": [{"mul": [2, {"param": "t"}]}, 2]}]}, 4]},
+    "G": {"xy": [{"add": [-6, {"mul": [{"param": "t"}, 2.2222222222222223]}]}, {"add": [-10, {"mul": [{"mul": [4, {"max": [0, {"sub": [{"min": [10, {"sub": [{"mul": [2, {"param": "t"}]}, 2]}]}, {"max": [0, {"sub": [{"mul": [2, {"param": "t"}]}, 8]}]}]}]}]}, 0.225]}]}]}
+  },
+  "elements": {
+    "ground": {"segment": ["g0", "g1"], "color": "base"},
+    "rect": {"polygon": ["R0", "R1", "R2", "R3"], "color": "base"},
+    "sq": {"polygon": ["S0", "S1", "S2", "S3"], "color": "main"},
+    "both": {"overlap": ["sq", "rect"], "color": "sub"},
+    "graph": {"graph": {"param": "s", "value": {"mul": [4, {"max": [0, {"sub": [{"min": [10, {"sub": [{"mul": [2, {"param": "s"}]}, 2]}]}, {"max": [0, {"sub": [{"mul": [2, {"param": "s"}]}, 8]}]}]}]}]}, "x": [0, 9], "y": [0, 24], "every": 0.25, "box": [-6, -10, 14, -4.6], "xTicks": [1, 3, 5, 7, 9], "yTicks": [16, 24], "xLabel": "秒", "yLabel": "cm²", "guide": 16}, "color": "main"},
+    "g": {"dot": "G", "color": "sub"},
+    "d6": {"dimension": ["S0", "S1"], "value": 6, "unit": "cm"},
+    "d2": {"dimension": ["S1", "R0"], "value": 2, "unit": "cm"},
+    "d10": {"dimension": ["R0", "R1"], "value": 10, "unit": "cm"},
+    "d4": {"dimension": ["R1", "R2"], "value": 4, "unit": "cm"},
+    "w4": {"dimension": ["M1", "M0"], "value": 4, "unit": "cm"}
+  },
+  "initial": {"show": ["ground", "rect", "sq", "d6", "d2", "d10", "d4"]},
+  "hints": [
+    {"text": "重なった部分は、いつも長方形です。たての長さは、いつも4cmです。", "highlight": ["sq", "rect"]},
+    {"text": "重なりは、だんだん大きくなり、しばらく同じで、また小さくなります。16cm²になるのは2回です。", "highlight": ["sq", "rect"]}
+  ],
+  "steps": [
+    {"text": "正方形を動かして、[both:重なった部分]の面積をグラフにかきます。16cm²になる時は、2回あります。", "show": ["both", "graph", "g"], "hide": ["d6", "d2"], "highlight": ["sq", "rect", "both", "ground", "g"], "animate": {"t": 9, "s": 9}, "seconds": 6},
+    {"text": "[both:重なった部分]のたては、いつも4cmです。面積が16cm²になる時の横の長さを求めます。", "formula": "16÷4=4", "highlight": ["both", "sq", "rect", "ground", "g"]},
+    {"text": "1回目は、入っていく時です。正方形の右の辺が、2cm進んで長方形に着き、さらに4cm進んだ時です。", "formula": "(2+4)÷2=3", "show": ["w4"], "hide": ["d10"], "highlight": ["both", "sq", "rect", "ground", "g"], "animate": {"t": 3}, "seconds": 2.5},
+    {"text": "2回目は、出ていく時です。正方形の左の辺は、はじめ長方形の8cm左にあり、長方形に6cm入った所まで進みます。", "formula": "(8+10−4)÷2=7", "highlight": ["both", "sq", "rect", "ground", "g"], "animate": {"t": 7}, "seconds": 2.5}
+  ],
+  "explore": {"params": ["t"], "readouts": [{"label": "重なった部分の面積", "value": {"mul": [4, {"max": [0, {"sub": [{"min": [10, {"sub": [{"mul": [2, {"param": "t"}]}, 2]}]}, {"max": [0, {"sub": [{"mul": [2, {"param": "t"}]}, 8]}]}]}]}]}, "unit": "cm²"}]},
+  "answer": {"text": "3秒後と7秒後", "checks": [{"with": {"t": 3}, "value": {"mul": [4, {"length": ["M0", "M1"]}]}, "equals": 16}, {"with": {"t": 7}, "value": {"mul": [4, {"length": ["M0", "M1"]}]}, "equals": 16}, {"at": "end", "value": {"mul": [4, {"max": [0, {"sub": [{"min": [10, {"sub": [{"mul": [2, {"param": "t"}]}, 2]}]}, {"max": [0, {"sub": [{"mul": [2, {"param": "t"}]}, 8]}]}]}]}]}, "equals": 16}]},
+  "point": "動く図形の重なりは、「入る時」「全部入った時」「出る時」に場面を分けて考えよう。"
+}

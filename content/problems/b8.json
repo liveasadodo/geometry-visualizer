@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "b8",
+  "field": "angle",
+  "level": 2,
+  "title": "○と×で考える角",
+  "statement": "角Aが70°の三角形ABCがあります。角Bを半分に分ける線と、角Cを半分に分ける線が、点Iで交わっています。角BICの大きさは何度ですか。",
+  "view": [0, 0, 10, 7.2],
+  "params": {
+    "b": {"value": 60, "min": 40, "max": 75, "step": 1, "label": "角Bの大きさ", "unit": "°"}
+  },
+  "points": {
+    "B": {"xy": [0, 0]},
+    "C": {"xy": [10, 0]},
+    "b1": {"rotate": "C", "center": "B", "deg": {"param": "b"}},
+    "c1": {"rotate": "B", "center": "C", "deg": {"mul": [-1, {"sub": [110, {"param": "b"}]}]}},
+    "A": {"intersect": [["B", "b1"], ["C", "c1"]]},
+    "b2": {"rotate": "C", "center": "B", "deg": {"div": [{"param": "b"}, 2]}},
+    "c2": {"rotate": "B", "center": "C", "deg": {"mul": [-1, {"div": [{"sub": [110, {"param": "b"}]}, 2]}]}},
+    "I": {"intersect": [["B", "b2"], ["C", "c2"]]}
+  },
+  "elements": {
+    "abc": {"polygon": ["A", "B", "C"], "color": "main"},
+    "ibc": {"polygon": ["I", "B", "C"], "color": "accent"},
+    "bi": {"segment": ["B", "I"], "color": "base"},
+    "ci": {"segment": ["C", "I"], "color": "base"},
+    "aA": {"angle": ["B", "A", "C"], "color": "main"},
+    "o1": {"angle": ["C", "B", "I"], "color": "sub", "text": "○", "size": 1.6},
+    "o2": {"angle": ["I", "B", "A"], "color": "sub", "text": "○", "size": 1.9},
+    "x1": {"angle": ["B", "C", "I"], "color": "accent", "text": "×", "size": 1.6},
+    "x2": {"angle": ["I", "C", "A"], "color": "accent", "text": "×", "size": 1.9},
+    "q": {"angle": ["B", "I", "C"], "color": "sub", "text": "?", "size": 0.7},
+    "v": {"angle": ["B", "I", "C"], "color": "sub", "size": 0.7},
+    "nA": {"label": "A", "text": "A", "dir": "n"},
+    "nB": {"label": "B", "text": "B", "dir": "sw"},
+    "nC": {"label": "C", "text": "C", "dir": "se"},
+    "nI": {"label": "I", "text": "I", "dir": "n"}
+  },
+  "initial": {"show": ["abc", "bi", "ci", "aA", "q", "nA", "nB", "nC", "nI"]},
+  "hints": [
+    {"text": "半分に分けた角は、大きさが同じです。同じ印をつけてみよう。", "highlight": ["abc", "bi", "ci"]},
+    {"text": "○や×が何度かは分かりません。でも、○と×を合わせた大きさなら分かります。", "highlight": ["abc", "bi", "ci"]}
+  ],
+  "steps": [
+    {"text": "角Bを分けた2つの角に○、角Cを分けた2つの角に×の印をつけます。", "show": ["o1", "o2", "x1", "x2"], "hide": ["q"], "highlight": ["abc", "bi", "ci"]},
+    {"text": "[abc:三角形ABC]の内角の和は180°です。70°をひくと、○2つと×2つの和になります。", "formula": "180−70=110", "highlight": ["abc"]},
+    {"text": "○2つと×2つで110°なので、○1つと×1つの和は、その半分です。", "formula": "110÷2=55", "highlight": ["abc", "bi", "ci"]},
+    {"text": "[ibc:三角形IBC]には、○と×が1つずつあります。180°から、○と×の和をひきます。", "formula": "180−55=125", "show": ["ibc", "v"], "hide": ["o2", "x2"], "highlight": ["ibc", "bi", "ci"]}
+  ],
+  "explore": {"params": ["b"], "readouts": [{"label": "角BAC(いつも70°)", "value": {"angle": ["B", "A", "C"]}, "unit": "°"}, {"label": "角BIC", "value": {"angle": ["B", "I", "C"]}, "unit": "°"}]},
+  "answer": {"text": "125°", "checks": [{"value": {"angle": ["B", "I", "C"]}, "equals": 125}, {"value": {"angle": ["B", "A", "C"]}, "equals": 70}, {"value": {"sub": [{"angle": ["A", "B", "I"]}, {"angle": ["I", "B", "C"]}]}, "equals": 0}]},
+  "point": "1つずつ求められない角は、○や×で表そう。「○と×の和」が分かれば、答えが出ることがあります。"
+}

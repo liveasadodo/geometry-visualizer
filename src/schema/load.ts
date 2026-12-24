@@ -14,5 +14,5 @@ export function loadProblems(
     else if (result.problem.id !== name) report(`問題「${name}」のidがファイル名と違います: ${result.problem.id}`);
     else problems.push(result.problem);
   }
-  return problems.sort((a, b) => a.level - b.level || a.id.localeCompare(b.id));
+  return problems.sort((a, b) => a.level - b.level || a.id.localeCompare(b.id, 'en', { numeric: true }));
 }

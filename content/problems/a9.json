@@ -1,0 +1,65 @@
+{
+  "version": 1, "id": "a9", "field": "area", "level": 3,
+  "title": "交わる2本の線と比",
+  "statement": "三角形ABCの辺BCの上に点Dがあり、BD:DC=1:2です。辺ABの真ん中の点をE、ADとCEの交わる点をFとします。ADが15cmの時、AFの長さは何cmですか。",
+  "view": [0, 0, 18, 14.4],
+  "params": {
+    "a": { "value": 10.2, "min": 2, "max": 16, "step": 0.1, "label": "頂点Aの位置" },
+    "k": { "value": 0 }
+  },
+  "points": {
+    "A": { "xy": [{ "param": "a" }, 14.4] }, "B": { "xy": [0, 0] }, "C": { "xy": [18, 0] }, "D": { "xy": [6, 0] },
+    "E": { "along": ["A", "B"], "ratio": 0.5 },
+    "F": { "intersect": [["A", "D"], ["C", "E"]] },
+    "G": { "along": ["B", "E"], "ratio": { "div": [1, 3] } },
+    "T": { "along": ["D", "G"], "ratio": { "param": "k" } }
+  },
+  "elements": {
+    "abc": { "polygon": ["A", "B", "C"], "color": "base" },
+    "bce": { "polygon": ["B", "C", "E"], "color": "accent" },
+    "agd": { "polygon": ["A", "G", "D"], "color": "main" },
+    "ad": { "segment": ["A", "D"], "color": "base" }, "ce": { "segment": ["C", "E"], "color": "base" },
+    "ceP": { "segment": ["C", "E"], "color": "sub", "parallel": true },
+    "dg": { "segment": ["D", "T"], "color": "sub", "parallel": true },
+    "af": { "segment": ["A", "F"], "color": "main" },
+    "tAE": { "segment": ["A", "E"], "color": "base", "ticks": 2 }, "tEB": { "segment": ["E", "B"], "color": "base", "ticks": 2 },
+    "d1": { "dimension": ["B", "D"], "text": "1" }, "d2": { "dimension": ["D", "C"], "text": "2" },
+    "dAD": { "dimension": ["D", "A"], "value": 15, "unit": "cm" },
+    "rGB": { "dimension": ["G", "B"], "text": "①" }, "rEG": { "dimension": ["E", "G"], "text": "②" }, "rAE": { "dimension": ["A", "E"], "text": "③" },
+    "rAF": { "dimension": ["F", "A"], "text": "③" }, "rFD": { "dimension": ["D", "F"], "text": "②" },
+    "dAF": { "dimension": ["F", "A"], "value": 9, "unit": "cm" },
+    "nA": { "label": "A", "text": "A", "dir": "n" }, "nB": { "label": "B", "text": "B", "dir": "sw" }, "nC": { "label": "C", "text": "C", "dir": "se" },
+    "nD": { "label": "D", "text": "D", "dir": "s" }, "nE": { "label": "E", "text": "E", "dir": "nw" }, "nF": { "label": "F", "text": "F", "dir": "sw" },
+    "nG": { "label": "G", "text": "G", "dir": "nw" }
+  },
+  "initial": { "show": ["abc", "ad", "ce", "tAE", "tEB", "d1", "d2", "dAD", "nA", "nB", "nC", "nD", "nE", "nF"] },
+  "hints": [
+    { "text": "このままでは、相似な三角形が見つかりません。平行な線を1本ひいてみよう。", "highlight": ["abc", "ad", "ce"] },
+    { "text": "点Dを通って、CEに平行な線をひくと、BD:DCの比を、辺ABの上に移せます。", "highlight": ["abc", "ce", "ad"] }
+  ],
+  "steps": [
+    { "text": "点Dを通り、[ceP:CE]に平行な補助線[dg:DG]をひきます。GはAB上の点です。",
+      "show": ["ceP", "dg", "nG"], "highlight": ["ceP", "dg", "abc"], "animate": { "k": 1 }, "seconds": 1.5 },
+    { "text": "[bce:三角形BCE]の中で、DGとCEは平行です。だから、BG:GEは、BD:DCと同じ1:2です。",
+      "show": ["bce", "rGB", "rEG"], "hide": ["tAE", "tEB"], "highlight": ["bce", "ceP", "dg"] },
+    { "text": "BEは①と②を合わせた③です。Eは真ん中の点なので、AEも③です。",
+      "formula": "1+2=3", "show": ["rAE"], "highlight": ["abc", "bce"] },
+    { "text": "次は[agd:三角形AGD]を見ます。EFとGDは平行なので、AF:FDは、AE:EGと同じ3:2です。",
+      "show": ["agd", "rAF", "rFD"], "hide": ["bce", "rGB", "dAD", "d1", "d2"], "highlight": ["agd", "ceP", "dg"] },
+    { "text": "AD=15cmを3:2に分けます。[af:AF]は、5つに分けた3つ分です。",
+      "formula": "15÷(3+2)×3=9", "show": ["af", "dAF"], "hide": ["agd", "rAF", "rFD", "rAE", "rEG"], "highlight": ["af", "ad", "abc"] }
+  ],
+  "explore": {
+    "params": ["a"],
+    "readouts": [{ "label": "AF÷FD(いつも3÷2)", "value": { "div": [{ "length": ["A", "F"] }, { "length": ["F", "D"] }] }, "unit": "" }]
+  },
+  "answer": {
+    "text": "9cm",
+    "checks": [
+      { "value": { "length": ["A", "F"] }, "equals": 9 },
+      { "value": { "length": ["A", "D"] }, "equals": 15 },
+      { "value": { "sub": [{ "angle": ["B", "D", "G"] }, { "angle": ["B", "C", "E"] }] }, "equals": 0 }
+    ]
+  },
+  "point": "線が交わる図で比を求める時は、平行な補助線を1本ひこう。はなれた所の比を、1本の辺に集められます。"
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1, "id": "a8", "field": "area", "level": 2,
+  "title": "角がどれも120°の六角形",
+  "statement": "六角形ABCDEFの6つの角は、どれも120°です。AB=2cm、BC=7cm、CD=3cm、DE=5cmの時、この六角形のまわりの長さは何cmですか。",
+  "view": [0, 0, 12, 10.4],
+  "params": { "k": { "value": 0 } },
+  "points": {
+    "P": { "xy": [0, 0] }, "Q": { "xy": [12, 0] }, "R": { "rotate": "Q", "center": "P", "deg": 60 },
+    "A": { "along": ["P", "R"], "ratio": { "div": [2, 12] } }, "B": { "xy": [2, 0] }, "C": { "xy": [9, 0] },
+    "D": { "along": ["Q", "R"], "ratio": { "div": [3, 12] } }, "E": { "along": ["Q", "R"], "ratio": { "div": [8, 12] } },
+    "F": { "along": ["P", "R"], "ratio": { "div": [8, 12] } },
+    "mP": { "along": ["A", "B"], "ratio": 0.5 }, "mQ": { "along": ["C", "D"], "ratio": 0.5 }, "mR": { "along": ["E", "F"], "ratio": 0.5 },
+    "tP": { "along": ["mP", "P"], "ratio": { "param": "k" } }, "tQ": { "along": ["mQ", "Q"], "ratio": { "param": "k" } },
+    "tR": { "along": ["mR", "R"], "ratio": { "param": "k" } }
+  },
+  "elements": {
+    "cP": { "polygon": ["A", "B", "tP"], "color": "accent" },
+    "cQ": { "polygon": ["C", "D", "tQ"], "color": "accent" },
+    "cR": { "polygon": ["E", "F", "tR"], "color": "sub" },
+    "hex": { "polygon": ["A", "B", "C", "D", "E", "F"], "color": "main" },
+    "pq": { "segment": ["P", "Q"], "color": "sub" }, "qr": { "segment": ["Q", "R"], "color": "sub" }, "rp": { "segment": ["R", "P"], "color": "sub" },
+    "aB": { "angle": ["A", "B", "C"], "color": "base" },
+    "dAB": { "dimension": ["A", "B"], "value": 2, "unit": "cm" }, "dBC": { "dimension": ["B", "C"], "value": 7, "unit": "cm" },
+    "dCD": { "dimension": ["C", "D"], "value": 3, "unit": "cm" }, "dDE": { "dimension": ["D", "E"], "value": 5, "unit": "cm" },
+    "dEF": { "dimension": ["E", "F"], "value": 4, "unit": "cm" }, "dFA": { "dimension": ["F", "A"], "value": 6, "unit": "cm" },
+    "dPQ": { "dimension": ["P", "Q"], "value": 12, "unit": "cm" },
+    "nA": { "label": "A", "text": "A", "dir": "w" }, "nB": { "label": "B", "text": "B", "dir": "s" }, "nC": { "label": "C", "text": "C", "dir": "s" },
+    "nD": { "label": "D", "text": "D", "dir": "e" }, "nE": { "label": "E", "text": "E", "dir": "e" }, "nF": { "label": "F", "text": "F", "dir": "w" },
+    "nP": { "label": "P", "text": "P", "dir": "sw" }, "nQ": { "label": "Q", "text": "Q", "dir": "se" }, "nR": { "label": "R", "text": "R", "dir": "n" }
+  },
+  "initial": { "show": ["hex", "aB", "dAB", "dBC", "dCD", "dDE", "nA", "nB", "nC", "nD", "nE", "nF"] },
+  "hints": [
+    { "text": "角が120°なら、その外側の角は何度かな? 辺をのばして考えてみよう。", "highlight": ["hex"] },
+    { "text": "辺BC、DE、FAを、両側にのばしてみよう。大きな三角形ができます。", "highlight": ["hex"] }
+  ],
+  "steps": [
+    { "text": "辺BC、DE、FAをのばすと、三角形PQRができます。のばした所の角は、どれも60°です。",
+      "formula": "180−120=60", "show": ["cP", "cQ", "cR", "nP", "nQ", "nR"], "hide": ["aB"], "highlight": ["cP", "cQ", "cR", "hex"], "animate": { "k": 1 }, "seconds": 2 },
+    { "text": "角がどれも60°なので、すみの3つの三角形も、三角形PQRも、正三角形です。PB=2cm、CQ=3cmから、[pq:PQ]を求めます。",
+      "formula": "2+7+3=12", "show": ["pq", "dPQ"], "hide": ["dBC"], "highlight": ["pq", "cP", "cQ", "hex"] },
+    { "text": "[qr:QR]も12cmです。DQ=3cmとDE=5cmをひくと、[cR:上の正三角形]の1辺が分かり、EF=4cmです。",
+      "formula": "12−3−5=4", "show": ["qr", "dEF"], "hide": ["pq", "dPQ"], "highlight": ["qr", "cR", "cQ", "hex"] },
+    { "text": "[rp:RP]も12cmです。RF=4cmとAP=2cmをひくと、FAの長さです。",
+      "formula": "12−4−2=6", "show": ["rp", "dFA"], "hide": ["qr"], "highlight": ["rp", "cR", "cP", "hex"] },
+    { "text": "[hex:六角形]の6つの辺を、全部たします。",
+      "formula": "2+7+3+5+4+6=27", "show": ["dBC"], "hide": ["rp"], "highlight": ["hex"] }
+  ],
+  "answer": {
+    "text": "27cm",
+    "checks": [
+      { "value": { "add": [{ "length": ["A", "B"] }, { "length": ["B", "C"] }, { "length": ["C", "D"] }, { "length": ["D", "E"] }, { "length": ["E", "F"] }, { "length": ["F", "A"] }] }, "equals": 27 },
+      { "value": { "length": ["D", "E"] }, "equals": 5 },
+      { "value": { "angle": ["D", "E", "F"] }, "equals": 120 },
+      { "value": { "angle": ["F", "A", "B"] }, "equals": 120 }
+    ]
+  },
+  "point": "120°の角を見たら、辺をのばそう。外側に60°ができて、正三角形が見つかります。"
+}

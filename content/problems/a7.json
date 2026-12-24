@@ -1,0 +1,70 @@
+{
+  "version": 1, "id": "a7", "field": "area", "level": 2,
+  "title": "半円の中の三角形",
+  "statement": "直径ABが12cmの半円があります。弧の上に点Cをとったところ、角CABは15°になりました。三角形ABCの面積は何cm²ですか。",
+  "view": [-6, -3, 6, 6],
+  "params": {
+    "a": { "value": 15, "min": 5, "max": 40, "step": 1, "label": "角CAB", "unit": "°" },
+    "k": { "value": 0 }
+  },
+  "points": {
+    "O": { "xy": [0, 0] }, "A": { "xy": [-6, 0] }, "B": { "xy": [6, 0] },
+    "C": { "rotate": "B", "center": "O", "deg": { "mul": [2, { "param": "a" }] } },
+    "J": { "reflect": "C", "line": ["A", "B"] },
+    "H": { "along": ["C", "J"], "ratio": 0.5 },
+    "M": { "along": ["C", "J"], "ratio": { "param": "k" } }
+  },
+  "elements": {
+    "half": { "sector": "O", "from": "B", "sweep": 180, "color": "base" },
+    "tri": { "polygon": ["A", "B", "C"], "color": "main" },
+    "aoc": { "polygon": ["A", "O", "C"], "color": "accent" },
+    "och": { "polygon": ["O", "C", "H"], "color": "accent" },
+    "flip": { "polygon": ["O", "M", "H"], "color": "accent" },
+    "ao": { "segment": ["A", "O"], "color": "sub", "ticks": 2 },
+    "oc": { "segment": ["O", "C"], "color": "sub", "ticks": 2 },
+    "ch": { "segment": ["C", "H"], "color": "sub" },
+    "o": { "dot": "O", "color": "base" },
+    "aA": { "angle": ["B", "A", "C"], "color": "main", "size": 2 },
+    "aC": { "angle": ["A", "C", "O"], "color": "accent", "size": 2 },
+    "aO": { "angle": ["B", "O", "C"], "color": "sub", "size": 1.3 },
+    "aH": { "angle": ["C", "H", "O"], "color": "sub", "text": "" },
+    "dAB": { "dimension": ["A", "B"], "value": 12, "unit": "cm" },
+    "dCH": { "dimension": ["H", "C"], "value": 3, "unit": "cm" },
+    "nA": { "label": "A", "text": "A", "dir": "w" }, "nB": { "label": "B", "text": "B", "dir": "e" },
+    "nC": { "label": "C", "text": "C", "dir": "ne" }, "nO": { "label": "O", "text": "O", "dir": "nw" },
+    "nH": { "label": "H", "text": "H", "dir": "sw" }
+  },
+  "initial": { "show": ["half", "tri", "aA", "dAB", "nA", "nB", "nC"] },
+  "hints": [
+    { "text": "ABを底辺とすると、高さが分かれば面積が出ます。円の中心から、点Cに線をひいてみよう。", "highlight": ["tri", "half"] },
+    { "text": "円の中心をOとすると、OAとOCは、どちらも半径です。どんな三角形ができるかな?", "highlight": ["tri", "half"] }
+  ],
+  "steps": [
+    { "text": "円の中心OとCを結びます。OAとOCは半径なので、[aoc:三角形OAC]は二等辺三角形で、角OCAも15°です。",
+      "show": ["aoc", "ao", "oc", "o", "aC", "nO"], "hide": ["dAB"], "highlight": ["aoc", "ao", "oc", "o"] },
+    { "text": "角COBは、[aoc:三角形OAC]の外角です。となり合わない2つの内角の和になります。",
+      "formula": "15+15=30", "show": ["aO"], "highlight": ["aoc", "oc", "o"] },
+    { "text": "CからABに垂直な線[ch:CH]をひきます。[och:三角形OCH]を折り返して合わせると、1辺6cmの正三角形です。",
+      "show": ["och", "flip", "ch", "aH", "nH"], "hide": ["aoc", "aC", "ao"], "highlight": ["och", "flip", "ch", "oc", "o"], "animate": { "k": 1 }, "seconds": 2 },
+    { "text": "[ch:CH]は、正三角形の1辺のちょうど半分です。",
+      "formula": "6÷2=3", "show": ["dCH"], "highlight": ["och", "flip", "ch", "oc", "o"] },
+    { "text": "[tri:三角形ABC]の底辺は12cm、高さは3cmです。",
+      "formula": "12×3÷2=18", "show": ["dAB"], "hide": ["och", "flip", "aO", "dCH"], "highlight": ["tri", "ch"] }
+  ],
+  "explore": {
+    "params": ["a"],
+    "readouts": [
+      { "label": "角COB", "value": { "angle": ["C", "O", "B"] }, "unit": "°" },
+      { "label": "三角形ABCの面積", "value": { "area": "tri" }, "unit": "cm²" }
+    ]
+  },
+  "answer": {
+    "text": "18cm²",
+    "checks": [
+      { "value": { "area": "tri" }, "equals": 18 },
+      { "value": { "angle": ["C", "A", "B"] }, "equals": 15 },
+      { "value": { "length": ["C", "H"] }, "equals": 3 }
+    ]
+  },
+  "point": "円の問題でこまったら、円の上の点と中心を結ぼう。半径が2本できて、二等辺三角形が見つかります。"
+}

@@ -1,0 +1,63 @@
+{
+  "version": 1, "id": "c5", "field": "motion", "level": 2,
+  "title": "川に寄るいちばん近い道",
+  "statement": "まっすぐな川から60mの所に家A、100mの所に畑Bがあります。A、Bから川にひいた垂直な線が、川と交わる点をH、Kとすると、HKは120mです。Aを出て、川の岸の点Pで水をくみ、Bへ行きます。道のりが最も短くなる時、HPは何mですか。",
+  "view": [-10, -60, 130, 100],
+  "params": {
+    "p": { "value": 80, "min": 0, "max": 120, "step": 5, "label": "HPの長さ", "unit": "m" },
+    "k": { "value": 0 }
+  },
+  "points": {
+    "A": { "xy": [0, 60] }, "B": { "xy": [120, 100] }, "H": { "xy": [0, 0] }, "K": { "xy": [120, 0] },
+    "P": { "xy": [{ "param": "p" }, 0] },
+    "C": { "reflect": "A", "line": ["H", "K"] },
+    "Q": { "along": ["A", "C"], "ratio": { "param": "k" } },
+    "w0": { "xy": [-10, 0] }, "w1": { "xy": [130, 0] }
+  },
+  "elements": {
+    "tC": { "polygon": ["C", "H", "P"], "color": "main" }, "tB": { "polygon": ["B", "K", "P"], "color": "accent" },
+    "river": { "segment": ["w0", "w1"], "color": "sub" },
+    "ah": { "segment": ["A", "H"], "color": "base", "dash": true }, "bk": { "segment": ["B", "K"], "color": "base", "dash": true },
+    "hc": { "segment": ["H", "C"], "color": "base", "dash": true },
+    "ap": { "segment": ["A", "P"], "color": "main" }, "pb": { "segment": ["P", "B"], "color": "accent" },
+    "cp": { "segment": ["Q", "P"], "color": "main" },
+    "a": { "dot": "A", "color": "base" }, "b": { "dot": "B", "color": "base" }, "c": { "dot": "Q", "color": "main" }, "p": { "dot": "P", "color": "sub" },
+    "dA": { "dimension": ["A", "H"], "value": 60, "unit": "m" }, "dB": { "dimension": ["K", "B"], "value": 100, "unit": "m" },
+    "dC": { "dimension": ["H", "C"], "value": 60, "unit": "m" },
+    "dHK": { "dimension": ["H", "K"], "value": 120, "unit": "m" },
+    "r3": { "dimension": ["H", "P"], "text": "③" }, "r5": { "dimension": ["P", "K"], "text": "⑤" },
+    "dHP": { "dimension": ["H", "P"], "value": { "param": "p" }, "unit": "m" },
+    "nA": { "label": "A", "text": "A", "dir": "n" }, "nB": { "label": "B", "text": "B", "dir": "n" }, "nC": { "label": "C", "text": "C", "dir": "s" },
+    "nH": { "label": "H", "text": "H", "dir": "ne" }, "nK": { "label": "K", "text": "K", "dir": "nw" }, "nP": { "label": "P", "text": "P", "dir": "n" },
+    "nW": { "label": "w1", "text": "川", "dir": "e" }
+  },
+  "initial": { "show": ["river", "ah", "bk", "ap", "pb", "a", "b", "p", "dA", "dB", "dHK", "nA", "nB", "nH", "nK", "nP", "nW"] },
+  "hints": [
+    { "text": "折れ曲がった道のりは、そのままではくらべにくいです。まっすぐな線にできないかな?", "highlight": ["ap", "pb", "p", "river"] },
+    { "text": "川を折り目にして、Aを反対側に折り返してみよう。Pまでの長さは変わるかな?", "highlight": ["ap", "river", "a"] }
+  ],
+  "steps": [
+    { "text": "[p:点P]を動かすと、[ap:AからPまで]と[pb:PからBまで]の長さが、両方とも変わります。",
+      "highlight": ["ap", "pb", "p", "river"], "animate": { "p": 30 }, "seconds": 2 },
+    { "text": "川を折り目にして、Aを反対側のCに折り返します。[cp:CP]とAPは、いつも同じ長さです。",
+      "show": ["cp", "c", "hc", "dC", "nC"], "highlight": ["ap", "cp", "c", "p", "river"], "animate": { "k": 1 }, "seconds": 2 },
+    { "text": "AからPを通ってBまでの道のりは、CからPを通ってBまでと同じです。最も短いのは、C、P、Bが一直線の時です。",
+      "highlight": ["cp", "pb", "c", "p", "b", "river"], "animate": { "p": 45 }, "seconds": 2 },
+    { "text": "[tC:三角形CHP]と[tB:三角形BKP]は相似です。HP:PKは、CH:BK=60:100=3:5と同じです。",
+      "show": ["tC", "tB", "r3", "r5"], "hide": ["dHK", "ap"], "highlight": ["tC", "tB", "cp", "pb", "p"] },
+    { "text": "HK=120mを、3:5に分けます。HPは、8つに分けた3つ分です。",
+      "formula": "120÷(3+5)×3=45", "show": ["dHP", "ap"], "hide": ["r3", "r5", "tB"], "highlight": ["tC", "ap", "pb", "cp", "p", "river"] }
+  ],
+  "explore": {
+    "params": ["p"],
+    "readouts": [{ "label": "AからPを通ってBまで", "value": { "add": [{ "length": ["A", "P"] }, { "length": ["P", "B"] }] }, "unit": "m" }]
+  },
+  "answer": {
+    "text": "45m",
+    "checks": [
+      { "at": "end", "value": { "length": ["H", "P"] }, "equals": 45 },
+      { "at": "end", "value": { "sub": [{ "add": [{ "length": ["A", "P"] }, { "length": ["P", "B"] }] }, { "length": ["C", "B"] }] }, "equals": 0 }
+    ]
+  },
+  "point": "直線に寄り道する最も短い道は、片方の点を折り返して、まっすぐ結ぼう。"
+}

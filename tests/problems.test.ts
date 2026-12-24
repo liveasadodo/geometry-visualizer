@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { loadProblems } from '../src/schema/load';
 import { checkParams, parseProblem } from '../src/schema/parse';
 import { buildScene, measureAt, THINKING, type Shape } from '../src/scene/scene';
-import { distance, polygonArea, type Vec } from '../src/geometry/vec';
+import { angle, distance, polygonArea, type Vec } from '../src/geometry/vec';
 import { plainText } from '../src/text/parse';
 
 const dir = 'content/problems';
@@ -125,11 +125,80 @@ describe('図が、3.14の計算とは別の方法でも正しい', () => {
     };
     expect(Array.from({ length: 801 }, (_, i) => i / 100).find(sees)).toBe(7.5);
   });
+  it('A8: 6つの角はどれも120°', () => {
+    const h = pointsOf(shape('a8', THINKING, 'hex'));
+    h.forEach((p, i) => expect(angle(h.at(i - 1)!, p, h[(i + 1) % 6]!)).toBeCloseTo(120, 6));
+  });
+  it('B5: 2つの図形は、どの辺も同じ長さ', () => {
+    for (const id of ['six', 'five']) {
+      const h = pointsOf(shape('b5', THINKING, id));
+      h.forEach((p, i) => expect(distance(p, h.at(i - 1)!)).toBeCloseTo(4, 6));
+    }
+  });
+  it('C5: 道のりは45mの所で最も短い', () => {
+    const p = of('c5');
+    const at = (x: number) => measureAt(p, p.explore!.readouts[0]!.value, { k: 1, p: x });
+    for (let x = 0; x <= 120; x += 5) if (x !== 45) expect(at(x)).toBeGreaterThan(at(45));
+  });
+  it('D5: 転がる円は、ちょうど1回転で弧の端に着く', () => {
+    expect(length(shape('d5', 1, 'arc'))).toBeCloseTo(8 * Math.PI, 1);
+    const [center, mark] = pointsOf(shape('d5', 1, 'spoke')) as [Vec, Vec];
+    expect(distance(mark, [6 * Math.sqrt(3), -6])).toBeLessThan(1e-6);
+    expect(distance(center, mark)).toBeCloseTo(4, 6);
+  });
+  it('A10: アとイの面積は、円周率の差を除いて等しい', () => {
+    const [a, b] = ['ra', 'ri'].map((id) => polygonArea(pointsOf(shape('a10', THINKING, id))));
+    expect(Math.abs(a! - b!)).toBeLessThan(0.5);
+    // アと共通部分を合わせると、ちょうど半円になる(共通部分の角が欠けない)
+    expect(Math.abs(a! + polygonArea(pointsOf(shape('a10', 0, 'both'))) - 50 * Math.PI)).toBeLessThan(0.5);
+  });
+  it('B7: 点Aを動かしても、5つの角の和は180°', () => {
+    const p = of('b7');
+    for (let a = 3; a <= 7; a += 0.5) expect(measureAt(p, p.explore!.readouts[0]!.value, { a })).toBeCloseTo(180, 6);
+  });
+  it('C6: 辺BCが通った部分の面積', () => {
+    expect(polygonArea(pointsOf(shape('c6', 0, 'zone')))).toBeCloseTo(16 * Math.PI, 0);
+  });
+  it('C7: 重なりが16cm²になるのは2回だけで、図の重なりとも一致する', () => {
+    const p = of('c7');
+    const at = (t: number) => {
+      const s = buildScene(p, 0, 1, { overrides: { t } }).find((x) => x.id === 'both')!;
+      return pointsOf(s).length > 2 ? polygonArea(pointsOf(s)) : 0;
+    };
+    const times = Array.from({ length: 181 }, (_, i) => i / 20);
+    expect(times.filter((t) => Math.abs(at(t) - 16) < 1e-9)).toEqual([3, 7]);
+    for (const t of times) expect(measureAt(p, p.explore!.readouts[0]!.value, { t, s: 9 })).toBeCloseTo(at(t), 6);
+  });
+  it('C8: 転がった長さは、大きい円のまわりと等しい', () => {
+    // 円が回った角度から、中心が公転した分の1回転を除くと、ふれた長さの分の回転になる
+    const p = of('c8');
+    const turns = measureAt(p, p.explore!.readouts[0]!.value, { w: 360 });
+    expect((turns - 1) * 2 * Math.PI * 2).toBeCloseTo(2 * Math.PI * 6, 6);
+    expect(length(shape('c8', 0, 'path'))).toBeCloseTo(16 * Math.PI, 0);
+  });
+  it('D6: 柱をどこまで下ろしても、水の体積は720cm³', () => {
+    const p = of('d6');
+    for (let z = 0; z <= 8; z += 0.5) {
+      const depth = measureAt(p, { length: ['wa', 'we'] }, { z, q: 20 });
+      expect(120 * depth - 30 * Math.max(0, depth - z)).toBeCloseTo(720, 6);
+    }
+  });
+  it('D8: 立体のデータを数えても、面14、辺36、頂点24', () => {
+    const body = of('d8').elements.body!;
+    if (!('solid' in body)) throw new Error('立体ではない');
+    const edges = new Set(body.solid.flatMap((f) => f.map((a, i) => [a, f[(i + 1) % f.length]!].sort().join())));
+    expect([body.solid.length, edges.size, new Set(body.solid.flat()).size]).toEqual([14, 36, 24]);
+  });
   it('D3: 糸は3cmの所を通る時が最も短い', () => {
     const p = of('d3');
     const at = (q: number) => measureAt(p, p.explore!.readouts[0]!.value, { o: 1, q });
     for (let q = 0; q <= 9; q += 0.5) if (q !== 3) expect(at(q)).toBeGreaterThan(at(3));
   });
+});
+
+it('同じ難しさの中では、番号の順に並ぶ', () => {
+  const area2 = problems.filter((p) => p.field === 'area' && p.level === 2).map((p) => Number(p.id.slice(1)));
+  expect(area2).toEqual([...area2].sort((a, b) => a - b));
 });
 
 describe('不正なデータを理由つきで拒む(R7.2)', () => {

@@ -111,7 +111,7 @@ export function overlap(subject: Vec[], clip: Vec[]): Vec[] {
     input.forEach((p, j) => {
       const q = input[(j + 1) % input.length]!;
       const [dp, dq] = [inside(p), inside(q)];
-      if (dp >= 0) out.push(p);
+      if (dp >= -EPS) out.push(p); // 境界の上の点を、計算誤差で落とさない
       if ((dp > EPS && dq < -EPS) || (dp < -EPS && dq > EPS)) out.push(lerp(p, q, dp / (dp - dq)));
     });
   });

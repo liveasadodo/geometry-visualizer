@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "d7",
+  "field": "solid",
+  "level": 3,
+  "title": "電灯がつくる立方体のかげ",
+  "statement": "1辺4mの立方体が地面に置いてあります。頂点Aの真上の、地面から12mの高さに電灯Lがあります。地面にできる立方体のかげの面積は何m²ですか。立方体の底の部分は、かげにふくめません。",
+  "view": [-4.5, -7.0, 3.6, 8.9],
+  "params": {
+    "k": {"value": 0}
+  },
+  "space": {
+    "ca": {"xyz": [0, 0, 0]},
+    "cb": {"xyz": [4, 0, 0]},
+    "cc": {"xyz": [4, 4, 0]},
+    "cd": {"xyz": [0, 4, 0]},
+    "ce": {"xyz": [0, 0, 4]},
+    "cf": {"xyz": [4, 0, 4]},
+    "cg": {"xyz": [4, 4, 4]},
+    "ch": {"xyz": [0, 4, 4]},
+    "L": {"xyz": [0, 0, 12]},
+    "U": {"along": ["L", "cf"], "ratio": {"add": [1, {"mul": [0.5, {"param": "k"}]}]}},
+    "V": {"along": ["L", "cg"], "ratio": {"add": [1, {"mul": [0.5, {"param": "k"}]}]}},
+    "W": {"along": ["L", "ch"], "ratio": {"add": [1, {"mul": [0.5, {"param": "k"}]}]}},
+    "U0": {"xyz": [6, 0, 0]},
+    "V0": {"xyz": [6, 6, 0]},
+    "W0": {"xyz": [0, 6, 0]}
+  },
+  "camera": {"yaw": 155, "pitch": 28, "target": [2, 2, 5]},
+  "elements": {
+    "whole": {"polygon": ["ca", "U0", "V0", "W0"], "color": "accent"},
+    "shade": {"polygon": ["cb", "U0", "V0", "W0", "cd", "cc"], "color": "main"},
+    "foot": {"polygon": ["ca", "cb", "cc", "cd"], "color": "sub"},
+    "big": {"polygon": ["L", "ca", "U0"], "color": "main"},
+    "small": {"polygon": ["L", "ce", "cf"], "color": "accent"},
+    "cube": {"solid": [["ca", "cb", "cc", "cd"], ["ce", "cf", "cg", "ch"], ["ca", "cb", "cf", "ce"], ["cb", "cc", "cg", "cf"], ["cc", "cd", "ch", "cg"], ["cd", "ca", "ce", "ch"]], "color": "base"},
+    "la": {"segment": ["L", "ca"], "color": "base", "dash": true},
+    "lu": {"segment": ["L", "U"], "color": "sub"},
+    "lv": {"segment": ["L", "V"], "color": "sub"},
+    "lw": {"segment": ["L", "W"], "color": "sub"},
+    "lamp": {"dot": "L", "color": "sub"},
+    "d12": {"dimension": ["ca", "L"], "value": 12, "unit": "m"},
+    "d8": {"dimension": ["ce", "L"], "value": 8, "unit": "m"},
+    "d4": {"dimension": ["cb", "cc"], "value": 4, "unit": "m"},
+    "dU": {"dimension": ["U0", "ca"], "value": 6, "unit": "m"},
+    "e4": {"dimension": ["cf", "ce"], "value": 4, "unit": "m"},
+    "dV": {"dimension": ["U0", "V0"], "value": 6, "unit": "m"},
+    "nL": {"label": "L", "text": "L", "dir": "n"},
+    "nA": {"label": "ca", "text": "A", "dir": "n"}
+  },
+  "initial": {"show": ["cube", "la", "lamp", "d12", "d4", "nL", "nA"]},
+  "hints": [
+    {"text": "電灯の光は、まっすぐ進みます。光が立方体の上の頂点を通って、地面のどこに着くかな?", "highlight": ["cube", "lamp", "la"]},
+    {"text": "電灯をふくむ、たての面で切って見てみよう。相似な三角形が見つかります。", "highlight": ["cube", "lamp", "la"]}
+  ],
+  "steps": [
+    {"text": "電灯から、立方体の上の3つの頂点を通る[lu:光の線]を、地面までのばします。", "show": ["lu", "lv", "lw"], "hide": ["d4"], "highlight": ["lu", "lv", "lw", "lamp", "cube"], "animate": {"k": 1}, "seconds": 2.5},
+    {"text": "立方体の横の面にそって見ると、[small:小さい三角形]と[big:大きい三角形]は相似です。小さい方の高さを求めます。", "formula": "12−4=8", "show": ["big", "small", "d8", "e4"], "hide": ["lv", "lw", "d12", "nA"], "highlight": ["big", "small", "lu", "lamp"]},
+    {"text": "高さの比は8:12です。上の辺4mが、地面では何mに広がるかを求めます。", "formula": "4÷8×12=6", "show": ["dU"], "highlight": ["big", "small", "lu", "lamp"]},
+    {"text": "立方体の上の面は、地面では[whole:1辺6mの正方形]に広がります。ここから[foot:立方体の底]をのぞきます。", "show": ["whole", "foot", "dV", "lv", "lw"], "hide": ["big", "small", "d8", "e4", "dU", "cube"], "highlight": ["whole", "foot", "lu", "lv", "lw", "lamp"]},
+    {"text": "[shade:かげ]の面積は、2つの正方形の面積の差です。", "formula": "6×6−4×4=20", "show": ["shade", "cube"], "hide": ["whole", "foot"], "highlight": ["shade", "cube", "lu", "lv", "lw", "lamp"]}
+  ],
+  "answer": {"text": "20m²", "checks": [{"at": "end", "value": {"sub": [{"mul": [{"length": ["ca", "U"]}, {"length": ["ca", "W"]}]}, {"mul": [{"length": ["ca", "cb"]}, {"length": ["ca", "cd"]}]}]}, "equals": 20}, {"at": "end", "value": {"length": ["V", "V0"]}, "equals": 0}, {"at": "end", "value": {"length": ["U", "U0"]}, "equals": 0}]},
+  "point": "電灯のかげは、相似で考えよう。地面と平行な面のかげは、同じ形のまま大きくなります。"
+}

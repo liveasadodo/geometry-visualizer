@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "a12",
+  "field": "area",
+  "level": 2,
+  "title": "正六角形の中の三角形",
+  "statement": "面積が54cm²の正六角形ABCDEFがあります。辺AFの上に点Pをとって、三角形PCDを作りました。三角形PCDの面積は何cm²ですか。",
+  "view": [-6, -5.2, 6, 5.2],
+  "params": {
+    "p": {"value": 0.7, "min": 0, "max": 0.85, "step": 0.05, "label": "点Pの位置"}
+  },
+  "points": {
+    "O": {"xy": [0, 0]},
+    "A": {"xy": [-3, 5.196152422706632]},
+    "B": {"xy": [-6, 0]},
+    "C": {"xy": [-3, -5.196152422706632]},
+    "D": {"xy": [3, -5.196152422706632]},
+    "E": {"xy": [6, 0]},
+    "F": {"xy": [3, 5.196152422706632]},
+    "P": {"along": ["A", "F"], "ratio": {"param": "p"}}
+  },
+  "elements": {
+    "hex": {"polygon": ["A", "B", "C", "D", "E", "F"], "color": "base"},
+    "pcd": {"polygon": ["P", "C", "D"], "color": "main"},
+    "ocd": {"polygon": ["O", "C", "D"], "color": "accent"},
+    "oac": {"polygon": ["O", "A", "C"], "color": "sub"},
+    "ad": {"segment": ["A", "D"], "color": "base"},
+    "be": {"segment": ["B", "E"], "color": "base"},
+    "cf": {"segment": ["C", "F"], "color": "base"},
+    "af": {"segment": ["A", "F"], "color": "sub", "parallel": true},
+    "cd": {"segment": ["C", "D"], "color": "sub", "parallel": true},
+    "tOA": {"segment": ["A", "O"], "color": "base", "ticks": 2},
+    "tOD": {"segment": ["O", "D"], "color": "base", "ticks": 2},
+    "p": {"dot": "P", "color": "main"},
+    "nA": {"label": "A", "text": "A", "dir": "nw"},
+    "nB": {"label": "B", "text": "B", "dir": "w"},
+    "nC": {"label": "C", "text": "C", "dir": "sw"},
+    "nD": {"label": "D", "text": "D", "dir": "se"},
+    "nE": {"label": "E", "text": "E", "dir": "e"},
+    "nF": {"label": "F", "text": "F", "dir": "ne"},
+    "nP": {"label": "P", "text": "P", "dir": "ne"},
+    "nO": {"label": "O", "text": "O", "dir": "e"}
+  },
+  "initial": {"show": ["hex", "pcd", "p", "nA", "nB", "nC", "nD", "nE", "nF", "nP"]},
+  "hints": [
+    {"text": "正六角形は、対角線で6つの同じ正三角形に分けられます。", "highlight": ["hex"]},
+    {"text": "正六角形の向かい合う辺は平行です。点Pを動かすと、三角形PCDの面積は変わるかな?", "highlight": ["hex", "pcd", "p"]}
+  ],
+  "steps": [
+    {"text": "3本の対角線をひくと、正六角形は、[ocd:三角形OCD]と同じ正三角形6つに分かれます。", "formula": "54÷6=9", "show": ["ad", "be", "cf", "ocd", "nO"], "highlight": ["hex", "ad", "be", "cf", "ocd"]},
+    {"text": "[af:AF]と[cd:CD]は平行です。底辺CDも高さも変わらないので、[pcd:点PをAまで]動かしても、面積は同じです。", "show": ["af", "cd"], "hide": ["ocd", "be", "cf", "nO"], "highlight": ["af", "cd", "pcd", "p", "hex"], "animate": {"p": 0}, "seconds": 2},
+    {"text": "[ocd:三角形OCD]と[oac:三角形OAC]は、底辺ODとOAが同じ長さで、高さも同じです。だから、面積も等しく9cm²です。", "show": ["ocd", "oac", "tOA", "tOD", "nO"], "hide": ["pcd", "af", "cd", "nP", "p"], "highlight": ["ocd", "oac", "tOA", "tOD", "hex"]},
+    {"text": "[pcd:三角形PCD]は、9cm²の三角形2つ分です。", "formula": "9×2=18", "show": ["pcd", "p"], "hide": ["ocd", "oac", "tOA", "tOD", "nO"], "highlight": ["pcd", "p", "hex"]}
+  ],
+  "explore": {"params": ["p"], "readouts": [{"label": "三角形PCDの面積", "value": {"div": [{"mul": [54, {"area": "pcd"}]}, {"area": "hex"}]}, "unit": "cm²"}]},
+  "answer": {"text": "18cm²", "checks": [{"value": {"div": [{"mul": [54, {"area": "pcd"}]}, {"area": "hex"}]}, "equals": 18}, {"at": "end", "value": {"div": [{"mul": [54, {"area": "pcd"}]}, {"area": "hex"}]}, "equals": 18}]},
+  "point": "正六角形は、6つの正三角形に分けよう。向かい合う辺が平行なことも、面積を変えずに形を変える時に使えます。"
+}

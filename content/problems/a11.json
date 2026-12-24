@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "a11",
+  "field": "area",
+  "level": 2,
+  "title": "三角形にぴったり入る円",
+  "statement": "角Cが90°の直角三角形ABCの中に、3つの辺すべてにふれる円がぴったり入っています。BC=15cm、CA=8cm、AB=17cmの時、円の半径は何cmですか。",
+  "view": [-1, -1, 15.5, 8.9],
+  "params": {
+    "k": {"value": 0}
+  },
+  "points": {
+    "C": {"xy": [0, 0]},
+    "B": {"xy": [15, 0]},
+    "A": {"xy": [0, 8]},
+    "I": {"xy": [3, 3]},
+    "B1": {"translate": "B", "by": [{"mul": [0, {"param": "k"}]}, {"mul": [-1, {"param": "k"}]}]},
+    "C1": {"translate": "C", "by": [{"mul": [0, {"param": "k"}]}, {"mul": [-1, {"param": "k"}]}]},
+    "I1": {"translate": "I", "by": [{"mul": [0, {"param": "k"}]}, {"mul": [-1, {"param": "k"}]}]},
+    "F1": {"translate": "I1", "by": [0, -3]},
+    "C2": {"translate": "C", "by": [{"mul": [-1, {"param": "k"}]}, {"mul": [0, {"param": "k"}]}]},
+    "A2": {"translate": "A", "by": [{"mul": [-1, {"param": "k"}]}, {"mul": [0, {"param": "k"}]}]},
+    "I2": {"translate": "I", "by": [{"mul": [-1, {"param": "k"}]}, {"mul": [0, {"param": "k"}]}]},
+    "F2": {"translate": "I2", "by": [-3, 0]},
+    "A3": {"translate": "A", "by": [{"mul": [0.5, {"param": "k"}]}, {"mul": [0.9, {"param": "k"}]}]},
+    "B3": {"translate": "B", "by": [{"mul": [0.5, {"param": "k"}]}, {"mul": [0.9, {"param": "k"}]}]},
+    "I3": {"translate": "I", "by": [{"mul": [0.5, {"param": "k"}]}, {"mul": [0.9, {"param": "k"}]}]},
+    "J3": {"reflect": "I3", "line": ["A3", "B3"]},
+    "F3": {"along": ["I3", "J3"], "ratio": 0.5}
+  },
+  "elements": {
+    "abc": {"polygon": ["A", "B", "C"], "color": "base"},
+    "t1": {"polygon": ["I1", "B1", "C1"], "color": "main"},
+    "t2": {"polygon": ["I2", "C2", "A2"], "color": "accent"},
+    "t3": {"polygon": ["I3", "A3", "B3"], "color": "sub"},
+    "ball": {"circle": "I", "radius": 3, "color": "main"},
+    "i": {"dot": "I", "color": "base"},
+    "h1": {"segment": ["I1", "F1"], "color": "base", "dash": true},
+    "h2": {"segment": ["I2", "F2"], "color": "base", "dash": true},
+    "h3": {"segment": ["I3", "F3"], "color": "base", "dash": true},
+    "r1": {"angle": ["I1", "F1", "B1"], "color": "base", "text": ""},
+    "r2": {"angle": ["I2", "F2", "A2"], "color": "base", "text": ""},
+    "r3": {"angle": ["I3", "F3", "A3"], "color": "base", "text": ""},
+    "d15": {"dimension": ["C1", "B1"], "value": 15, "unit": "cm"},
+    "d8": {"dimension": ["A2", "C2"], "value": 8, "unit": "cm"},
+    "d17": {"dimension": ["B3", "A3"], "value": 17, "unit": "cm"},
+    "dr": {"dimension": ["I", "F1"], "value": 3, "unit": "cm"},
+    "nA": {"label": "A", "text": "A", "dir": "nw"},
+    "nB": {"label": "B", "text": "B", "dir": "e"},
+    "nC": {"label": "C", "text": "C", "dir": "sw"}
+  },
+  "initial": {"show": ["abc", "ball", "i", "d15", "d8", "d17", "nA", "nB", "nC"]},
+  "hints": [
+    {"text": "円の中心から、3つの頂点に線をひいてみよう。三角形が3つできます。", "highlight": ["ball", "i", "abc"]},
+    {"text": "円の中心から辺にひいた垂直な線は、どれも円の半径です。3つの三角形の高さになります。", "highlight": ["ball", "i", "abc"]}
+  ],
+  "steps": [
+    {"text": "まず、直角三角形ABCの面積を求めます。角Cが90°なので、BCとCAが底辺と高さです。", "formula": "15×8÷2=60", "highlight": ["abc"]},
+    {"text": "円の中心と頂点を結び、三角形を3つに分けます。底辺は[t1:15cm]、[t2:8cm]、[t3:17cm]です。", "show": ["t1", "t2", "t3"], "hide": ["abc", "ball", "i", "nA", "nB", "nC"], "highlight": ["t1", "t2", "t3"], "animate": {"k": 1}, "seconds": 2},
+    {"text": "中心から辺にひいた垂直な線は、円の半径です。だから、3つの三角形の高さは、どれも円の半径です。", "show": ["h1", "h2", "h3", "r1", "r2", "r3"], "highlight": ["t1", "t2", "t3", "h1", "h2", "h3"]},
+    {"text": "高さが同じなので、底辺を全部つなげた、1つの三角形と同じ面積です。底辺の合計を求めます。", "formula": "15+8+17=40", "highlight": ["t1", "t2", "t3", "h1", "h2", "h3"]},
+    {"text": "底辺40cm、面積60cm²の三角形の高さが、[ball:円]の半径です。", "formula": "60×2÷40=3", "show": ["ball", "i", "dr", "abc", "nA", "nB", "nC"], "hide": ["h2", "h3", "r1", "r2", "r3", "t1", "t2", "t3"], "highlight": ["ball", "i", "h1", "abc"], "animate": {"k": 0}}
+  ],
+  "answer": {"text": "3cm", "checks": [{"value": {"length": ["I", "F3"]}, "equals": 3}, {"value": {"length": ["A", "B"]}, "equals": 17}, {"value": {"length": ["I", "F1"]}, "equals": 3}]},
+  "point": "三角形にぴったり入る円の半径は、面積×2÷(まわりの長さ)です。中心と頂点を結んで、3つに分けよう。"
+}

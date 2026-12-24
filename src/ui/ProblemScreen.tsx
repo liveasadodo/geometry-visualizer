@@ -9,6 +9,8 @@ import { useProgress } from './useProgress';
 
 const MOVE_MS = 1800;
 const FADE_MS = 500;
+/** 問題文を開いたままでも、解説がスクロールせずに見える画面 */
+const ROOMY = '(min-width: 900px) and (min-height: 501px)';
 const FRONT: Turn = { yaw: 0, pitch: 0 };
 
 type Props = { problem: Problem; mark: Mark | undefined; onMark: (mark: Mark) => void };
@@ -21,6 +23,7 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
   const [overrides, setOverrides] = useState<Params>({});
   const [turn, setTurn] = useState(FRONT);
   const { t, position, playing, start, resume, pause, seek } = useProgress();
+  const screen = useRef<HTMLElement>(null);
   const panel = useRef<HTMLElement>(null);
 
   const last = problem.steps.length - 1;
@@ -38,7 +41,8 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
   };
   useEffect(() => {
     if (step === last) onMark('seen');
-    // 長い解説を読んだ後も、次のステップは先頭から見せる
+    // 長い解説を読んだ後も、次のステップは先頭から見せる。どこがスクロールするかは、画面の形で変わる
+    screen.current?.scrollTo(0, 0);
     panel.current?.scrollTo(0, 0);
     window.scrollTo(0, 0);
   }, [step]);
@@ -70,7 +74,7 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
   const shapes = buildScene(problem, step, t, { overrides, hintHighlight: hint, turn });
 
   return (
-    <main className="problem">
+    <main className="problem" ref={screen}>
       <section className="stage">
         <Figure shapes={shapes} view={problem.view} title={problem.title}
           onTurn={problem.camera && ((d) => setTurn((v) => ({ yaw: v.yaw + d.yaw, pitch: v.pitch + d.pitch })))} />
@@ -87,7 +91,7 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
 
       <section className="panel" ref={panel}>
         {/* 狭い画面では解説中に問題文をたたみ、図と解説を同時に見せる */}
-        <details className="statement" open={thinking || matchMedia('(min-width: 900px)').matches} key={String(thinking)}>
+        <details className="statement" open={thinking || matchMedia(ROOMY).matches} key={String(thinking)}>
           <summary>問題</summary>
           <p><RichText text={problem.statement} problem={problem} /></p>
         </details>

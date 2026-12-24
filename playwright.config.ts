@@ -20,6 +20,8 @@ export default defineConfig({
     ipad('ipad-portrait', 820, 1180),
     edge('android', 800, 1280, true),
     edge('phone', 375, 720, true),
+    // ブラウザーのアドレス欄などを除いた、横向きの表示域
+    edge('phone-landscape', 780, 310, true),
     edge('pc', 1280, 800),
   ],
 });

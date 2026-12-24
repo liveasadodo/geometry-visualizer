@@ -112,6 +112,26 @@ test('最後のステップで値を動かした後も、再生では問題ど�
   expect(await figure(page)).toBe(end);
 });
 
+test('横向きのスマートフォンでは、左に図、右に解説とボタンが並ぶ(N3)', async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 310 });
+  await open(page, 'a1');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  const box = async (s: string) => (await page.locator(s).boundingBox())!;
+  const stage = await box('.stage');
+  for (const s of ['.panel', '.explore', '.controls']) {
+    expect((await box(s)).x, s).toBeGreaterThanOrEqual(stage.x + stage.width - 1);
+  }
+  // 右側を下までスクロールしても、図とボタンは見えたまま
+  await page.getByLabel(/頂点/).scrollIntoViewIfNeeded();
+  await expect(page.getByLabel(/頂点/)).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.stage')).toBeInViewport({ ratio: 0.99 });
+  await expect(page.locator('.controls')).toBeInViewport({ ratio: 0.99 });
+  await page.screenshot({ path: `test-results/shots/${test.info().project.name}-landscape-explore.png` });
+  // 縦に戻すと、上に図、下に解説が並ぶ
+  await page.setViewportSize({ width: 375, height: 720 });
+  await expect.poll(async () => (await box('.panel')).y - (await box('.stage')).y).toBeGreaterThan(100);
+});
+
 test('ボタンは44px以上。矢印キーで前後に動ける', async ({ page }) => {
   await open(page, 'a1');
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');

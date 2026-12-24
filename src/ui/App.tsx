@@ -33,7 +33,7 @@ export function App() {
 
   useEffect(() => save(saved), [saved]);
   useEffect(() => {
-    document.title = problem ? `${problem.title} | うごく図形` : 'うごく図形';
+    document.title = problem ? `${problem.title} | 図形問題` : '図形問題';
     window.scrollTo(0, 0);
   }, [problem]);
 
@@ -48,7 +48,7 @@ export function App() {
     <Furigana value={furigana}>
       <header className="top">
         {id ? <a className="home" href="#/">一覧へ</a> : null}
-        <h1>{problem ? <RichText text={problem.title} /> : 'うごく図形'}</h1>
+        <h1>{problem ? <RichText text={problem.title} /> : '図形問題'}</h1>
         <label className="switch">
           <input
             type="checkbox" checked={furigana}

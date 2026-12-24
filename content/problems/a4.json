@@ -1,0 +1,60 @@
+{
+  "version": 1, "id": "a4", "field": "area", "level": 2,
+  "title": "おうぎ形にぴったり入る円",
+  "statement": "半径6cm、中心角60°のおうぎ形OABの中に、円がぴったり入っています。円は、OA、OB、弧ABのどれにもふれています。この円の面積は何cm²ですか。円周率は3.14とします。",
+  "view": [0, -2, 6, 5.2],
+  "params": { "k": { "value": 0 } },
+  "points": {
+    "O": { "xy": [0, 0] }, "A": { "xy": [6, 0] },
+    "B": { "rotate": "A", "center": "O", "deg": 60 }, "T": { "rotate": "A", "center": "O", "deg": 30 },
+    "I": { "along": ["O", "T"], "ratio": 0.6666666666666666 },
+    "J": { "reflect": "I", "line": ["O", "A"] },
+    "H": { "along": ["I", "J"], "ratio": 0.5 },
+    "M": { "along": ["I", "J"], "ratio": { "param": "k" } }
+  },
+  "elements": {
+    "fan": { "sector": "O", "from": "A", "sweep": 60, "color": "base" },
+    "ball": { "circle": "I", "radius": 2, "color": "main" },
+    "tri": { "polygon": ["O", "I", "H"], "color": "accent" },
+    "flip": { "polygon": ["O", "M", "H"], "color": "accent" },
+    "ot": { "segment": ["O", "T"], "color": "sub" },
+    "oi": { "segment": ["O", "I"], "color": "sub" },
+    "ih": { "segment": ["I", "H"], "color": "main" }, "it": { "segment": ["I", "T"], "color": "main" },
+    "i": { "dot": "I", "color": "base" },
+    "a60": { "angle": ["A", "O", "B"], "color": "base", "size": 1.1 },
+    "a30": { "angle": ["A", "O", "I"], "color": "sub", "size": 1.1 },
+    "aH": { "angle": ["I", "H", "O"], "color": "main", "text": "" },
+    "aI": { "angle": ["O", "I", "H"], "color": "accent", "size": 0.8 },
+    "dR": { "dimension": ["B", "O"], "value": 6, "unit": "cm" },
+    "d2": { "dimension": ["I", "O"], "text": "②" }, "d1": { "dimension": ["T", "I"], "text": "①" },
+    "dr": { "dimension": ["I", "H"], "text": "①" },
+    "nO": { "label": "O", "text": "O", "dir": "sw" }, "nA": { "label": "A", "text": "A", "dir": "e" }, "nB": { "label": "B", "text": "B", "dir": "n" },
+    "nT": { "label": "T", "text": "T", "dir": "e" }, "nI": { "label": "I", "text": "I", "dir": "n" }, "nH": { "label": "H", "text": "H", "dir": "se" }
+  },
+  "initial": { "show": ["fan", "ball", "a60", "dR", "nO", "nA", "nB"] },
+  "hints": [
+    { "text": "知りたいのは[ball:円]の半径です。円の中心と、おうぎ形の中心Oを結んでみよう。", "highlight": ["ball", "fan"] },
+    { "text": "円の中心から、OAに垂直な線をひくと、直角三角形ができます。角の大きさは何度かな?", "highlight": ["ball", "fan"] }
+  ],
+  "steps": [
+    { "text": "円の中心をIとします。[ot:OからIを通る線]は、おうぎ形をちょうど半分に分け、円と弧がふれる点Tを通ります。",
+      "formula": "60÷2=30", "show": ["ot", "i", "a30", "nT", "nI"], "hide": ["a60"], "highlight": ["ot", "i", "ball", "fan"] },
+    { "text": "IからOAに垂直な線[ih:IH]をひきます。IHは円の半径です。[tri:三角形OIH]の、残りの角を求めます。",
+      "formula": "180−30−90=60", "show": ["tri", "ih", "aH", "aI", "nH"], "highlight": ["tri", "ih", "ot", "i"] },
+    { "text": "[flip:三角形OIH]をOAで折り返して、2つ合わせると正三角形です。だから、OIはIHの2倍の長さです。",
+      "show": ["flip", "oi", "d2", "dr"], "hide": ["aI", "ot"], "highlight": ["tri", "flip", "oi", "ih", "i"], "animate": { "k": 1 }, "seconds": 2 },
+    { "text": "[it:IT]も円の半径です。OTは、半径2つ分のOIと、半径1つ分のITを合わせた長さで、6cmです。",
+      "formula": "6÷(2+1)=2", "show": ["it", "d1"], "hide": ["flip", "tri"], "highlight": ["oi", "it", "i", "ball", "fan"] },
+    { "text": "[ball:円]の半径は2cmとわかりました。面積を求めます。",
+      "formula": "2×2×3.14=12.56", "hide": ["d1", "d2", "aH", "a30"], "highlight": ["ball", "i", "ih"] }
+  ],
+  "answer": {
+    "text": "12.56cm²",
+    "checks": [
+      { "value": { "mul": [{ "length": ["I", "H"] }, { "length": ["I", "H"] }, 3.14] }, "equals": 12.56 },
+      { "value": { "length": ["I", "T"] }, "equals": 2 },
+      { "value": { "angle": ["I", "H", "O"] }, "equals": 90 }
+    ]
+  },
+  "point": "30°、60°、90°の直角三角形は、正三角形の半分です。いちばん長い辺は、いちばん短い辺の2倍になります。"
+}

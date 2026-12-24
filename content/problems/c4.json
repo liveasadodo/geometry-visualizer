@@ -1,0 +1,51 @@
+{
+  "version": 1, "id": "c4", "field": "motion", "level": 3,
+  "title": "建物のまわりの追いかけっこ",
+  "statement": "たて120m、横180mの長方形の建物があります。AはQから毎分120m、BはSから毎分100mで、同時に出発し、建物のまわりを矢印の向きに走り続けます。Aに初めてBが見えた時、2人は何mはなれていますか。建物の向こう側は見えません。",
+  "view": [-14, 0, 194, 120],
+  "params": { "t": { "value": 0, "min": 0, "max": 8, "step": 0.25, "label": "出発してからの時間", "unit": "分" } },
+  "points": {
+    "P": { "xy": [0, 120] }, "Q": { "xy": [0, 0] }, "R": { "xy": [180, 0] }, "S": { "xy": [180, 120] }, "G": { "xy": [90, 60] },
+    "A": { "onPath": ["Q", "R", "S", "P", "Q", "R", "S", "P"], "distance": { "mul": [120, { "param": "t" }] } },
+    "B": { "onPath": ["S", "P", "Q", "R", "S", "P", "Q"], "distance": { "mul": [100, { "param": "t" }] } },
+    "La": { "along": ["A", "G"], "ratio": 0.08 }, "Lb": { "along": ["B", "G"], "ratio": 0.08 },
+    "Qa": { "xy": [45, 0] }, "Sb": { "xy": [135, 120] }
+  },
+  "elements": {
+    "house": { "polygon": ["P", "Q", "R", "S"], "color": "base" },
+    "goA": { "segment": ["Q", "Qa"], "color": "main", "parallel": true }, "goB": { "segment": ["S", "Sb"], "color": "accent", "parallel": true },
+    "bottom": { "segment": ["Q", "R"], "color": "sub" }, "right": { "segment": ["R", "S"], "color": "sub" }, "upper": { "segment": ["S", "P"], "color": "sub" },
+    "sight": { "segment": ["A", "B"], "color": "sub" },
+    "a": { "dot": "A", "color": "main" }, "b": { "dot": "B", "color": "accent" },
+    "dH": { "dimension": ["Q", "R"], "value": 180, "unit": "m" }, "dV": { "dimension": ["R", "S"], "value": 120, "unit": "m" },
+    "dAB": { "dimension": ["A", "B"], "text": "150m" },
+    "nP": { "label": "P", "text": "P", "dir": "nw" }, "nQ": { "label": "Q", "text": "Q", "dir": "sw" },
+    "nR": { "label": "R", "text": "R", "dir": "se" }, "nS": { "label": "S", "text": "S", "dir": "ne" },
+    "nA": { "label": "La", "text": "A", "away": "A" }, "nB": { "label": "Lb", "text": "B", "away": "B" }
+  },
+  "initial": { "show": ["house", "goA", "goB", "a", "b", "dH", "dV", "nP", "nQ", "nR", "nS", "nA", "nB"] },
+  "hints": [
+    { "text": "AにBが見えるのは、2人がどんな場所にいる時かな? 角をはさんでいると見えません。", "highlight": ["house", "a", "b"] },
+    { "text": "2人が同じ辺の上にいる時だけ見えます。2人の間は、1分で何mずつちぢまるかな?", "highlight": ["house", "a", "b"] }
+  ],
+  "steps": [
+    { "text": "見えるのは、2人が同じ辺の上にいる時です。はじめ、BはAより、[bottom:横]と[right:たて]の辺を合わせた分だけ前にいます。",
+      "formula": "180+120=300", "show": ["bottom", "right"], "hide": ["goA", "goB"], "highlight": ["bottom", "right", "a", "b"] },
+    { "text": "2人の間は、1分で120−100=20mちぢまります。いちばん長い辺の180mになるまでは、同じ辺の上に入れません。",
+      "formula": "(300−180)÷20=6", "hide": ["bottom", "right"], "highlight": ["a", "b", "house"], "animate": { "t": 6 }, "seconds": 5 },
+    { "text": "6分後は、まだ角Rの両側です。Aが角Rに来る6.5分後の間は170mで、[right:たての辺]の120mより長いので見えません。",
+      "formula": "300−20×6.5=170", "show": ["right"], "highlight": ["a", "b", "right", "house"], "animate": { "t": 6.5 }, "seconds": 2 },
+    { "text": "Aが次の角Sに来るのは、1周600mと、さらに300m走った時です。",
+      "formula": "(600+300)÷120=7.5", "hide": ["right"], "highlight": ["a", "b", "house"], "animate": { "t": 7.5 }, "seconds": 2.5 },
+    { "text": "間は150mで、横の辺の180mより短いので、Bも同じ辺の上です。ここで[sight:初めて見えました]。",
+      "formula": "300−20×7.5=150", "show": ["sight", "dAB"], "highlight": ["sight", "a", "b", "house"] }
+  ],
+  "answer": {
+    "text": "150m",
+    "checks": [
+      { "at": "end", "value": { "length": ["A", "B"] }, "equals": 150 },
+      { "at": "end", "value": { "length": ["A", "S"] }, "equals": 0 }
+    ]
+  },
+  "point": "見えるかどうかは、「同じ辺の上にいるか」で決まります。追いかける人が角に来た時を、順に調べよう。"
+}

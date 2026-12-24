@@ -1,0 +1,64 @@
+{
+  "version": 1, "id": "a5", "field": "area", "level": 3,
+  "title": "正方形の中の正方形",
+  "statement": "いちばん外側の正方形の各辺を3等分する点を図のように結び、中に正方形を作りました。その正方形の辺も3等分して、同じように正方形を作ります。いちばん内側の正方形の面積が125cm²の時、いちばん外側の正方形の面積は何cm²ですか。",
+  "view": [0, 0, 20.12461179749811, 20.12461179749811],
+  "params": { "k": { "value": 0 } },
+  "points": {
+    "A": { "xy": [0, 20.12461179749811] }, "B": { "xy": [0, 0] }, "C": { "xy": [20.12461179749811, 0] }, "D": { "xy": [20.12461179749811, 20.12461179749811] },
+    "P": { "along": ["A", "B"], "ratio": 0.3333333333333333 }, "Q": { "along": ["B", "C"], "ratio": 0.3333333333333333 },
+    "R": { "along": ["C", "D"], "ratio": 0.3333333333333333 }, "S": { "along": ["D", "A"], "ratio": 0.3333333333333333 },
+    "P2": { "along": ["A", "B"], "ratio": 0.6666666666666666 }, "Q2": { "along": ["B", "C"], "ratio": 0.6666666666666666 },
+    "R2": { "along": ["C", "D"], "ratio": 0.6666666666666666 }, "S2": { "along": ["D", "A"], "ratio": 0.6666666666666666 },
+    "E": { "along": ["P", "Q"], "ratio": 0.3333333333333333 }, "F": { "along": ["Q", "R"], "ratio": 0.3333333333333333 },
+    "G": { "along": ["R", "S"], "ratio": 0.3333333333333333 }, "H": { "along": ["S", "P"], "ratio": 0.3333333333333333 },
+    "E2": { "along": ["P", "Q"], "ratio": 0.6666666666666666 }, "F2": { "along": ["Q", "R"], "ratio": 0.6666666666666666 },
+    "G2": { "along": ["R", "S"], "ratio": 0.6666666666666666 }, "H2": { "along": ["S", "P"], "ratio": 0.6666666666666666 },
+    "Cm": { "translate": "C", "by": [{ "mul": [-6.70820393249937, { "param": "k" }] }, { "mul": [13.41640786499874, { "param": "k" }] }] },
+    "Qm": { "translate": "Q", "by": [{ "mul": [-6.70820393249937, { "param": "k" }] }, { "mul": [13.41640786499874, { "param": "k" }] }] },
+    "Rm": { "translate": "R", "by": [{ "mul": [-6.70820393249937, { "param": "k" }] }, { "mul": [13.41640786499874, { "param": "k" }] }] },
+    "Dn": { "translate": "D", "by": [{ "mul": [-13.41640786499874, { "param": "k" }] }, { "mul": [-6.70820393249937, { "param": "k" }] }] },
+    "Rn": { "translate": "R", "by": [{ "mul": [-13.41640786499874, { "param": "k" }] }, { "mul": [-6.70820393249937, { "param": "k" }] }] },
+    "Sn": { "translate": "S", "by": [{ "mul": [-13.41640786499874, { "param": "k" }] }, { "mul": [-6.70820393249937, { "param": "k" }] }] }
+  },
+  "elements": {
+    "big": { "polygon": ["A", "B", "C", "D"], "color": "base" },
+    "mid": { "polygon": ["P", "Q", "R", "S"], "color": "sub" },
+    "midLine": { "polygon": ["P", "Q", "R", "S"], "color": "base" },
+    "red": { "polygon": ["E", "F", "G", "H"], "color": "main" },
+    "t1": { "polygon": ["A", "P", "S"], "color": "accent" }, "t2": { "polygon": ["B", "Q", "P"], "color": "accent" },
+    "t3": { "polygon": ["Cm", "Rm", "Qm"], "color": "accent" }, "t4": { "polygon": ["Dn", "Sn", "Rn"], "color": "accent" },
+    "g1": { "segment": ["P", "R2"], "color": "base", "dash": true }, "g2": { "segment": ["P2", "R"], "color": "base", "dash": true },
+    "g3": { "segment": ["Q", "S2"], "color": "base", "dash": true }, "g4": { "segment": ["Q2", "S"], "color": "base", "dash": true },
+    "h1": { "segment": ["E", "G2"], "color": "base", "dash": true }, "h2": { "segment": ["E2", "G"], "color": "base", "dash": true },
+    "h3": { "segment": ["F", "H2"], "color": "base", "dash": true }, "h4": { "segment": ["F2", "H"], "color": "base", "dash": true },
+    "p1": { "dot": "P", "color": "base" }, "p2": { "dot": "P2", "color": "base" }, "q1": { "dot": "Q", "color": "base" }, "q2": { "dot": "Q2", "color": "base" },
+    "r1": { "dot": "R", "color": "base" }, "r2": { "dot": "R2", "color": "base" }, "s1": { "dot": "S", "color": "base" }, "s2": { "dot": "S2", "color": "base" }
+  },
+  "initial": { "show": ["big", "midLine", "red", "p1", "p2", "q1", "q2", "r1", "r2", "s1", "s2"] },
+  "hints": [
+    { "text": "まず、外側の正方形と真ん中の正方形だけを見よう。面積の比は、いくつになるかな?", "highlight": ["big", "midLine"] },
+    { "text": "外側の正方形を、たて3つ、横3つに区切ってみよう。真ん中の正方形は、区切り何個分かな?", "highlight": ["big", "midLine"] }
+  ],
+  "steps": [
+    { "text": "[red:内側の正方形]は後で考えます。外側の正方形を、3等分する点で、同じ大きさのマス9個に区切ります。",
+      "formula": "3×3=9", "show": ["g1", "g2", "g3", "g4", "mid"], "hide": ["red"], "highlight": ["big", "mid", "g1", "g2", "g3", "g4"] },
+    { "text": "[mid:真ん中の正方形]の外には、[t1:直角三角形]が4つあります。2つずつ合わせると、マス2個分の長方形が2つできます。",
+      "formula": "2×2=4", "show": ["t1", "t2", "t3", "t4"], "hide": ["mid", "midLine"], "highlight": ["t1", "t2", "t3", "t4", "big", "g1", "g2", "g3", "g4"], "animate": { "k": 1 }, "seconds": 2.5 },
+    { "text": "三角形をもとにもどします。[mid:真ん中の正方形]は、マス9個から4個をひいた、5個分です。",
+      "formula": "9−4=5", "show": ["mid", "midLine"], "highlight": ["mid", "big"], "animate": { "k": 0 }, "seconds": 2 },
+    { "text": "[red:内側の正方形]と真ん中の正方形も、同じ作り方なので、面積の比は5:9です。真ん中の面積を求めます。",
+      "formula": "125÷5×9=225", "show": ["red", "h1", "h2", "h3", "h4"], "hide": ["t1", "t2", "t3", "t4", "g1", "g2", "g3", "g4", "mid"], "highlight": ["red", "midLine", "h1", "h2", "h3", "h4"] },
+    { "text": "[mid:真ん中の正方形]と外側の正方形の比も5:9です。もう一度、同じ計算をします。",
+      "formula": "225÷5×9=405", "show": ["mid", "g1", "g2", "g3", "g4"], "hide": ["h1", "h2", "h3", "h4", "red"], "highlight": ["mid", "midLine", "big", "g1", "g2", "g3", "g4"] }
+  ],
+  "answer": {
+    "text": "405cm²",
+    "checks": [
+      { "value": { "area": "red" }, "equals": 125 },
+      { "value": { "area": "mid" }, "equals": 225 },
+      { "value": { "area": "big" }, "equals": 405 }
+    ]
+  },
+  "point": "同じ作り方をくり返す図形では、1回分の面積の比を求めれば、後は同じ計算をくり返すだけです。"
+}

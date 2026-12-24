@@ -1,0 +1,66 @@
+{
+  "version": 1, "id": "b4", "field": "angle", "level": 3,
+  "title": "方眼の上の2つの角",
+  "statement": "同じ大きさの正方形をならべた方眼に、2本の直線をひきました。角アと角イの大きさをたすと、何度ですか。",
+  "view": [0, 0, 5, 3],
+  "params": { "k": { "value": 0 } },
+  "points": {
+    "P": { "xy": [0, 0] }, "R": { "xy": [5, 1] }, "Q": { "xy": [2, 3] },
+    "K": { "xy": [3, 0] }, "L": { "xy": [0, 2] }, "O": { "xy": [0, 0] },
+    "Km": { "translate": "K", "by": [{ "mul": [2, { "param": "k" }] }, { "param": "k" }] },
+    "Lm": { "translate": "L", "by": [{ "mul": [2, { "param": "k" }] }, { "param": "k" }] },
+    "Om": { "translate": "O", "by": [{ "mul": [2, { "param": "k" }] }, { "param": "k" }] },
+    "W": { "xy": [0, 1] }, "X": { "xy": [5, 0] }, "Y": { "xy": [5, 2] }, "Z": { "xy": [0, 3] }, "V": { "xy": [5, 3] },
+    "b1": { "xy": [1, 0] }, "b2": { "xy": [2, 0] }, "b4": { "xy": [4, 0] },
+    "m1": { "xy": [1, 2] }, "m2": { "xy": [2, 2] }, "m3": { "xy": [3, 2] }, "m4": { "xy": [4, 2] },
+    "t1": { "xy": [1, 3] }, "t3": { "xy": [3, 3] }, "t4": { "xy": [4, 3] }, "S": { "xy": [2, 1] }
+  },
+  "elements": {
+    "pqr": { "polygon": ["P", "Q", "R"], "color": "main" },
+    "c1": { "polygon": ["P", "Z", "Q"], "color": "sub" }, "c2": { "polygon": ["Q", "V", "R"], "color": "sub" },
+    "frame": { "polygon": ["P", "X", "Y", "L"], "color": "base" },
+    "top": { "polygon": ["L", "Y", "V", "Z"], "color": "base", "dash": true },
+    "h": { "segment": ["W", "R"], "color": "base" },
+    "v1": { "segment": ["b1", "m1"], "color": "base" }, "v2": { "segment": ["b2", "m2"], "color": "base" },
+    "v3": { "segment": ["K", "m3"], "color": "base" }, "v4": { "segment": ["b4", "m4"], "color": "base" },
+    "w1": { "segment": ["m1", "t1"], "color": "base", "dash": true }, "w2": { "segment": ["m2", "Q"], "color": "base", "dash": true },
+    "w3": { "segment": ["m3", "t3"], "color": "base", "dash": true }, "w4": { "segment": ["m4", "t4"], "color": "base", "dash": true },
+    "tri": { "polygon": ["Lm", "Om", "Km"], "color": "accent" },
+    "kl": { "segment": ["K", "L"], "color": "accent" }, "pr": { "segment": ["P", "R"], "color": "main" },
+    "sr": { "segment": ["S", "R"], "color": "sub" },
+    "pq": { "segment": ["P", "Q"], "color": "main", "ticks": 2 }, "qr": { "segment": ["Q", "R"], "color": "main", "ticks": 2 },
+    "a": { "angle": ["R", "P", "X"], "color": "main", "text": "ア", "size": 2.4 },
+    "i": { "angle": ["L", "K", "P"], "color": "accent", "text": "イ", "size": 1.1 },
+    "i2": { "angle": ["Lm", "Km", "Om"], "color": "accent", "text": "イ", "size": 1.3 },
+    "a2": { "angle": ["P", "R", "W"], "color": "main", "text": "ア", "size": 2.4 },
+    "q90": { "angle": ["P", "Q", "R"], "color": "sub" },
+    "r45": { "angle": ["P", "R", "Q"], "color": "main", "size": 1.4 },
+    "nP": { "label": "P", "text": "P", "dir": "sw" }, "nQ": { "label": "Q", "text": "Q", "dir": "n" }, "nR": { "label": "R", "text": "R", "dir": "e" }
+  },
+  "initial": { "show": ["frame", "h", "v1", "v2", "v3", "v4", "kl", "pr", "a", "i"] },
+  "hints": [
+    { "text": "角アと角イは、それぞれの大きさがわからなくても、たした大きさは求められます。1か所に集めてみよう。", "highlight": ["kl", "pr"] },
+    { "text": "方眼を上に1段ふやして、角イを、角アの直線の右はしまで動かせないかな?", "highlight": ["kl", "pr", "frame"] }
+  ],
+  "steps": [
+    { "text": "方眼を上に1段ふやします。[tri:角イのある三角形]を、右に2マス、上に1マス動かすと、角イが点Rに来ます。",
+      "show": ["top", "w1", "w2", "w3", "w4", "tri", "i2", "nR"], "hide": ["i"], "highlight": ["tri", "pr", "kl"], "animate": { "k": 1 }, "seconds": 2.5 },
+    { "text": "方眼の横の線は平行なので、点Rで[pr:直線PR]と横の線が作る角も、アと同じ大きさです。アとイが点Rに集まりました。",
+      "show": ["a2", "nP"], "highlight": ["tri", "pr", "h"] },
+    { "text": "PとQも結びます。PQとQRは、どちらも2マスと3マスの[c1:直角三角形]の、いちばん長い辺なので、同じ長さです。",
+      "show": ["pqr", "pq", "qr", "c1", "c2", "nQ"], "hide": ["tri", "kl", "a", "i2", "a2"], "highlight": ["c1", "c2", "pq", "qr"] },
+    { "text": "点Qには、[c1:直角三角形]の90°でない角が、1つずつ集まっています。2つの和は90°なので、角PQRは直角です。",
+      "formula": "180−90=90", "show": ["q90"], "highlight": ["c1", "c2", "pqr", "pq", "qr"] },
+    { "text": "[pqr:三角形PQR]は直角二等辺三角形です。アとイを合わせた角PRQは、残りの角の半分です。",
+      "formula": "(180−90)÷2=45", "show": ["r45"], "hide": ["c1", "c2"], "highlight": ["pqr", "pq", "qr", "pr"] }
+  ],
+  "answer": {
+    "text": "45°",
+    "checks": [
+      { "value": { "add": [{ "angle": ["R", "P", "X"] }, { "angle": ["L", "K", "P"] }] }, "equals": 45 },
+      { "value": { "angle": ["P", "R", "Q"] }, "equals": 45 },
+      { "value": { "angle": ["P", "Q", "R"] }, "equals": 90 }
+    ]
+  },
+  "point": "1つずつ求められない角は、1か所に集めよう。方眼の上では、マスの数を数えると、同じ長さや直角が見つかります。"
+}

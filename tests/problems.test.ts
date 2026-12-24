@@ -109,6 +109,22 @@ describe('図が、3.14の計算とは別の方法でも正しい', () => {
   it('C3: 頂点Bの通ったあとの長さ', () => {
     expect(length(shape('c3', 1, 'path'))).toBeCloseTo(8 * Math.PI, 2);
   });
+  it('A4: 円はおうぎ形からはみ出さず、3つの辺すべてにふれる', () => {
+    const ball = pointsOf(shape('a4', THINKING, 'ball'));
+    expect(Math.max(...ball.map((p) => Math.hypot(...p)))).toBeCloseTo(6, 2);
+    expect(Math.min(...ball.map((p) => p[1]))).toBeCloseTo(0, 2);
+    expect(Math.min(...ball.map(([x, y]) => (Math.sqrt(3) * x - y) / 2))).toBeCloseTo(0, 2);
+  });
+  it('C4: 2人が初めて同じ辺の上に来るのは7.5分後', () => {
+    const at = (t: number) => buildScene(of('c4'), THINKING, 1, { overrides: { t } });
+    const sees = (t: number) => {
+      const [a, b] = ['a', 'b'].map((id) => pointsOf(at(t).find((s) => s.id === id)!)[0]!) as [Vec, Vec];
+      return ([[0, 0], [0, 180], [1, 0], [1, 120]] as const).some(
+        ([axis, v]) => Math.abs(a[axis] - v) < 1e-6 && Math.abs(b[axis] - v) < 1e-6,
+      );
+    };
+    expect(Array.from({ length: 801 }, (_, i) => i / 100).find(sees)).toBe(7.5);
+  });
   it('D3: 糸は3cmの所を通る時が最も短い', () => {
     const p = of('d3');
     const at = (q: number) => measureAt(p, p.explore!.readouts[0]!.value, { o: 1, q });

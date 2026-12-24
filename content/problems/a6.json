@@ -1,0 +1,60 @@
+{
+  "version": 1, "id": "a6", "field": "area", "level": 2,
+  "title": "5つに等しく分けた三角形",
+  "statement": "BCの長さが15cmの三角形ABCを、図のように、面積の等しい5つの三角形に分けました。BDの長さは何cmですか。",
+  "view": [0, 0, 15, 7.5],
+  "params": { "x": { "value": 9.5, "min": 3, "max": 13, "step": 0.5, "label": "頂点Aの位置" } },
+  "points": {
+    "A": { "xy": [{ "param": "x" }, 7.5] }, "B": { "xy": [0, 0] }, "C": { "xy": [15, 0] },
+    "E": { "along": ["B", "C"], "ratio": 0.8 }, "F": { "along": ["B", "A"], "ratio": 0.75 },
+    "D": { "along": ["B", "E"], "ratio": 0.6666666666666666 }, "G": { "along": ["B", "F"], "ratio": 0.5 }
+  },
+  "elements": {
+    "abe": { "polygon": ["A", "B", "E"], "color": "main" }, "aec": { "polygon": ["A", "E", "C"], "color": "sub" },
+    "fbd": { "polygon": ["F", "B", "D"], "color": "main" }, "fde": { "polygon": ["F", "D", "E"], "color": "accent" },
+    "abc": { "polygon": ["A", "B", "C"], "color": "base" },
+    "ae": { "segment": ["A", "E"], "color": "base" }, "fe": { "segment": ["F", "E"], "color": "base" },
+    "fd": { "segment": ["F", "D"], "color": "base" }, "gd": { "segment": ["G", "D"], "color": "base" },
+    "dBC": { "dimension": ["B", "C"], "value": 15, "unit": "cm" },
+    "rBE": { "dimension": ["B", "E"], "text": "④" }, "rEC": { "dimension": ["E", "C"], "text": "①" },
+    "dBE": { "dimension": ["B", "E"], "value": 12, "unit": "cm" },
+    "rBD": { "dimension": ["B", "D"], "text": "②" }, "rDE": { "dimension": ["D", "E"], "text": "①" },
+    "nA": { "label": "A", "text": "A", "dir": "n" }, "nB": { "label": "B", "text": "B", "dir": "sw" }, "nC": { "label": "C", "text": "C", "dir": "se" },
+    "nD": { "label": "D", "text": "D", "dir": "ne" }, "nE": { "label": "E", "text": "E", "dir": "s" },
+    "nF": { "label": "F", "text": "F", "dir": "nw" }, "nG": { "label": "G", "text": "G", "dir": "nw" }
+  },
+  "initial": { "show": ["abc", "ae", "fe", "fd", "gd", "dBC", "nA", "nB", "nC", "nD"] },
+  "hints": [
+    { "text": "高さが同じ三角形では、面積の比と底辺の比が同じになります。", "highlight": ["abc", "ae", "fe", "fd", "gd"] },
+    { "text": "5つを一度に考えず、まず、いちばん右の三角形と、残りの4つに分けて考えよう。", "highlight": ["abc", "ae"] }
+  ],
+  "steps": [
+    { "text": "まず、[aec:右の三角形1つ分]と[abe:残りの4つ分]に分けます。Aから見た高さは同じで、面積の比は4:1です。",
+      "show": ["abe", "aec", "nE", "nF", "nG"], "highlight": ["abe", "aec", "ae"] },
+    { "text": "高さが同じなので、底辺の比BE:ECも4:1です。15cmを5つに分けた、4つ分がBEです。",
+      "formula": "15÷(4+1)×4=12", "show": ["rBE", "rEC"], "hide": ["dBC"], "highlight": ["abe", "aec", "ae"] },
+    { "text": "次は、三角形FBEだけを見ます。[fbd:三角形FBD]は2つ分、[fde:三角形FDE]は1つ分です。",
+      "show": ["fbd", "fde", "dBE"], "hide": ["abe", "aec", "rBE", "rEC"], "highlight": ["fbd", "fde", "fd", "fe", "gd"] },
+    { "text": "Fから見た高さも同じなので、BD:DE=2:1です。BEの12cmを3つに分けた、2つ分がBDです。",
+      "formula": "12÷(2+1)×2=8", "show": ["rBD", "rDE"], "hide": ["dBE"], "highlight": ["fbd", "fde", "fd", "fe"] }
+  ],
+  "explore": {
+    "params": ["x"],
+    "readouts": [
+      { "label": "BDの長さ", "value": { "length": ["B", "D"] }, "unit": "cm" },
+      { "label": "三角形FDEの面積", "value": { "area": "fde" }, "unit": "cm²" },
+      { "label": "三角形AECの面積", "value": { "area": "aec" }, "unit": "cm²" }
+    ]
+  },
+  "answer": {
+    "text": "8cm",
+    "checks": [
+      { "value": { "length": ["B", "D"] }, "equals": 8 },
+      { "value": { "area": "abc" }, "equals": 56.25 },
+      { "value": { "area": "aec" }, "equals": 11.25 }, { "value": { "area": ["A", "F", "E"] }, "equals": 11.25 },
+      { "value": { "area": "fde" }, "equals": 11.25 }, { "value": { "area": ["F", "G", "D"] }, "equals": 11.25 },
+      { "value": { "area": ["G", "B", "D"] }, "equals": 11.25 }
+    ]
+  },
+  "point": "高さが同じ三角形では、面積の比と底辺の比が同じです。大きい三角形から順に、2つずつに分けて比べよう。"
+}

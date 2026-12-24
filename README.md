@@ -44,6 +44,15 @@ npm run e2e     # ビルドして、画面を実際のブラウザーで検査
 
 ふりがなを付ける語は `content/glossary.json` に足します。全問題に自動で付きます。
 
+## バージョンを上げる
+
+公開する変更ごとに、`content/changelog.json` の先頭に1件足します。先頭の番号が、今のバージョンとしてホーム画面に出ます。
+
+- 問題の追加、バグ修正、細かい修正: マイナーを上げる(2.1 → 2.2)
+- 機能追加などの大きな変更: メジャーを上げる(2.2 → 3.0)
+
+アプリに組み込むパッケージを増やした時は、`src/licenses.ts` にもライセンスを足します。忘れると `npm run build` が失敗します。
+
 ## 仕様
 
 [要件](specs/requirements.md)、[収録問題](specs/problems.md)、[設計](specs/design.md)、[タスク](specs/tasks.md)

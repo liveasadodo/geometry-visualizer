@@ -4,6 +4,16 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 
+/** 配布物に含まれるOSSのうち、ライセンスの全文(src/licenses.ts)が入っていないものを探す */
+function missingLicenses(ids: string[]): string[] {
+  const inPackages = ids.flatMap((id) => {
+    const m = id.replaceAll('\\', '/').match(/.*\/node_modules\/((?:@[^/]+\/)?[^/]+)\/(.*)/);
+    return m ? [{ name: m[1]!, file: m[2]! }] : [];
+  });
+  const licensed = new Set(inPackages.filter((p) => /^LICENSE.*\?raw$/.test(p.file)).map((p) => p.name));
+  return [...new Set(inPackages.map((p) => p.name))].filter((name) => !licensed.has(name));
+}
+
 /** JavaScriptとCSSをHTMLに埋め込み、サーバーなしで開ける1ファイルにする */
 function singleFile(): Plugin {
   return {
@@ -23,6 +33,8 @@ function singleFile(): Plugin {
       for (const [file, item] of Object.entries(bundle)) {
         const name = file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         if (item.type === 'chunk') {
+          const missing = missingLicenses(Object.keys(item.modules));
+          if (missing.length > 0) throw new Error(`src/licenses.ts にライセンスを足してください: ${missing.join(', ')}`);
           const code = item.code.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
           inline(file, new RegExp(`<script[^>]*src="[^"]*${name}"[^>]*></script>`), `<script type="module">${code}</script>`);
         } else if (file.endsWith('.css')) {

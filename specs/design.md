@@ -27,6 +27,7 @@
 content/
   problems/*.json  問題データ。ここに置くと自動で一覧に出る
   glossary.json    ふりがなを付ける用語と読み
+  changelog.json   変更履歴。先頭の番号が、今のバージョンとして画面に出る
 src/
   schema/          問題データの型と検査(Zod)
   geometry/        座標計算。画面に依存しない純粋な関数
@@ -34,6 +35,7 @@ src/
   render/          図形の一覧 → SVG
   text/            ふりがなと色つき用語の解析
   progress/        学習の印と設定の保存
+  licenses.ts      利用しているOSSのライセンス。足りないとビルドが失敗する
   ui/              画面
 ```
 

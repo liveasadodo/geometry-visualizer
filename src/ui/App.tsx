@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { problems } from '../content';
+import { changelog, problems } from '../content';
 import { load, save, type Mark, type Saved } from '../progress/store';
 import { Figure } from '../render/Figure';
 import { buildScene, THINKING } from '../scene/scene';
 import type { Field, Problem } from '../schema/problem';
+import { Changelog } from './Changelog';
 import { ProblemScreen } from './ProblemScreen';
 import { Furigana, RichText } from './RichText';
 
@@ -13,6 +14,7 @@ const FIELDS: [Field, string][] = [
   ['motion', '図形の移動'],
   ['solid', '立体図形'],
 ];
+const TITLE = '図形問題';
 const MARKS: Record<Mark, string> = { seen: '見た', ok: 'わかった', again: 'もう一回' };
 
 const useHash = () => {
@@ -26,16 +28,19 @@ const useHash = () => {
 };
 
 export function App() {
-  const id = useHash().match(/^#\/p\/([^/]+)$/)?.[1];
+  const hash = useHash();
+  const history = hash === '#/changelog';
+  const id = hash.match(/^#\/p\/([^/]+)$/)?.[1];
   const problem = problems.find((p) => p.id === id);
   const [saved, setSaved] = useState<Saved>(load);
   const { furigana, marks } = saved;
 
   useEffect(() => save(saved), [saved]);
   useEffect(() => {
-    document.title = problem ? `${problem.title} | 図形問題` : '図形問題';
+    const name = history ? '変更履歴' : problem?.title;
+    document.title = name ? `${name} | ${TITLE}` : TITLE;
     window.scrollTo(0, 0);
-  }, [problem]);
+  }, [problem, history]);
 
   const setMark = (pid: string, mark: Mark) =>
     setSaved((s) => {
@@ -47,8 +52,11 @@ export function App() {
   return (
     <Furigana value={furigana}>
       <header className="top">
-        {id ? <a className="home" href="#/">一覧へ</a> : null}
-        <h1>{problem ? <RichText text={problem.title} /> : '図形問題'}</h1>
+        {id || history ? <a className="home" href="#/">一覧へ</a> : null}
+        <div className="title">
+          <h1>{history ? '変更履歴' : problem ? <RichText text={problem.title} /> : TITLE}</h1>
+          {!id && !history && <a className="version" href="#/changelog" title="変更履歴を見る">v{changelog[0]!.version}</a>}
+        </div>
         <label className="switch">
           <input
             type="checkbox" checked={furigana}
@@ -59,6 +67,8 @@ export function App() {
       </header>
       {problem ? (
         <ProblemScreen key={problem.id} problem={problem} mark={marks[problem.id]} onMark={(m) => setMark(problem.id, m)} />
+      ) : history ? (
+        <Changelog />
       ) : id ? (
         <NotFound />
       ) : (

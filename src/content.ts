@@ -1,3 +1,4 @@
+import changelog from '../content/changelog.json';
 import glossary from '../content/glossary.json';
 import { loadProblems } from './schema/load';
 
@@ -5,4 +6,5 @@ import { loadProblems } from './schema/load';
 const files = import.meta.glob('../content/problems/*.json', { eager: true, import: 'default' });
 
 export const problems = loadProblems(files);
-export { glossary };
+/** 新しい順。先頭が今のバージョン */
+export { changelog, glossary };

@@ -20,16 +20,16 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
   const [hints, setHints] = useState(0);
   const [overrides, setOverrides] = useState<Params>({});
   const [turn, setTurn] = useState(FRONT);
-  const { t, play, finish } = useProgress();
+  const { t, position, playing, start, resume, pause, seek } = useProgress();
   const panel = useRef<HTMLElement>(null);
 
   const last = problem.steps.length - 1;
   const thinking = step === THINKING;
   const current = problem.steps[step];
 
-  const replay = (i: number) => {
+  const duration = (i: number) => {
     const s = problem.steps[i]!;
-    play(s.seconds ? s.seconds * 1000 : Object.keys(s.animate).length > 0 ? MOVE_MS : FADE_MS);
+    return s.seconds ? s.seconds * 1000 : Object.keys(s.animate).length > 0 ? MOVE_MS : FADE_MS;
   };
   /** 図を、問題データどおりの値と向きに戻す */
   const reset = () => {
@@ -46,13 +46,13 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
     if (latest.current >= last) return;
     reset();
     setStep(++latest.current);
-    replay(latest.current);
+    start(duration(latest.current));
   };
   const back = () => {
     if (latest.current === THINKING) return;
     reset();
     setStep(--latest.current);
-    finish();
+    seek(1);
   };
 
   useLayoutEffect(() => {
@@ -77,6 +77,12 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
         {problem.camera && (turn === FRONT
           ? <p className="turn-note">図をなぞると、向きが変わります</p>
           : <button className="turn-note" onClick={() => setTurn(FRONT)}>向きをもどす</button>)}
+        {!thinking && (
+          // 動かした値は戻すが、見る向きは保つ。好きな向きから動きを見られるようにするため
+          <Player position={position} playing={playing} onPause={pause}
+            onPlay={() => { setOverrides({}); resume(duration(step)); }}
+            onSeek={(x) => { setOverrides({}); seek(x); }} />
+        )}
       </section>
 
       <section className="panel" ref={panel}>
@@ -119,7 +125,7 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
 
       {step === last && problem.explore && (
         <Explore problem={problem} overrides={overrides} onReset={reset} changed={turn !== FRONT}
-          onChange={(o) => { finish(); setOverrides(o); }} />
+          onChange={(o) => { seek(1); setOverrides(o); }} />
       )}
 
       <nav className="controls" aria-label="解説の操作">
@@ -133,7 +139,7 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
         ) : (
           <>
             <button onClick={back}>前へ</button>
-            <button onClick={() => { reset(); replay(step); }}>もう一度</button>
+            <button onClick={() => { reset(); start(duration(step)); }}>もう一度</button>
             {step < last ? (
               <button className="primary" onClick={next}>次へ</button>
             ) : (
@@ -143,6 +149,25 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
         )}
       </nav>
     </main>
+  );
+}
+
+type PlayerProps = { position: number; playing: boolean; onPlay: () => void; onPause: () => void; onSeek: (x: number) => void };
+
+/** 今のステップの動きを、止めたり、好きな場所から見たりする */
+function Player({ position, playing, onPlay, onPause, onSeek }: PlayerProps) {
+  return (
+    <div className="player" role="group" aria-label="動きの再生">
+      <button aria-label={playing ? '一時停止' : '再生'} onClick={playing ? onPause : onPlay}>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d={playing ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 2.5v15l12-7.5z'} />
+        </svg>
+      </button>
+      <input type="range" min={0} max={1} step={0.01} value={position}
+        aria-label="再生する場所" aria-valuetext={`${Math.round(position * 100)}%`}
+        // つまみをつかんだ時点で止め、指と再生が引っぱり合わないようにする
+        onPointerDown={onPause} onChange={(e) => onSeek(Number(e.target.value))} />
+    </div>
   );
 }
 

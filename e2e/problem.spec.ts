@@ -56,6 +56,62 @@ test('考える → ヒント → 解説 → 答え → 図を動かす', async 
   expect(await figure(page)).toBe(end);
 });
 
+test('動きを一時停止し、スライダーで好きな場所を見られる(R3.9)', async ({ page }) => {
+  await open(page, 'c1');
+  const slider = page.getByLabel('再生する場所');
+  const play = page.getByRole('button', { name: '再生', exact: true });
+  const at = async () => Number(await slider.inputValue());
+  await expect(slider).toHaveCount(0);
+  // ステップ1は、6秒かけて動く
+  await press(page, '解き方を見る');
+  await page.waitForTimeout(500);
+  await press(page, '一時停止');
+  const stopped = await figure(page);
+  const position = await at();
+  expect(position).toBeGreaterThan(0);
+  expect(position).toBeLessThan(1);
+  await page.waitForTimeout(300);
+  expect(await figure(page)).toBe(stopped);
+
+  // 止めた場所から続ける
+  await play.click();
+  await expect.poll(at).toBeGreaterThan(position);
+  // 再生中に動かすと、その場所で止まる
+  await slider.fill('0.5');
+  await expect(play).toBeVisible();
+  const half = await figure(page);
+  await slider.press('ArrowRight');
+  expect(await at()).toBeCloseTo(0.51);
+  expect(await figure(page)).not.toBe(half);
+  await slider.fill('0.5');
+  expect(await figure(page)).toBe(half);
+
+  // 終わりまで進むと止まり、もう一度押すと最初から動く
+  await slider.fill('0.95');
+  await play.click();
+  await expect.poll(at).toBe(1);
+  await expect(play).toBeVisible();
+  await play.click();
+  expect(await at()).toBeLessThan(0.5);
+  await press(page, '一時停止');
+
+  // 途中で止めても、次のステップは最初から動く
+  await press(page, '次へ');
+  await expect.poll(at).toBe(1);
+});
+
+test('最後のステップで値を動かした後も、再生では問題どおりの図になる(R3.9)', async ({ page }) => {
+  await open(page, 'a1');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  await settled(page);
+  const end = await figure(page);
+  await page.getByLabel(/小さい正方形の1辺/).fill('9');
+  expect(await figure(page)).not.toBe(end);
+  await press(page, '再生');
+  await expect(page.getByRole('button', { name: '再生', exact: true })).toBeVisible();
+  expect(await figure(page)).toBe(end);
+});
+
 test('ボタンは44px以上。矢印キーで前後に動ける', async ({ page }) => {
   await open(page, 'a1');
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
@@ -87,6 +143,9 @@ test('動きを減らす設定では、すぐに結果の図になる', async ({
   const now = await figure(page);
   await page.waitForTimeout(400);
   expect(await figure(page)).toBe(now);
+  // 自分で再生を押した時は動く
+  await press(page, '再生');
+  await expect(page.getByRole('button', { name: '一時停止' })).toBeVisible();
 });
 
 test('ない問題のURLでは、ホームへ戻れる', async ({ page }) => {

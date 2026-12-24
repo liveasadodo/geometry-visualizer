@@ -76,6 +76,11 @@ button:disabled { color: var(--soft); background: transparent; cursor: default; 
 .sliders input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--main); cursor: pointer; }
 .readout strong { font-size: 1.3rem; color: var(--main); }
 
+.player { display: flex; align-items: center; gap: 0.75rem; padding: 0 1rem 0.3rem; }
+.player button { flex: none; width: 48px; padding: 0; color: var(--main); }
+.player path { fill: currentColor; }
+.player input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--main); cursor: pointer; }
+
 /* 図 */
 .turnable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .turnable:active { cursor: grabbing; }

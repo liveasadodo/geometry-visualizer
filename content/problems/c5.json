@@ -33,19 +33,19 @@
   },
   "initial": { "show": ["river", "ah", "bk", "ap", "pb", "a", "b", "p", "dA", "dB", "dHK", "nA", "nB", "nH", "nK", "nP", "nW"] },
   "hints": [
-    { "text": "折れ曲がった道のりは、そのままではくらべにくいです。まっすぐな線にできないかな?", "highlight": ["ap", "pb", "p", "river"] },
-    { "text": "川を折り目にして、Aを反対側に折り返してみよう。Pまでの長さは変わるかな?", "highlight": ["ap", "river", "a"] }
+    { "text": "折れ曲がった道のりは、そのままではくらべにくいにゃ。まっすぐな線にできないかにゃ?", "highlight": ["ap", "pb", "p", "river"] },
+    { "text": "川を折り目にして、Aを反対側に折り返してみようにゃ。Pまでの長さは変わるかにゃ?", "highlight": ["ap", "river", "a"] }
   ],
   "steps": [
-    { "text": "[p:点P]を動かすと、[ap:AからPまで]と[pb:PからBまで]の長さが、両方とも変わります。",
+    { "text": "[p:点P]を動かすと、[ap:AからPまで]と[pb:PからBまで]の長さが、両方とも変わるにゃ。",
       "highlight": ["ap", "pb", "p", "river"], "animate": { "p": 30 }, "seconds": 2 },
-    { "text": "川を折り目にして、Aを反対側のCに折り返します。[cp:CP]とAPは、いつも同じ長さです。",
+    { "text": "川を折り目にして、Aを反対側のCに折り返すにゃ。[cp:CP]とAPは、いつも同じ長さだにゃ。",
       "show": ["cp", "c", "hc", "dC", "nC"], "highlight": ["ap", "cp", "c", "p", "river"], "animate": { "k": 1 }, "seconds": 2 },
-    { "text": "AからPを通ってBまでの道のりは、CからPを通ってBまでと同じです。最も短いのは、C、P、Bが一直線の時です。",
+    { "text": "AからPを通ってBまでの道のりは、CからPを通ってBまでと同じだにゃ。最も短いのは、C、P、Bが一直線の時だにゃ。",
       "highlight": ["cp", "pb", "c", "p", "b", "river"], "animate": { "p": 45 }, "seconds": 2 },
-    { "text": "[tC:三角形CHP]と[tB:三角形BKP]は相似です。HP:PKは、CH:BK=60:100=3:5と同じです。",
+    { "text": "[tC:三角形CHP]と[tB:三角形BKP]は相似だにゃ。HP:PKは、CH:BK=60:100=3:5と同じだにゃ。",
       "show": ["tC", "tB", "r3", "r5"], "hide": ["dHK", "ap"], "highlight": ["tC", "tB", "cp", "pb", "p"] },
-    { "text": "HK=120mを、3:5に分けます。HPは、8つに分けた3つ分です。",
+    { "text": "HK=120mを、3:5に分けるにゃ。HPは、8つに分けた3つ分だにゃ。",
       "formula": "120÷(3+5)×3=45", "show": ["dHP", "ap"], "hide": ["r3", "r5", "tB"], "highlight": ["tC", "ap", "pb", "cp", "p", "river"] }
   ],
   "explore": {
@@ -59,5 +59,5 @@
       { "at": "end", "value": { "sub": [{ "add": [{ "length": ["A", "P"] }, { "length": ["P", "B"] }] }, { "length": ["C", "B"] }] }, "equals": 0 }
     ]
   },
-  "point": "直線に寄り道する最も短い道は、片方の点を折り返して、まっすぐ結ぼう。"
+  "point": "直線に寄り道する最も短い道は、片方の点を折り返して、まっすぐ結ぼうにゃ。"
 }

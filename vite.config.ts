@@ -14,7 +14,7 @@ function missingLicenses(ids: string[]): string[] {
   return [...new Set(inPackages.map((p) => p.name))].filter((name) => !licensed.has(name));
 }
 
-/** JavaScriptとCSSをHTMLに埋め込み、サーバーなしで開ける1ファイルにする */
+/** JavaScript、CSS、ファビコンをHTMLに埋め込み、サーバーなしで開ける1ファイルにする */
 function singleFile(): Plugin {
   return {
     name: 'single-file',
@@ -39,6 +39,10 @@ function singleFile(): Plugin {
           inline(file, new RegExp(`<script[^>]*src="[^"]*${name}"[^>]*></script>`), `<script type="module">${code}</script>`);
         } else if (file.endsWith('.css')) {
           inline(file, new RegExp(`<link[^>]*href="[^"]*${name}"[^>]*>`), `<style>${String(item.source)}</style>`);
+        } else if (file.endsWith('.svg')) {
+          // ファビコン。Viteは、小さくても別ファイルのまま残す
+          const data = Buffer.from(item.source).toString('base64');
+          inline(file, new RegExp(`(?<=<link[^>]*href=")[^"]*${name}(?=")`), `data:image/svg+xml;base64,${data}`);
         }
       }
       const rest = Object.keys(bundle).filter((f) => f !== 'index.html');

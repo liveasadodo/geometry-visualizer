@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import nyantako from '../../assets/mascot/nyantako.svg?inline';
 import type { Params } from '../geometry/expr';
 import type { Mark } from '../progress/store';
 import { Figure } from '../render/Figure';
@@ -99,25 +100,22 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
         <div className="talk" aria-live="polite">
           {thinking ? (
             problem.hints.slice(0, hints).map((h, i) => (
-              <div className="hint" key={i}>
-                <h2>ヒント{i + 1}</h2>
+              <Speech className="hint" title={`ヒント${i + 1}`} key={i}>
                 <p><RichText text={h.text} problem={problem} /></p>
-              </div>
+              </Speech>
             ))
           ) : (
-            <div className="step">
-              <h2>解き方 {step + 1}/{problem.steps.length}</h2>
+            <Speech className="step" title={`解き方 ${step + 1}/${problem.steps.length}`}>
               <p><RichText text={current!.text} problem={problem} /></p>
               {current!.formula && <p className="formula">{current!.formula.split('=').map((f, i) => <Fragment key={i}>{i > 0 && <><wbr />=</>}{f}</Fragment>)}</p>}
-            </div>
+            </Speech>
           )}
           {step === last && (
             <>
               <p className="answer"><span>答え</span><strong>{problem.answer.text}</strong></p>
-              <div className="point">
-                <h2>ポイント</h2>
+              <Speech className="point" title="ポイント">
                 <p><RichText text={problem.point} problem={problem} /></p>
-              </div>
+              </Speech>
               <div className="marks" role="group" aria-label="学習の印">
                 <button aria-pressed={mark === 'ok'} onClick={() => onMark('ok')}>わかった</button>
                 <button aria-pressed={mark === 'again'} onClick={() => onMark('again')}>もう一回</button>
@@ -153,6 +151,19 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
         )}
       </nav>
     </main>
+  );
+}
+
+/** にゃんタコのセリフ */
+function Speech({ className, title, children }: { className: string; title: string; children: ReactNode }) {
+  return (
+    <div className={`speech ${className}`}>
+      <img src={nyantako} alt="にゃんタコ" width="56" height="56" />
+      <div className="bubble">
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </div>
   );
 }
 

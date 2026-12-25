@@ -38,16 +38,16 @@
   },
   "initial": {"show": ["abc", "bi", "ci", "aA", "q", "nA", "nB", "nC", "nI"]},
   "hints": [
-    {"text": "半分に分けた角は、大きさが同じです。同じ印をつけてみよう。", "highlight": ["abc", "bi", "ci"]},
-    {"text": "○や×が何度かは分かりません。でも、○と×を合わせた大きさなら分かります。", "highlight": ["abc", "bi", "ci"]}
+    {"text": "半分に分けた角は、大きさが同じだにゃ。同じ印をつけてみようにゃ。", "highlight": ["abc", "bi", "ci"]},
+    {"text": "○や×が何度かは分からないにゃ。でも、○と×を合わせた大きさなら分かるにゃ。", "highlight": ["abc", "bi", "ci"]}
   ],
   "steps": [
-    {"text": "角Bを分けた2つの角に○、角Cを分けた2つの角に×の印をつけます。", "show": ["o1", "o2", "x1", "x2"], "hide": ["q"], "highlight": ["abc", "bi", "ci"]},
-    {"text": "[abc:三角形ABC]の内角の和は180°です。70°をひくと、○2つと×2つの和になります。", "formula": "180−70=110", "highlight": ["abc"]},
-    {"text": "○2つと×2つで110°なので、○1つと×1つの和は、その半分です。", "formula": "110÷2=55", "highlight": ["abc", "bi", "ci"]},
-    {"text": "[ibc:三角形IBC]には、○と×が1つずつあります。180°から、○と×の和をひきます。", "formula": "180−55=125", "show": ["ibc", "v"], "hide": ["o2", "x2"], "highlight": ["ibc", "bi", "ci"]}
+    {"text": "角Bを分けた2つの角に○、角Cを分けた2つの角に×の印をつけるにゃ。", "show": ["o1", "o2", "x1", "x2"], "hide": ["q"], "highlight": ["abc", "bi", "ci"]},
+    {"text": "[abc:三角形ABC]の内角の和は180°だにゃ。70°をひくと、○2つと×2つの和になるにゃ。", "formula": "180−70=110", "highlight": ["abc"]},
+    {"text": "○2つと×2つで110°なので、○1つと×1つの和は、その半分だにゃ。", "formula": "110÷2=55", "highlight": ["abc", "bi", "ci"]},
+    {"text": "[ibc:三角形IBC]には、○と×が1つずつあるにゃ。180°から、○と×の和をひくにゃ。", "formula": "180−55=125", "show": ["ibc", "v"], "hide": ["o2", "x2"], "highlight": ["ibc", "bi", "ci"]}
   ],
   "explore": {"params": ["b"], "readouts": [{"label": "角BAC(いつも70°)", "value": {"angle": ["B", "A", "C"]}, "unit": "°"}, {"label": "角BIC", "value": {"angle": ["B", "I", "C"]}, "unit": "°"}]},
   "answer": {"text": "125°", "checks": [{"value": {"angle": ["B", "I", "C"]}, "equals": 125}, {"value": {"angle": ["B", "A", "C"]}, "equals": 70}, {"value": {"sub": [{"angle": ["A", "B", "I"]}, {"angle": ["I", "B", "C"]}]}, "equals": 0}]},
-  "point": "1つずつ求められない角は、○や×で表そう。「○と×の和」が分かれば、答えが出ることがあります。"
+  "point": "1つずつ求められない角は、○や×で表そうにゃ。「○と×の和」が分かれば、答えが出ることがあるにゃ。"
 }

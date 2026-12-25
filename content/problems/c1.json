@@ -31,17 +31,17 @@
   },
   "initial": { "show": ["tri", "rect", "p", "dAB", "dBC", "nA", "nB", "nC", "nD", "nP"] },
   "hints": [
-    { "text": "[tri:三角形APD]の底辺をADと考えます。点Pが動くと、高さはどう変わるかな?", "highlight": ["tri", "p"] },
-    { "text": "PがAB、BC、CDのどの辺の上にいるかで、場面を分けて考えよう。", "highlight": ["rect", "p"] }
+    { "text": "[tri:三角形APD]の底辺をADと考えるにゃ。点Pが動くと、高さはどう変わるかにゃ?", "highlight": ["tri", "p"] },
+    { "text": "PがAB、BC、CDのどの辺の上にいるかで、場面を分けて考えようにゃ。", "highlight": ["rect", "p"] }
   ],
   "steps": [
-    { "text": "点Pを動かして、[tri:三角形APD]の面積をグラフにします。20cm²になる時は、2回あります。",
+    { "text": "点Pを動かして、[tri:三角形APD]の面積をグラフにするにゃ。20cm²になる時は、2回あるにゃ。",
       "show": ["graph"], "highlight": ["tri", "p", "rect"], "animate": { "t": 11 }, "seconds": 6 },
-    { "text": "底辺をADとすると、いつも10cmです。面積が20cm²になる高さを求めます。Pが[h:この線]の高さに来る時です。",
+    { "text": "底辺をADとすると、いつも10cmだにゃ。面積が20cm²になる高さを求めるにゃ。Pが[h:この線]の高さに来る時だにゃ。",
       "formula": "20×2÷10=4", "show": ["h", "dA"], "hide": ["dAB"], "highlight": ["h", "rect"] },
-    { "text": "1回目は、PがABの上にいる時です。APが4cmになるので、毎秒2cmで割ります。",
+    { "text": "1回目は、PがABの上にいる時だにゃ。APが4cmになるので、毎秒2cmで割るにゃ。",
       "formula": "4÷2=2", "highlight": ["tri", "p", "rect", "h"], "animate": { "t": 2 }, "seconds": 2.5 },
-    { "text": "2回目は、PがCDの上にいる時です。DPが4cmなので、Cから2cm進んだ所です。",
+    { "text": "2回目は、PがCDの上にいる時だにゃ。DPが4cmなので、Cから2cm進んだ所だにゃ。",
       "formula": "(6+10+2)÷2=9", "show": ["dD"], "hide": ["dA"], "highlight": ["tri", "p", "rect", "h"], "animate": { "t": 9 }, "seconds": 3.5 }
   ],
   "explore": {
@@ -55,5 +55,5 @@
       { "with": { "t": 9 }, "value": { "area": "tri" }, "equals": 20 }
     ]
   },
-  "point": "動く点の問題は、「点がどの辺の上にいるか」で場面を分けよう。グラフにすると、答えがいくつあるかもわかります。"
+  "point": "動く点の問題は、「点がどの辺の上にいるか」で場面を分けようにゃ。グラフにすると、答えがいくつあるかもわかるにゃ。"
 }

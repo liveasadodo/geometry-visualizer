@@ -27,19 +27,19 @@
   },
   "initial": { "show": ["abf", "para", "ae", "bd", "rBE", "rEC", "nA", "nB", "nC", "nD", "nE", "nF"] },
   "hints": [
-    { "text": "まず、平行四辺形の面積から、すぐにわかる三角形をさがしてみよう。", "highlight": ["para", "bd"] },
-    { "text": "ADとBCは平行です。点Fをはさんで向かい合う、形の同じ三角形はどれかな?", "highlight": ["para", "ae", "bd"] }
+    { "text": "まず、平行四辺形の面積から、すぐにわかる三角形をさがしてみようにゃ。", "highlight": ["para", "bd"] },
+    { "text": "ADとBCは平行だにゃ。点Fをはさんで向かい合う、形の同じ三角形はどれかにゃ?", "highlight": ["para", "ae", "bd"] }
   ],
   "steps": [
-    { "text": "[abd:三角形ABD]は、平行四辺形を対角線BDで切ったちょうど半分です。",
+    { "text": "[abd:三角形ABD]は、平行四辺形を対角線BDで切ったちょうど半分だにゃ。",
       "formula": "60÷2=30", "show": ["abd"], "hide": ["abf"], "highlight": ["abd", "para"] },
-    { "text": "ADとBCは平行なので、[fbe:三角形FBE]と[fda:三角形FDA]は相似です。向かい合う形が、ちょうちょに見えます。",
+    { "text": "ADとBCは平行なので、[fbe:三角形FBE]と[fda:三角形FDA]は相似だにゃ。向かい合う形が、ちょうちょに見えるにゃ。",
       "show": ["fbe", "fda"], "hide": ["abd"], "highlight": ["fbe", "fda"] },
-    { "text": "BCは②+①=③だから、ADも③です。BE:AD=2:3なので、BF:FDも2:3になります。",
+    { "text": "BCは②+①=③だから、ADも③だにゃ。BE:AD=2:3なので、BF:FDも2:3になるにゃ。",
       "show": ["rAD", "rBF", "rFD"], "highlight": ["fbe", "fda", "bd"] },
-    { "text": "[abf:三角形ABF]と[fda:三角形AFD]は、BDを底辺と見ると高さが同じです。だから面積の比も、底辺の比と同じ2:3です。",
+    { "text": "[abf:三角形ABF]と[fda:三角形AFD]は、BDを底辺と見ると高さが同じだにゃ。だから面積の比も、底辺の比と同じ2:3だにゃ。",
       "show": ["abf"], "hide": ["fbe", "rBE", "rEC", "rAD"], "highlight": ["abf", "fda", "bd"] },
-    { "text": "三角形ABDの30cm²を2:3に分けた、2の方が[abf:三角形ABF]です。",
+    { "text": "三角形ABDの30cm²を2:3に分けた、2の方が[abf:三角形ABF]だにゃ。",
       "formula": "30÷(2+3)×2=12", "highlight": ["abf", "bd"] }
   ],
   "answer": {
@@ -50,5 +50,5 @@
       { "value": { "div": [{ "length": ["B", "F"] }, { "length": ["F", "D"] }] }, "equals": 0.6666666666666666 }
     ]
   },
-  "point": "平行線にはさまれた「ちょうちょ形」は相似です。長さの比がわかったら、高さが同じ三角形の面積の比に使おう。"
+  "point": "平行線にはさまれた「ちょうちょ形」は相似だにゃ。長さの比がわかったら、高さが同じ三角形の面積の比に使おうにゃ。"
 }

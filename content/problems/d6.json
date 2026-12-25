@@ -57,16 +57,16 @@
   },
   "initial": {"show": ["water", "pole", "tank", "d12", "d10", "dw", "p6", "p5"]},
   "hints": [
-    {"text": "柱を入れても、水の体積は変わりません。変わるのは、水が入る場所の広さです。", "highlight": ["water", "pole", "tank"]},
-    {"text": "真上から見ると、水が入っているのはどの部分かな?", "highlight": ["water", "pole", "tank"]}
+    {"text": "柱を入れても、水の体積は変わらないにゃ。変わるのは、水が入る場所の広さだにゃ。", "highlight": ["water", "pole", "tank"]},
+    {"text": "真上から見ると、水が入っているのはどの部分かにゃ?", "highlight": ["water", "pole", "tank"]}
   ],
   "steps": [
-    {"text": "はじめの[water:水]の体積を求めます。柱を入れても、この体積は変わりません。", "formula": "10×12×6=720", "highlight": ["water", "tank"]},
-    {"text": "[pole:柱]を底まで入れると、水はおしのけられて、[water:水面]が上がります。", "hide": ["p6", "p5", "dw"], "highlight": ["water", "pole", "tank"], "animate": {"z": 0}, "seconds": 4},
-    {"text": "底を見ます。水が入るのは、[floor:水そうの底]から[foot:柱の底]をのぞいた部分です。", "formula": "10×12−5×6=90", "show": ["floor", "foot", "f6", "f5"], "hide": ["water", "pole"], "highlight": ["floor", "foot", "tank"], "animate": {"q": 70}, "seconds": 2},
-    {"text": "[water:水]の体積720cm³を、水が入る部分の底面積90cm²でわると、深さが分かります。", "formula": "720÷90=8", "show": ["water", "pole", "dw"], "hide": ["floor", "foot", "f6", "f5"], "highlight": ["water", "pole", "tank"], "animate": {"q": 20}, "seconds": 2}
+    {"text": "はじめの[water:水]の体積を求めるにゃ。柱を入れても、この体積は変わらないにゃ。", "formula": "10×12×6=720", "highlight": ["water", "tank"]},
+    {"text": "[pole:柱]を底まで入れると、水はおしのけられて、[water:水面]が上がるにゃ。", "hide": ["p6", "p5", "dw"], "highlight": ["water", "pole", "tank"], "animate": {"z": 0}, "seconds": 4},
+    {"text": "底を見るにゃ。水が入るのは、[floor:水そうの底]から[foot:柱の底]をのぞいた部分だにゃ。", "formula": "10×12−5×6=90", "show": ["floor", "foot", "f6", "f5"], "hide": ["water", "pole"], "highlight": ["floor", "foot", "tank"], "animate": {"q": 70}, "seconds": 2},
+    {"text": "[water:水]の体積720cm³を、水が入る部分の底面積90cm²でわると、深さが分かるにゃ。", "formula": "720÷90=8", "show": ["water", "pole", "dw"], "hide": ["floor", "foot", "f6", "f5"], "highlight": ["water", "pole", "tank"], "animate": {"q": 20}, "seconds": 2}
   ],
   "explore": {"params": ["z"], "readouts": [{"label": "水の深さ", "value": {"length": ["wa", "we"]}, "unit": "cm"}]},
   "answer": {"text": "8cm", "checks": [{"at": "end", "value": {"length": ["wa", "we"]}, "equals": 8}, {"at": "end", "value": {"sub": [{"volume": "water"}, {"mul": [{"length": ["pa", "pb"]}, {"length": ["pb", "pc"]}, {"length": ["wa", "we"]}]}]}, "equals": 720}, {"value": {"volume": "water"}, "equals": 720}]},
-  "point": "水の深さは、「水の体積÷水が入る部分の底面積」です。物を入れても、水の体積は変わりません。"
+  "point": "水の深さは、「水の体積÷水が入る部分の底面積」だにゃ。物を入れても、水の体積は変わらないにゃ。"
 }

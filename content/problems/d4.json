@@ -161,16 +161,16 @@
   },
   "initial": { "show": ["fRS", "fPS", "bottom", "fQR", "top", "fPQ", "dPQ", "dRS", "dQR", "dH", "dT"] },
   "hints": [
-    { "text": "2つの[top:台形]が向かい合う面になります。組み立てると、どんな立体になるかな?", "highlight": ["top", "bottom"] },
-    { "text": "同じ立体を2個使うと、もっとならべやすい形が作れます。ななめの面に注目しよう。", "highlight": ["fPS", "top", "bottom"] }
+    { "text": "2つの[top:台形]が向かい合う面になるにゃ。組み立てると、どんな立体になるかにゃ?", "highlight": ["top", "bottom"] },
+    { "text": "同じ立体を2個使うと、もっとならべやすい形が作れるにゃ。ななめの面に注目しようにゃ。", "highlight": ["fPS", "top", "bottom"] }
   ],
   "steps": [
-    { "text": "展開図を組み立てます。2つの[top:台形]を底面とする、四角柱になります。", "highlight": ["fRS", "fPS", "bottom", "fQR", "top", "fPQ"], "hide": ["dPQ", "dRS", "dQR", "dH", "dT"], "animate": {"o": 1}, "seconds": 3.5 },
-    { "text": "[one:この立体]を2個合わせます。1個の向きを変えて、ななめの面どうしをつけると、ぴったり直方体になります。", "formula": "3+6=9", "show": ["one", "two", "cH", "cQR"], "hide": ["fRS", "fPS", "bottom", "fQR", "top", "fPQ"], "highlight": ["one", "two"], "animate": {"p": 1}, "seconds": 2.5 },
-    { "text": "できたのは、9cm、3cm、3cmの[box00:直方体]です。これを奥へ3本ならべると、奥行きも9cmになります。", "formula": "9÷3=3", "show": ["box00", "box01", "box02", "e9", "eD", "eH"], "hide": ["one", "two", "cH", "cQR"], "highlight": ["box00", "box01", "box02"], "animate": {"r": 1}, "seconds": 2 },
-    { "text": "同じものを、上にも3段重ねます。どの辺も9cmの立方体ができました。使った直方体は、3本ずつ3段です。", "formula": "3×3=9", "show": ["box10", "box11", "box12", "box20", "box21", "box22", "eV"], "hide": ["eH"], "highlight": ["box00", "box01", "box02", "box10", "box11", "box12", "box20", "box21", "box22"], "animate": {"h": 1}, "seconds": 2.5 },
-    { "text": "直方体1本に、はじめの立体を2個使っています。", "formula": "2×9=18", "highlight": ["box00", "box01", "box02", "box10", "box11", "box12", "box20", "box21", "box22"] }
+    { "text": "展開図を組み立てるにゃ。2つの[top:台形]を底面とする、四角柱になるにゃ。", "highlight": ["fRS", "fPS", "bottom", "fQR", "top", "fPQ"], "hide": ["dPQ", "dRS", "dQR", "dH", "dT"], "animate": {"o": 1}, "seconds": 3.5 },
+    { "text": "[one:この立体]を2個合わせるにゃ。1個の向きを変えて、ななめの面どうしをつけると、ぴったり直方体になるにゃ。", "formula": "3+6=9", "show": ["one", "two", "cH", "cQR"], "hide": ["fRS", "fPS", "bottom", "fQR", "top", "fPQ"], "highlight": ["one", "two"], "animate": {"p": 1}, "seconds": 2.5 },
+    { "text": "できたのは、9cm、3cm、3cmの[box00:直方体]だにゃ。これを奥へ3本ならべると、奥行きも9cmになるにゃ。", "formula": "9÷3=3", "show": ["box00", "box01", "box02", "e9", "eD", "eH"], "hide": ["one", "two", "cH", "cQR"], "highlight": ["box00", "box01", "box02"], "animate": {"r": 1}, "seconds": 2 },
+    { "text": "同じものを、上にも3段重ねるにゃ。どの辺も9cmの立方体ができたにゃ。使った直方体は、3本ずつ3段だにゃ。", "formula": "3×3=9", "show": ["box10", "box11", "box12", "box20", "box21", "box22", "eV"], "hide": ["eH"], "highlight": ["box00", "box01", "box02", "box10", "box11", "box12", "box20", "box21", "box22"], "animate": {"h": 1}, "seconds": 2.5 },
+    { "text": "直方体1本に、はじめの立体を2個使っているにゃ。", "formula": "2×9=18", "highlight": ["box00", "box01", "box02", "box10", "box11", "box12", "box20", "box21", "box22"] }
   ],
   "answer": { "text": "18個", "checks": [{"value": {"volume": "one"}, "equals": 40.5}, {"value": {"div": [{"mul": [9, 9, 9]}, {"volume": "one"}]}, "equals": 18}, {"at": "end", "value": {"add": [{"volume": "one"}, {"volume": "two"}]}, "equals": 81}, {"at": "end", "value": {"add": [{"volume": "box00"}, {"volume": "box01"}, {"volume": "box02"}, {"volume": "box10"}, {"volume": "box11"}, {"volume": "box12"}, {"volume": "box20"}, {"volume": "box21"}, {"volume": "box22"}]}, "equals": 729}] },
-  "point": "ななめの面がある立体は、2個合わせて直方体にしよう。体積でも、9×9×9÷40.5=18と確かめられます。"
+  "point": "ななめの面がある立体は、2個合わせて直方体にしようにゃ。体積でも、9×9×9÷40.5=18と確かめられるにゃ。"
 }

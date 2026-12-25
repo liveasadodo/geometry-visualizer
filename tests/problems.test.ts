@@ -56,6 +56,11 @@ describe.each(problems.map((p) => [p.id, p] as const))('問題 %s', (_id, p) => 
   it('1ステップは80字以内(R3.6)', () => {
     for (const s of p.steps) expect(plainText(s.text).length, s.text).toBeLessThanOrEqual(80);
   });
+  it('ヒント・解き方・ポイントは、どの文もにゃんタコの口調で終わる(R3.10)', () => {
+    for (const text of [...p.hints, ...p.steps].map((s) => s.text).concat(p.point)) {
+      for (const s of plainText(text).match(/[^。?]+[。?]?/g)!) expect(s, text).toMatch(/にゃ(\([^)]*\))?[。?]$/);
+    }
+  });
   it('前のステップの終わりと、次のステップの始まりの図が同じ(R3.2)', () => {
     for (let i = 0; i < p.steps.length; i++) {
       expect(visibleGeometry(buildScene(p, i, 0))).toEqual(visibleGeometry(buildScene(p, i - 1, 1)));

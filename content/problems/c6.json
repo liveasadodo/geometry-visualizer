@@ -73,17 +73,17 @@
   },
   "initial": {"show": ["t1", "bc", "rB", "d6", "d8", "d10", "nA", "nB", "nC"]},
   "hints": [
-    {"text": "辺BCを動かして、通った部分に色をぬった形を想像してみよう。", "highlight": ["t1", "bc"]},
-    {"text": "点Cと点Bは、どちらも点Aを中心とする円の上を動きます。それぞれの半径は何cmかな?", "highlight": ["t1", "bc"]}
+    {"text": "辺BCを動かして、通った部分に色をぬった形を想像してみようにゃ。", "highlight": ["t1", "bc"]},
+    {"text": "点Cと点Bは、どちらも点Aを中心とする円の上を動くにゃ。それぞれの半径は何cmかにゃ?", "highlight": ["t1", "bc"]}
   ],
   "steps": [
-    {"text": "三角形を90°回転させ、[zone:辺BCが通った部分]に色をぬります。このままでは、面積を求めにくい形です。", "show": ["zone", "t2"], "hide": ["d10", "d8", "rB"], "highlight": ["zone", "t1", "t2", "bc"], "animate": {"w": 90}, "seconds": 4},
-    {"text": "全体の形は、[fanC:半径10cmのおうぎ形]と、[f1:はじめの三角形]を合わせたものです。", "show": ["fanC", "f1", "d10"], "hide": ["zone", "bc"], "highlight": ["fanC", "f1", "t1"]},
-    {"text": "全体から、[fanB:半径6cmのおうぎ形]と[f2:回転した後の三角形]をのぞくと、[zone:辺BCが通った部分]が残ります。", "show": ["zone", "fanB", "f2"], "hide": ["fanC", "f1", "d10"], "highlight": ["zone", "fanB", "f2"]},
-    {"text": "たした三角形と、のぞいた三角形は、同じ大きさです。だから、2つのおうぎ形の面積の差が答えです。", "show": ["fanC"], "hide": ["f2", "zone", "t2"], "highlight": ["fanC", "fanB"]},
-    {"text": "どちらも円の4分の1です。3.14をまとめて計算します。", "formula": "(10×10−6×6)×3.14÷4=50.24", "show": ["zone", "t2", "bc", "d10"], "hide": ["fanC", "fanB"], "highlight": ["zone", "t1", "t2", "bc"]}
+    {"text": "三角形を90°回転させ、[zone:辺BCが通った部分]に色をぬるにゃ。このままでは、面積を求めにくい形だにゃ。", "show": ["zone", "t2"], "hide": ["d10", "d8", "rB"], "highlight": ["zone", "t1", "t2", "bc"], "animate": {"w": 90}, "seconds": 4},
+    {"text": "全体の形は、[fanC:半径10cmのおうぎ形]と、[f1:はじめの三角形]を合わせたものだにゃ。", "show": ["fanC", "f1", "d10"], "hide": ["zone", "bc"], "highlight": ["fanC", "f1", "t1"]},
+    {"text": "全体から、[fanB:半径6cmのおうぎ形]と[f2:回転した後の三角形]をのぞくと、[zone:辺BCが通った部分]が残るにゃ。", "show": ["zone", "fanB", "f2"], "hide": ["fanC", "f1", "d10"], "highlight": ["zone", "fanB", "f2"]},
+    {"text": "たした三角形と、のぞいた三角形は、同じ大きさだにゃ。だから、2つのおうぎ形の面積の差が答えだにゃ。", "show": ["fanC"], "hide": ["f2", "zone", "t2"], "highlight": ["fanC", "fanB"]},
+    {"text": "どちらも円の4分の1だにゃ。3.14をまとめて計算するにゃ。", "formula": "(10×10−6×6)×3.14÷4=50.24", "show": ["zone", "t2", "bc", "d10"], "hide": ["fanC", "fanB"], "highlight": ["zone", "t1", "t2", "bc"]}
   ],
   "explore": {"params": ["w"], "readouts": []},
   "answer": {"text": "50.24cm²", "checks": [{"at": "end", "value": {"sub": [{"sectorArea": "fanC"}, {"sectorArea": "fanB"}]}, "equals": 50.24}, {"value": {"length": ["A", "C"]}, "equals": 10}, {"value": {"angle": ["A", "B", "C"]}, "equals": 90}]},
-  "point": "回転する辺が通った部分は、同じ形の三角形をのぞいて考えよう。大きいおうぎ形から、小さいおうぎ形をひいた面積になります。"
+  "point": "回転する辺が通った部分は、同じ形の三角形をのぞいて考えようにゃ。大きいおうぎ形から、小さいおうぎ形をひいた面積になるにゃ。"
 }

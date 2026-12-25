@@ -34,19 +34,19 @@
   },
   "initial": { "show": ["abc", "ad", "ce", "tAE", "tEB", "d1", "d2", "dAD", "nA", "nB", "nC", "nD", "nE", "nF"] },
   "hints": [
-    { "text": "このままでは、相似な三角形が見つかりません。平行な線を1本ひいてみよう。", "highlight": ["abc", "ad", "ce"] },
-    { "text": "点Dを通って、CEに平行な線をひくと、BD:DCの比を、辺ABの上に移せます。", "highlight": ["abc", "ce", "ad"] }
+    { "text": "このままでは、相似な三角形が見つからないにゃ。平行な線を1本ひいてみようにゃ。", "highlight": ["abc", "ad", "ce"] },
+    { "text": "点Dを通って、CEに平行な線をひくと、BD:DCの比を、辺ABの上に移せるにゃ。", "highlight": ["abc", "ce", "ad"] }
   ],
   "steps": [
-    { "text": "点Dを通り、[ceP:CE]に平行な補助線[dg:DG]をひきます。GはAB上の点です。",
+    { "text": "点Dを通り、[ceP:CE]に平行な補助線[dg:DG]をひくにゃ。GはAB上の点だにゃ。",
       "show": ["ceP", "dg", "nG"], "highlight": ["ceP", "dg", "abc"], "animate": { "k": 1 }, "seconds": 1.5 },
-    { "text": "[bce:三角形BCE]の中で、DGとCEは平行です。だから、BG:GEは、BD:DCと同じ1:2です。",
+    { "text": "[bce:三角形BCE]の中で、DGとCEは平行だにゃ。だから、BG:GEは、BD:DCと同じ1:2だにゃ。",
       "show": ["bce", "rGB", "rEG"], "hide": ["tAE", "tEB"], "highlight": ["bce", "ceP", "dg"] },
-    { "text": "BEは①と②を合わせた③です。Eは真ん中の点なので、AEも③です。",
+    { "text": "BEは①と②を合わせた③だにゃ。Eは真ん中の点なので、AEも③だにゃ。",
       "formula": "1+2=3", "show": ["rAE"], "highlight": ["abc", "bce"] },
-    { "text": "次は[agd:三角形AGD]を見ます。EFとGDは平行なので、AF:FDは、AE:EGと同じ3:2です。",
+    { "text": "次は[agd:三角形AGD]を見るにゃ。EFとGDは平行なので、AF:FDは、AE:EGと同じ3:2だにゃ。",
       "show": ["agd", "rAF", "rFD"], "hide": ["bce", "rGB", "dAD", "d1", "d2"], "highlight": ["agd", "ceP", "dg"] },
-    { "text": "AD=15cmを3:2に分けます。[af:AF]は、5つに分けた3つ分です。",
+    { "text": "AD=15cmを3:2に分けるにゃ。[af:AF]は、5つに分けた3つ分だにゃ。",
       "formula": "15÷(3+2)×3=9", "show": ["af", "dAF"], "hide": ["agd", "rAF", "rFD", "rAE", "rEG"], "highlight": ["af", "ad", "abc"] }
   ],
   "explore": {
@@ -61,5 +61,5 @@
       { "value": { "sub": [{ "angle": ["B", "D", "G"] }, { "angle": ["B", "C", "E"] }] }, "equals": 0 }
     ]
   },
-  "point": "線が交わる図で比を求める時は、平行な補助線を1本ひこう。はなれた所の比を、1本の辺に集められます。"
+  "point": "線が交わる図で比を求める時は、平行な補助線を1本ひこうにゃ。はなれた所の比を、1本の辺に集められるにゃ。"
 }

@@ -68,7 +68,15 @@ button:disabled { color: var(--soft); background: transparent; cursor: default; 
 .formula { margin-top: 0.4rem; font-size: 1.3rem; line-height: 1.5; font-weight: 700; word-break: keep-all; }
 .answer { display: flex; align-items: baseline; gap: 0.75rem; padding-top: 0.75rem; border-top: 2px solid var(--ink); }
 .answer strong { font-size: 1.7rem; line-height: 1.4; }
-.point { padding: 0.75rem 1rem; background: #fff6d6; border-radius: 10px; }
+/* にゃんタコのセリフ。しっぽは、枠線を2辺だけ引いた正方形を回したもの */
+.speech { --bubble: var(--paper); display: flex; align-items: flex-start; gap: 14px; }
+.speech img { flex: none; }
+.bubble { line-break: strict; position: relative; flex: 1; min-width: 0; padding: 0.5rem 0.9rem 0.6rem; background: var(--bubble); border: 2px solid var(--line); border-radius: 14px; }
+.bubble::before {
+  content: ''; position: absolute; left: -8px; top: 20px; width: 13px; height: 13px;
+  background: var(--bubble); border: solid var(--line); border-width: 0 0 2px 2px; transform: rotate(45deg);
+}
+.point { --bubble: #fff6d6; }
 
 .explore { background: var(--paper); padding: 0.6rem 1rem 0.8rem; border-top: 1px solid var(--line); }
 .explore-head { display: flex; align-items: center; justify-content: space-between; }
@@ -177,4 +185,17 @@ svg text { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-w
   .talk { margin-top: 0; padding-top: 0.4rem; gap: 0.6rem; }
   .controls { position: sticky; padding: 0.3rem 1rem; }
   .player { padding-bottom: 0; }
+}
+
+/* 狭い画面: にゃんタコを吹き出しの上、前の行の空いた右側に立たせ、文に幅を全部使わせる */
+@media (max-width: 599px), (max-height: 500px) {
+  .speech { position: relative; margin-inline: -0.5rem; }
+  .speech img { position: absolute; right: 14px; top: -38px; width: 44px; height: 44px; pointer-events: none; }
+  .bubble { padding: 0.1rem 0.5rem 0.2rem; line-height: 1.7; }
+  .bubble::before { left: auto; right: 64px; top: -8px; border-width: 2px 0 0 2px; }
+  .bubble .formula { margin-top: 0; }
+  .talk { margin-top: 0; }
+  /* 前の行が文で埋まっている時は、立つ場所をあける */
+  .statement[open] + .talk:not(:empty) { margin-top: 2.6rem; }
+  .hint + .hint { margin-top: 1.6rem; }
 }

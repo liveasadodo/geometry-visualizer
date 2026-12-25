@@ -40,16 +40,16 @@
   },
   "initial": {"show": ["ground", "rect", "sq", "d6", "d2", "d10", "d4"]},
   "hints": [
-    {"text": "重なった部分は、いつも長方形です。たての長さは、いつも4cmです。", "highlight": ["sq", "rect"]},
-    {"text": "重なりは、だんだん大きくなり、しばらく同じで、また小さくなります。16cm²になるのは2回です。", "highlight": ["sq", "rect"]}
+    {"text": "重なった部分は、いつも長方形だにゃ。たての長さは、いつも4cmだにゃ。", "highlight": ["sq", "rect"]},
+    {"text": "重なりは、だんだん大きくなり、しばらく同じで、また小さくなるにゃ。16cm²になるのは2回だにゃ。", "highlight": ["sq", "rect"]}
   ],
   "steps": [
-    {"text": "正方形を動かして、[both:重なった部分]の面積をグラフにかきます。16cm²になる時は、2回あります。", "show": ["both", "graph", "g"], "hide": ["d6", "d2"], "highlight": ["sq", "rect", "both", "ground", "g"], "animate": {"t": 9, "s": 9}, "seconds": 6},
-    {"text": "[both:重なった部分]のたては、いつも4cmです。面積が16cm²になる時の横の長さを求めます。", "formula": "16÷4=4", "highlight": ["both", "sq", "rect", "ground", "g"]},
-    {"text": "1回目は、入っていく時です。正方形の右の辺が、2cm進んで長方形に着き、さらに4cm進んだ時です。", "formula": "(2+4)÷2=3", "show": ["w4"], "hide": ["d10"], "highlight": ["both", "sq", "rect", "ground", "g"], "animate": {"t": 3}, "seconds": 2.5},
-    {"text": "2回目は、出ていく時です。正方形の左の辺は、はじめ長方形の8cm左にあり、長方形に6cm入った所まで進みます。", "formula": "(8+10−4)÷2=7", "highlight": ["both", "sq", "rect", "ground", "g"], "animate": {"t": 7}, "seconds": 2.5}
+    {"text": "正方形を動かして、[both:重なった部分]の面積をグラフにかくにゃ。16cm²になる時は、2回あるにゃ。", "show": ["both", "graph", "g"], "hide": ["d6", "d2"], "highlight": ["sq", "rect", "both", "ground", "g"], "animate": {"t": 9, "s": 9}, "seconds": 6},
+    {"text": "[both:重なった部分]のたては、いつも4cmだにゃ。面積が16cm²になる時の横の長さを求めるにゃ。", "formula": "16÷4=4", "highlight": ["both", "sq", "rect", "ground", "g"]},
+    {"text": "1回目は、入っていく時だにゃ。正方形の右の辺が、2cm進んで長方形に着き、さらに4cm進んだ時だにゃ。", "formula": "(2+4)÷2=3", "show": ["w4"], "hide": ["d10"], "highlight": ["both", "sq", "rect", "ground", "g"], "animate": {"t": 3}, "seconds": 2.5},
+    {"text": "2回目は、出ていく時だにゃ。正方形の左の辺は、はじめ長方形の8cm左にあり、長方形に6cm入った所まで進むにゃ。", "formula": "(8+10−4)÷2=7", "highlight": ["both", "sq", "rect", "ground", "g"], "animate": {"t": 7}, "seconds": 2.5}
   ],
   "explore": {"params": ["t"], "readouts": [{"label": "重なった部分の面積", "value": {"mul": [4, {"max": [0, {"sub": [{"min": [10, {"sub": [{"mul": [2, {"param": "t"}]}, 2]}]}, {"max": [0, {"sub": [{"mul": [2, {"param": "t"}]}, 8]}]}]}]}]}, "unit": "cm²"}]},
   "answer": {"text": "3秒後と7秒後", "checks": [{"with": {"t": 3}, "value": {"mul": [4, {"length": ["M0", "M1"]}]}, "equals": 16}, {"with": {"t": 7}, "value": {"mul": [4, {"length": ["M0", "M1"]}]}, "equals": 16}, {"at": "end", "value": {"mul": [4, {"max": [0, {"sub": [{"min": [10, {"sub": [{"mul": [2, {"param": "t"}]}, 2]}]}, {"max": [0, {"sub": [{"mul": [2, {"param": "t"}]}, 8]}]}]}]}]}, "equals": 16}]},
-  "point": "動く図形の重なりは、「入る時」「全部入った時」「出る時」に場面を分けて考えよう。"
+  "point": "動く図形の重なりは、「入る時」「全部入った時」「出る時」に場面を分けて考えようにゃ。"
 }

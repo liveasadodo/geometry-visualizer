@@ -43,16 +43,16 @@
   },
   "initial": {"show": ["hex", "pcd", "p", "nA", "nB", "nC", "nD", "nE", "nF", "nP"]},
   "hints": [
-    {"text": "正六角形は、対角線で6つの同じ正三角形に分けられます。", "highlight": ["hex"]},
-    {"text": "正六角形の向かい合う辺は平行です。点Pを動かすと、三角形PCDの面積は変わるかな?", "highlight": ["hex", "pcd", "p"]}
+    {"text": "正六角形は、対角線で6つの同じ正三角形に分けられるにゃ。", "highlight": ["hex"]},
+    {"text": "正六角形の向かい合う辺は平行だにゃ。点Pを動かすと、三角形PCDの面積は変わるかにゃ?", "highlight": ["hex", "pcd", "p"]}
   ],
   "steps": [
-    {"text": "3本の対角線をひくと、正六角形は、[ocd:三角形OCD]と同じ正三角形6つに分かれます。", "formula": "54÷6=9", "show": ["ad", "be", "cf", "ocd", "nO"], "highlight": ["hex", "ad", "be", "cf", "ocd"]},
-    {"text": "[af:AF]と[cd:CD]は平行です。底辺CDも高さも変わらないので、[pcd:点PをAまで]動かしても、面積は同じです。", "show": ["af", "cd"], "hide": ["ocd", "be", "cf", "nO"], "highlight": ["af", "cd", "pcd", "p", "hex"], "animate": {"p": 0}, "seconds": 2},
-    {"text": "[ocd:三角形OCD]と[oac:三角形OAC]は、底辺ODとOAが同じ長さで、高さも同じです。だから、面積も等しく9cm²です。", "show": ["ocd", "oac", "tOA", "tOD", "nO"], "hide": ["pcd", "af", "cd", "nP", "p"], "highlight": ["ocd", "oac", "tOA", "tOD", "hex"]},
-    {"text": "[pcd:三角形PCD]は、9cm²の三角形2つ分です。", "formula": "9×2=18", "show": ["pcd", "p"], "hide": ["ocd", "oac", "tOA", "tOD", "nO"], "highlight": ["pcd", "p", "hex"]}
+    {"text": "3本の対角線をひくと、正六角形は、[ocd:三角形OCD]と同じ正三角形6つに分かれるにゃ。", "formula": "54÷6=9", "show": ["ad", "be", "cf", "ocd", "nO"], "highlight": ["hex", "ad", "be", "cf", "ocd"]},
+    {"text": "[af:AF]と[cd:CD]は平行だにゃ。底辺CDも高さも変わらないので、[pcd:点PをAまで]動かしても、面積は同じだにゃ。", "show": ["af", "cd"], "hide": ["ocd", "be", "cf", "nO"], "highlight": ["af", "cd", "pcd", "p", "hex"], "animate": {"p": 0}, "seconds": 2},
+    {"text": "[ocd:三角形OCD]と[oac:三角形OAC]は、底辺ODとOAが同じ長さで、高さも同じだにゃ。だから、面積も等しく9cm²だにゃ。", "show": ["ocd", "oac", "tOA", "tOD", "nO"], "hide": ["pcd", "af", "cd", "nP", "p"], "highlight": ["ocd", "oac", "tOA", "tOD", "hex"]},
+    {"text": "[pcd:三角形PCD]は、9cm²の三角形2つ分だにゃ。", "formula": "9×2=18", "show": ["pcd", "p"], "hide": ["ocd", "oac", "tOA", "tOD", "nO"], "highlight": ["pcd", "p", "hex"]}
   ],
   "explore": {"params": ["p"], "readouts": [{"label": "三角形PCDの面積", "value": {"div": [{"mul": [54, {"area": "pcd"}]}, {"area": "hex"}]}, "unit": "cm²"}]},
   "answer": {"text": "18cm²", "checks": [{"value": {"div": [{"mul": [54, {"area": "pcd"}]}, {"area": "hex"}]}, "equals": 18}, {"at": "end", "value": {"div": [{"mul": [54, {"area": "pcd"}]}, {"area": "hex"}]}, "equals": 18}]},
-  "point": "正六角形は、6つの正三角形に分けよう。向かい合う辺が平行なことも、面積を変えずに形を変える時に使えます。"
+  "point": "正六角形は、6つの正三角形に分けようにゃ。向かい合う辺が平行なことも、面積を変えずに形を変える時に使えるにゃ。"
 }

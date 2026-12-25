@@ -30,19 +30,19 @@
   },
   "initial": { "show": ["hex", "aB", "dAB", "dBC", "dCD", "dDE", "nA", "nB", "nC", "nD", "nE", "nF"] },
   "hints": [
-    { "text": "角が120°なら、その外側の角は何度かな? 辺をのばして考えてみよう。", "highlight": ["hex"] },
-    { "text": "辺BC、DE、FAを、両側にのばしてみよう。大きな三角形ができます。", "highlight": ["hex"] }
+    { "text": "角が120°なら、その外側の角は何度かにゃ? 辺をのばして考えてみようにゃ。", "highlight": ["hex"] },
+    { "text": "辺BC、DE、FAを、両側にのばしてみようにゃ。大きな三角形ができるにゃ。", "highlight": ["hex"] }
   ],
   "steps": [
-    { "text": "辺BC、DE、FAをのばすと、三角形PQRができます。のばした所の角は、どれも60°です。",
+    { "text": "辺BC、DE、FAをのばすと、三角形PQRができるにゃ。のばした所の角は、どれも60°だにゃ。",
       "formula": "180−120=60", "show": ["cP", "cQ", "cR", "nP", "nQ", "nR"], "hide": ["aB"], "highlight": ["cP", "cQ", "cR", "hex"], "animate": { "k": 1 }, "seconds": 2 },
-    { "text": "角がどれも60°なので、すみの3つの三角形も、三角形PQRも、正三角形です。PB=2cm、CQ=3cmから、[pq:PQ]を求めます。",
+    { "text": "角がどれも60°なので、すみの3つの三角形も、三角形PQRも、正三角形だにゃ。PB=2cm、CQ=3cmから、[pq:PQ]を求めるにゃ。",
       "formula": "2+7+3=12", "show": ["pq", "dPQ"], "hide": ["dBC"], "highlight": ["pq", "cP", "cQ", "hex"] },
-    { "text": "[qr:QR]も12cmです。DQ=3cmとDE=5cmをひくと、[cR:上の正三角形]の1辺が分かり、EF=4cmです。",
+    { "text": "[qr:QR]も12cmだにゃ。DQ=3cmとDE=5cmをひくと、[cR:上の正三角形]の1辺が分かり、EF=4cmだにゃ。",
       "formula": "12−3−5=4", "show": ["qr", "dEF"], "hide": ["pq", "dPQ"], "highlight": ["qr", "cR", "cQ", "hex"] },
-    { "text": "[rp:RP]も12cmです。RF=4cmとAP=2cmをひくと、FAの長さです。",
+    { "text": "[rp:RP]も12cmだにゃ。RF=4cmとAP=2cmをひくと、FAの長さだにゃ。",
       "formula": "12−4−2=6", "show": ["rp", "dFA"], "hide": ["qr"], "highlight": ["rp", "cR", "cP", "hex"] },
-    { "text": "[hex:六角形]の6つの辺を、全部たします。",
+    { "text": "[hex:六角形]の6つの辺を、全部たすにゃ。",
       "formula": "2+7+3+5+4+6=27", "show": ["dBC"], "hide": ["rp"], "highlight": ["hex"] }
   ],
   "answer": {
@@ -54,5 +54,5 @@
       { "value": { "angle": ["F", "A", "B"] }, "equals": 120 }
     ]
   },
-  "point": "120°の角を見たら、辺をのばそう。外側に60°ができて、正三角形が見つかります。"
+  "point": "120°の角を見たら、辺をのばそうにゃ。外側に60°ができて、正三角形が見つかるにゃ。"
 }

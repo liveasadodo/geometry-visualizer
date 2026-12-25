@@ -45,17 +45,17 @@
   },
   "initial": {"show": ["rect", "ae", "ef", "r", "d8", "d4", "x", "nA", "nB", "nC", "nD", "nE", "nF"]},
   "hints": [
-    {"text": "直角の両どなりに、直角三角形が2つあります。角の大きさをくらべてみよう。", "highlight": ["ae", "ef", "rect"]},
-    {"text": "同じ大きさの角に、○や×の印をつけてみよう。", "highlight": ["ae", "ef", "rect"]}
+    {"text": "直角の両どなりに、直角三角形が2つあるにゃ。角の大きさをくらべてみようにゃ。", "highlight": ["ae", "ef", "rect"]},
+    {"text": "同じ大きさの角に、○や×の印をつけてみようにゃ。", "highlight": ["ae", "ef", "rect"]}
   ],
   "steps": [
-    {"text": "[abe:三角形ABE]の角に、○と×の印をつけます。角Bが90°なので、○と×を合わせると90°です。", "show": ["abe", "a1", "a2", "rB"], "hide": ["x"], "highlight": ["abe", "ae"]},
-    {"text": "点Eで、辺BCは一直線の180°です。90°をひくと、×と角FECで90°なので、角FECは○と同じ大きさです。", "show": ["ecf", "a3"], "highlight": ["abe", "ecf", "ae", "ef"]},
-    {"text": "2つの角が等しいので、[abe:三角形ABE]と[ecf:三角形ECF]は相似です。直角をはさむ辺の比は、8:4=2:1です。", "show": ["a4", "rC"], "highlight": ["abe", "ecf", "ae", "ef"]},
-    {"text": "[ecf:三角形ECF]でも、EC:CFは2:1です。まず、ECを求めます。", "formula": "14−4=10", "show": ["d10"], "hide": ["a1", "a2", "a3", "a4"], "highlight": ["ecf", "ef"]},
-    {"text": "CFは、ECの半分の長さです。", "formula": "10÷2=5", "show": ["d5"], "highlight": ["ecf", "ef", "abe", "ae"]}
+    {"text": "[abe:三角形ABE]の角に、○と×の印をつけるにゃ。角Bが90°なので、○と×を合わせると90°だにゃ。", "show": ["abe", "a1", "a2", "rB"], "hide": ["x"], "highlight": ["abe", "ae"]},
+    {"text": "点Eで、辺BCは一直線の180°だにゃ。90°をひくと、×と角FECで90°なので、角FECは○と同じ大きさだにゃ。", "show": ["ecf", "a3"], "highlight": ["abe", "ecf", "ae", "ef"]},
+    {"text": "2つの角が等しいので、[abe:三角形ABE]と[ecf:三角形ECF]は相似だにゃ。直角をはさむ辺の比は、8:4=2:1だにゃ。", "show": ["a4", "rC"], "highlight": ["abe", "ecf", "ae", "ef"]},
+    {"text": "[ecf:三角形ECF]でも、EC:CFは2:1だにゃ。まず、ECを求めるにゃ。", "formula": "14−4=10", "show": ["d10"], "hide": ["a1", "a2", "a3", "a4"], "highlight": ["ecf", "ef"]},
+    {"text": "CFは、ECの半分の長さだにゃ。", "formula": "10÷2=5", "show": ["d5"], "highlight": ["ecf", "ef", "abe", "ae"]}
   ],
   "explore": {"params": ["e"], "readouts": [{"label": "CFの長さ", "value": {"length": ["C", "F"]}, "unit": "cm"}]},
   "answer": {"text": "5cm", "checks": [{"value": {"length": ["C", "F"]}, "equals": 5}, {"value": {"angle": ["A", "E", "F"]}, "equals": 90}]},
-  "point": "直角が直線にぶつかっていたら、両どなりの直角三角形は相似です。○と×をつけて確かめよう。"
+  "point": "直角が直線にぶつかっていたら、両どなりの直角三角形は相似だにゃ。○と×をつけて確かめようにゃ。"
 }

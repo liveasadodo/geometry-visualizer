@@ -35,21 +35,21 @@
   },
   "initial": { "show": ["cube", "pM", "pN", "dE", "nA", "nB", "nC", "nD", "nE", "nF", "nG", "nH", "nM", "nN"] },
   "hints": [
-    { "text": "切り口の線は、立方体の面の上にできます。同じ面の上にある2つの点を結んでみよう。", "highlight": ["cube"] },
-    { "text": "切り取った立体は、柱でもすい体でもありません。辺をのばすと、大きなすい体が見えてきます。", "highlight": ["cube"] }
+    { "text": "切り口の線は、立方体の面の上にできるにゃ。同じ面の上にある2つの点を結んでみようにゃ。", "highlight": ["cube"] },
+    { "text": "切り取った立体は、柱でもすい体でもないにゃ。辺をのばすと、大きなすい体が見えてくるにゃ。", "highlight": ["cube"] }
   ],
   "steps": [
-    { "text": "同じ面の上にある点を結びます。[mn:MとN]、[mf:MとF]、[nh:NとH]、[fh:FとH]の4本です。",
+    { "text": "同じ面の上にある点を結ぶにゃ。[mn:MとN]、[mf:MとF]、[nh:NとH]、[fh:FとH]の4本だにゃ。",
       "show": ["mn", "mf", "nh", "fh"], "highlight": ["mn", "mf", "nh", "fh"] },
-    { "text": "[cut:切り口]は台形です。立方体を2つに分けて、[part:Aをふくむ方]を取り出します。",
+    { "text": "[cut:切り口]は台形だにゃ。立方体を2つに分けて、[part:Aをふくむ方]を取り出すにゃ。",
       "show": ["cut", "part", "rest"], "hide": ["cube", "mn", "mf", "nh", "fh"], "highlight": ["cut", "part"], "animate": { "g": 3 }, "seconds": 2 },
-    { "text": "EA、FM、HNをのばすと、1つの点Oで交わります。AM:EF=1:2なので、OA:OE=1:2、OAは6cmです。",
+    { "text": "EA、FM、HNをのばすと、1つの点Oで交わるにゃ。AM:EF=1:2なので、OA:OE=1:2、OAは6cmだにゃ。",
       "show": ["small", "dO", "nO"], "hide": ["cut", "rest", "pM", "pN", "nB", "nC", "nD", "nG"], "highlight": ["part", "small"], "animate": { "g": 0 }, "seconds": 1.5 },
-    { "text": "[big:大きい三角すいO-EFH]の体積です。底面は直角をはさむ辺が6cmの三角形、高さは12cmです。",
+    { "text": "[big:大きい三角すいO-EFH]の体積だにゃ。底面は直角をはさむ辺が6cmの三角形、高さは12cmだにゃ。",
       "formula": "6×6÷2×12÷3=72", "show": ["big"], "hide": ["part", "small"], "highlight": ["big"] },
-    { "text": "[small:小さい三角すいO-AMN]の体積です。底面は直角をはさむ辺が3cmの三角形、高さは6cmです。",
+    { "text": "[small:小さい三角すいO-AMN]の体積だにゃ。底面は直角をはさむ辺が3cmの三角形、高さは6cmだにゃ。",
       "formula": "3×3÷2×6÷3=9", "show": ["small", "part"], "hide": ["big"], "highlight": ["small"] },
-    { "text": "大きい三角すいから、小さい三角すいをひくと、[part:Aをふくむ方]の体積になります。",
+    { "text": "大きい三角すいから、小さい三角すいをひくと、[part:Aをふくむ方]の体積になるにゃ。",
       "formula": "72−9=63", "show": ["rest", "nB", "nC", "nD", "nG"], "hide": ["small", "dO", "nO"], "highlight": ["part"], "animate": { "g": 2.5 }, "seconds": 1.5 }
   ],
   "explore": { "params": ["g"], "readouts": [] },
@@ -61,5 +61,5 @@
       { "value": { "add": [{ "volume": "part" }, { "volume": "rest" }] }, "equals": 216 }
     ]
   },
-  "point": "切り口は、同じ面の上の2点を結んでかこう。切られた立体は、辺をのばして大きなすい体にもどすと体積が求められます。"
+  "point": "切り口は、同じ面の上の2点を結んでかこうにゃ。切られた立体は、辺をのばして大きなすい体にもどすと体積が求められるにゃ。"
 }

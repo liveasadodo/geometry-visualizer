@@ -63,15 +63,15 @@
   },
   "initial": {"show": ["half", "tri", "ra", "ri", "dAB", "x", "na", "ni", "nA", "nB", "nC"]},
   "hints": [
-    {"text": "[ra:ア]も[ri:イ]も、そのままでは面積を求めにくい形です。どちらにもくっついている部分があります。", "highlight": ["ra", "ri"]},
-    {"text": "同じ面積のものに、同じ部分をたしても、面積は等しいままです。", "highlight": ["ra", "ri", "half", "tri"]}
+    {"text": "[ra:ア]も[ri:イ]も、そのままでは面積を求めにくい形だにゃ。どちらにもくっついている部分があるにゃ。", "highlight": ["ra", "ri"]},
+    {"text": "同じ面積のものに、同じ部分をたしても、面積は等しいままだにゃ。", "highlight": ["ra", "ri", "half", "tri"]}
   ],
   "steps": [
-    {"text": "半円と三角形が重なった、[both:共通部分]に色をつけます。[ra:ア]にも[ri:イ]にも、くっついています。", "show": ["both"], "highlight": ["both", "ra", "ri", "half", "tri"]},
-    {"text": "[ra:ア]に[both:共通部分]をたすと、半円になります。", "formula": "10×10×3.14÷2=157", "hide": ["ri", "x"], "highlight": ["both", "ra", "half"]},
-    {"text": "[ri:イ]に[both:共通部分]をたすと、三角形ABCです。同じ部分をたしたので、面積は半円と等しく157cm²です。", "show": ["ri"], "hide": ["ra"], "highlight": ["both", "ri", "tri"]},
-    {"text": "[triF:三角形ABC]の面積は、AB×BC÷2です。面積から、BCを逆に求めます。", "formula": "157×2÷20=15.7", "show": ["triF", "xv"], "hide": ["both", "ri", "ni", "na"], "highlight": ["triF", "tri"]}
+    {"text": "半円と三角形が重なった、[both:共通部分]に色をつけるにゃ。[ra:ア]にも[ri:イ]にも、くっついているにゃ。", "show": ["both"], "highlight": ["both", "ra", "ri", "half", "tri"]},
+    {"text": "[ra:ア]に[both:共通部分]をたすと、半円になるにゃ。", "formula": "10×10×3.14÷2=157", "hide": ["ri", "x"], "highlight": ["both", "ra", "half"]},
+    {"text": "[ri:イ]に[both:共通部分]をたすと、三角形ABCだにゃ。同じ部分をたしたので、面積は半円と等しく157cm²だにゃ。", "show": ["ri"], "hide": ["ra"], "highlight": ["both", "ri", "tri"]},
+    {"text": "[triF:三角形ABC]の面積は、AB×BC÷2だにゃ。面積から、BCを逆に求めるにゃ。", "formula": "157×2÷20=15.7", "show": ["triF", "xv"], "hide": ["both", "ri", "ni", "na"], "highlight": ["triF", "tri"]}
   ],
   "answer": {"text": "15.7cm", "checks": [{"value": {"length": ["B", "C"]}, "equals": 15.7}, {"value": {"sub": [{"area": "tri"}, {"sectorArea": "half"}]}, "equals": 0}]},
-  "point": "「面積が等しい」と言われたら、共通部分をたしてみよう。よく知っている形どうしの面積が等しくなります。"
+  "point": "「面積が等しい」と言われたら、共通部分をたしてみようにゃ。よく知っている形どうしの面積が等しくなるにゃ。"
 }

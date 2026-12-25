@@ -29,19 +29,19 @@
   },
   "initial": { "show": ["trap", "axis", "d8", "d4", "d3"] },
   "hints": [
-    { "text": "[trap:台形]を[axis:軸]のまわりに回すと、どんな立体になるかな? まず、上と下に分けて想像しよう。", "highlight": ["trap", "axis"] },
-    { "text": "台形は、長方形と直角三角形に分けられます。それぞれを回してできる立体は、よく知っている形です。", "highlight": ["trap", "axis"] }
+    { "text": "[trap:台形]を[axis:軸]のまわりに回すと、どんな立体になるかにゃ? まず、上と下に分けて想像しようにゃ。", "highlight": ["trap", "axis"] },
+    { "text": "台形は、長方形と直角三角形に分けられるにゃ。それぞれを回してできる立体は、よく知っている形だにゃ。", "highlight": ["trap", "axis"] }
   ],
   "steps": [
-    { "text": "[trap:台形]を、[axis:軸]のまわりに1回転させます。",
+    { "text": "[trap:台形]を、[axis:軸]のまわりに1回転させるにゃ。",
       "show": ["whole"], "hide": ["d8", "d4", "d3"], "highlight": ["whole", "trap", "axis"], "animate": { "w": 360 }, "seconds": 3.5 },
-    { "text": "上と下に分けると、下は[cyl:円柱]、上は[cone:円すい]です。円すいの高さは、8−4=4cmです。",
+    { "text": "上と下に分けると、下は[cyl:円柱]、上は[cone:円すい]だにゃ。円すいの高さは、8−4=4cmだにゃ。",
       "show": ["cyl", "cone", "d4", "hCone", "d3"], "hide": ["whole", "trap", "axis"], "highlight": ["cyl", "cone"], "animate": { "l": 1.6 }, "seconds": 1.5 },
-    { "text": "[cyl:円柱]の体積は、底面の円×高さです。3.14のかけ算は、最後にまとめてします。",
+    { "text": "[cyl:円柱]の体積は、底面の円×高さだにゃ。3.14のかけ算は、最後にまとめてするにゃ。",
       "formula": "3×3×3.14×4=36×3.14", "highlight": ["cyl"] },
-    { "text": "[cone:円すい]の体積は、底面の円×高さ÷3です。",
+    { "text": "[cone:円すい]の体積は、底面の円×高さ÷3だにゃ。",
       "formula": "3×3×3.14×4÷3=12×3.14", "highlight": ["cone"] },
-    { "text": "2つをたします。3.14をまとめると、計算が1回ですみます。",
+    { "text": "2つをたすにゃ。3.14をまとめると、計算が1回ですむにゃ。",
       "formula": "(36+12)×3.14=150.72", "show": ["whole", "trap", "axis"], "hide": ["cyl", "cone", "d4", "hCone", "d3"], "highlight": ["whole", "trap", "axis"], "animate": { "l": 0 } }
   ],
   "explore": { "params": ["w"], "readouts": [] },
@@ -52,5 +52,5 @@
       { "value": { "add": [{ "volume": "cyl" }, { "volume": "cone" }] }, "equals": 150.72 }
     ]
   },
-  "point": "回転体は、軸に垂直な線で分けると、円柱と円すいになります。3.14の計算は、最後にまとめよう。"
+  "point": "回転体は、軸に垂直な線で分けると、円柱と円すいになるにゃ。3.14の計算は、最後にまとめようにゃ。"
 }

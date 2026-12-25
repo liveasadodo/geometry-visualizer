@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="にゃんタコ">
+  <defs>
+    <g id="legs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M165 296C125 346 58 344 42 294"/>
+      <path d="M180 310C160 362 118 388 72 384"/>
+      <path d="M212 325C204 385 180 422 138 440"/>
+      <path d="M240 330C242 385 236 425 214 458"/>
+    </g>
+    <path id="ear" d="M118 190L112 66Q112 46 130 55L232 112Z" stroke-linejoin="round"/>
+    <path id="head" d="M256 88C352 88 412 150 412 226C412 304 346 350 256 350C166 350 100 304 100 226C100 150 160 88 256 88Z"/>
+    <g id="suckers" fill="#ffd9c7">
+      <circle cx="96" cy="384" r="7"/><circle cx="122" cy="375" r="6"/>
+      <circle cx="157" cy="431" r="7"/><circle cx="178" cy="414" r="6"/>
+      <circle cx="222" cy="441" r="7"/><circle cx="232" cy="417" r="6"/>
+      <circle cx="52" cy="308" r="7"/><circle cx="70" cy="324" r="6"/>
+    </g>
+    <g id="side">
+      <ellipse cx="190" cy="232" rx="20" ry="25" fill="#1b2a38"/>
+      <ellipse cx="152" cy="274" rx="21" ry="13" fill="#ff5f6d" opacity=".55"/>
+    </g>
+    <path id="whiskers" d="M132 232L76 216M128 254L72 250" fill="none" stroke="#1b2a38" stroke-width="8" stroke-linecap="round"/>
+  </defs>
+  <g id="nyantako">
+    <g stroke="#1b2a38" stroke-width="56"><use href="#legs"/><use href="#legs" transform="matrix(-1 0 0 1 512 0)"/></g>
+    <g fill="#1b2a38" stroke="#1b2a38" stroke-width="20"><use href="#ear"/><use href="#ear" transform="matrix(-1 0 0 1 512 0)"/><use href="#head"/></g>
+    <g stroke="#ff8f66" stroke-width="36"><use href="#legs"/><use href="#legs" transform="matrix(-1 0 0 1 512 0)"/></g>
+    <use href="#suckers"/><use href="#suckers" transform="matrix(-1 0 0 1 512 0)"/>
+    <g fill="#ff8f66"><use href="#ear"/><use href="#ear" transform="matrix(-1 0 0 1 512 0)"/><use href="#head"/></g>
+    <path d="M136 138L133 88L180 114Z" fill="#ffd0c4" stroke="#ffd0c4" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M376 138L379 88L332 114Z" fill="#ffd0c4" stroke="#ffd0c4" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M256 106V150M222 112V138M290 112V138" fill="none" stroke="#d9572f" stroke-width="15" stroke-linecap="round"/>
+    <use href="#side"/><use href="#side" transform="matrix(-1 0 0 1 512 0)"/>
+    <g fill="#fff"><circle cx="197" cy="222" r="8"/><circle cx="329" cy="222" r="8"/></g>
+    <use href="#whiskers"/><use href="#whiskers" transform="matrix(-1 0 0 1 512 0)"/>
+    <path d="M244 258H268L256 271Z" fill="#1b2a38" stroke="#1b2a38" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M222 280C224 304 254 304 256 276C258 304 288 304 290 280" fill="none" stroke="#1b2a38" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

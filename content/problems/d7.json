@@ -50,16 +50,16 @@
   },
   "initial": {"show": ["cube", "la", "lamp", "d12", "d4", "nL", "nA"]},
   "hints": [
-    {"text": "電灯の光は、まっすぐ進みます。光が立方体の上の頂点を通って、地面のどこに着くかな?", "highlight": ["cube", "lamp", "la"]},
-    {"text": "電灯をふくむ、たての面で切って見てみよう。相似な三角形が見つかります。", "highlight": ["cube", "lamp", "la"]}
+    {"text": "電灯の光は、まっすぐ進むにゃ。光が立方体の上の頂点を通って、地面のどこに着くかにゃ?", "highlight": ["cube", "lamp", "la"]},
+    {"text": "電灯をふくむ、たての面で切って見てみようにゃ。相似な三角形が見つかるにゃ。", "highlight": ["cube", "lamp", "la"]}
   ],
   "steps": [
-    {"text": "電灯から、立方体の上の3つの頂点を通る[lu:光の線]を、地面までのばします。", "show": ["lu", "lv", "lw"], "hide": ["d4"], "highlight": ["lu", "lv", "lw", "lamp", "cube"], "animate": {"k": 1}, "seconds": 2.5},
-    {"text": "立方体の横の面にそって見ると、[small:小さい三角形]と[big:大きい三角形]は相似です。小さい方の高さを求めます。", "formula": "12−4=8", "show": ["big", "small", "d8", "e4"], "hide": ["lv", "lw", "d12", "nA"], "highlight": ["big", "small", "lu", "lamp"]},
-    {"text": "高さの比は8:12です。上の辺4mが、地面では何mに広がるかを求めます。", "formula": "4÷8×12=6", "show": ["dU"], "highlight": ["big", "small", "lu", "lamp"]},
-    {"text": "立方体の上の面は、地面では[whole:1辺6mの正方形]に広がります。ここから[foot:立方体の底]をのぞきます。", "show": ["whole", "foot", "dV", "lv", "lw"], "hide": ["big", "small", "d8", "e4", "dU", "cube"], "highlight": ["whole", "foot", "lu", "lv", "lw", "lamp"]},
-    {"text": "[shade:かげ]の面積は、2つの正方形の面積の差です。", "formula": "6×6−4×4=20", "show": ["shade", "cube"], "hide": ["whole", "foot"], "highlight": ["shade", "cube", "lu", "lv", "lw", "lamp"]}
+    {"text": "電灯から、立方体の上の3つの頂点を通る[lu:光の線]を、地面までのばすにゃ。", "show": ["lu", "lv", "lw"], "hide": ["d4"], "highlight": ["lu", "lv", "lw", "lamp", "cube"], "animate": {"k": 1}, "seconds": 2.5},
+    {"text": "立方体の横の面にそって見ると、[small:小さい三角形]と[big:大きい三角形]は相似だにゃ。小さい方の高さを求めるにゃ。", "formula": "12−4=8", "show": ["big", "small", "d8", "e4"], "hide": ["lv", "lw", "d12", "nA"], "highlight": ["big", "small", "lu", "lamp"]},
+    {"text": "高さの比は8:12だにゃ。上の辺4mが、地面では何mに広がるかを求めるにゃ。", "formula": "4÷8×12=6", "show": ["dU"], "highlight": ["big", "small", "lu", "lamp"]},
+    {"text": "立方体の上の面は、地面では[whole:1辺6mの正方形]に広がるにゃ。ここから[foot:立方体の底]をのぞくにゃ。", "show": ["whole", "foot", "dV", "lv", "lw"], "hide": ["big", "small", "d8", "e4", "dU", "cube"], "highlight": ["whole", "foot", "lu", "lv", "lw", "lamp"]},
+    {"text": "[shade:かげ]の面積は、2つの正方形の面積の差だにゃ。", "formula": "6×6−4×4=20", "show": ["shade", "cube"], "hide": ["whole", "foot"], "highlight": ["shade", "cube", "lu", "lv", "lw", "lamp"]}
   ],
   "answer": {"text": "20m²", "checks": [{"at": "end", "value": {"sub": [{"mul": [{"length": ["ca", "U"]}, {"length": ["ca", "W"]}]}, {"mul": [{"length": ["ca", "cb"]}, {"length": ["ca", "cd"]}]}]}, "equals": 20}, {"at": "end", "value": {"length": ["V", "V0"]}, "equals": 0}, {"at": "end", "value": {"length": ["U", "U0"]}, "equals": 0}]},
-  "point": "電灯のかげは、相似で考えよう。地面と平行な面のかげは、同じ形のまま大きくなります。"
+  "point": "電灯のかげは、相似で考えようにゃ。地面と平行な面のかげは、同じ形のまま大きくなるにゃ。"
 }

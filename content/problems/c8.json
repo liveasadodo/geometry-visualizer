@@ -31,17 +31,17 @@
   },
   "initial": {"show": ["big", "ball", "spoke", "k", "o", "r6", "r2"]},
   "hints": [
-    {"text": "3回転と思った人は注意。小さい円の中心が、どれだけ動くかを考えよう。", "highlight": ["ball", "spoke", "k", "big"]},
-    {"text": "円が1回転すると、円の中心は、円のまわりの長さと同じだけ進みます。", "highlight": ["ball", "spoke", "k"]}
+    {"text": "3回転と思った人は注意だにゃ。小さい円の中心が、どれだけ動くかを考えようにゃ。", "highlight": ["ball", "spoke", "k", "big"]},
+    {"text": "円が1回転すると、円の中心は、円のまわりの長さと同じだけ進むにゃ。", "highlight": ["ball", "spoke", "k"]}
   ],
   "steps": [
-    {"text": "[ball:小さい円]を1周させて、中心の[path:通ったあと]をかきます。円の中の線が、何回まわるか数えてみよう。", "show": ["path"], "hide": ["r6", "r2"], "highlight": ["ball", "spoke", "k", "path", "big"], "animate": {"w": 360}, "seconds": 8},
-    {"text": "中心の[path:通ったあと]は円です。半径は、大きい円と小さい円の半径の和です。", "formula": "6+2=8", "show": ["ok", "r8"], "highlight": ["path", "ok", "k", "o", "big"]},
-    {"text": "[path:中心が動いた長さ]を求めます。", "formula": "8×2×3.14=50.24", "highlight": ["path", "ok", "k", "o"]},
-    {"text": "円が1回転すると、中心は[ball:小さい円]のまわりの長さだけ進みます。", "formula": "2×2×3.14=12.56", "show": ["r2"], "hide": ["r8", "ok"], "highlight": ["ball", "spoke", "k"]},
-    {"text": "中心が動いた長さを、1回転で進む長さでわります。大きい円のまわりを回る分、3回転より1回転多くなります。", "formula": "50.24÷12.56=4", "show": ["r6"], "highlight": ["path", "ball", "spoke", "k", "big"]}
+    {"text": "[ball:小さい円]を1周させて、中心の[path:通ったあと]をかくにゃ。円の中の線が、何回まわるか数えてみようにゃ。", "show": ["path"], "hide": ["r6", "r2"], "highlight": ["ball", "spoke", "k", "path", "big"], "animate": {"w": 360}, "seconds": 8},
+    {"text": "中心の[path:通ったあと]は円だにゃ。半径は、大きい円と小さい円の半径の和だにゃ。", "formula": "6+2=8", "show": ["ok", "r8"], "highlight": ["path", "ok", "k", "o", "big"]},
+    {"text": "[path:中心が動いた長さ]を求めるにゃ。", "formula": "8×2×3.14=50.24", "highlight": ["path", "ok", "k", "o"]},
+    {"text": "円が1回転すると、中心は[ball:小さい円]のまわりの長さだけ進むにゃ。", "formula": "2×2×3.14=12.56", "show": ["r2"], "hide": ["r8", "ok"], "highlight": ["ball", "spoke", "k"]},
+    {"text": "中心が動いた長さを、1回転で進む長さでわるにゃ。大きい円のまわりを回る分、3回転より1回転多くなるにゃ。", "formula": "50.24÷12.56=4", "show": ["r6"], "highlight": ["path", "ball", "spoke", "k", "big"]}
   ],
   "explore": {"params": ["w"], "readouts": [{"label": "回転した数", "value": {"div": [{"mul": [4, {"param": "w"}]}, 360]}, "unit": "回転"}]},
   "answer": {"text": "4回転", "checks": [{"value": {"div": [{"length": ["O", "K"]}, {"length": ["K", "S"]}]}, "equals": 4}]},
-  "point": "転がる円の回転の数は、「中心が動いた長さ÷円のまわりの長さ」です。"
+  "point": "転がる円の回転の数は、「中心が動いた長さ÷円のまわりの長さ」だにゃ。"
 }

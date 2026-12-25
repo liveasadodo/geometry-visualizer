@@ -31,19 +31,19 @@
   },
   "initial": { "show": ["fan", "flap", "ac", "aO", "x", "nO", "nA", "nB", "nC", "nD"] },
   "hints": [
-    { "text": "点Dは弧の上にあります。中心OとDを結ぶと、その長さはどこと同じかな?", "highlight": ["fan", "flap"] },
-    { "text": "折っても、長さは変わりません。だから、ADはAOと同じ長さです。", "highlight": ["flap", "ac"] }
+    { "text": "点Dは弧の上にあるにゃ。中心OとDを結ぶと、その長さはどこと同じかにゃ?", "highlight": ["fan", "flap"] },
+    { "text": "折っても、長さは変わらないにゃ。だから、ADはAOと同じ長さだにゃ。", "highlight": ["flap", "ac"] }
   ],
   "steps": [
-    { "text": "[flap:折った部分]を、折る前にもどします。ADは、もとはAOだったので、2つは同じ長さです。",
+    { "text": "[flap:折った部分]を、折る前にもどすにゃ。ADは、もとはAOだったので、2つは同じ長さだにゃ。",
       "hide": ["x"], "highlight": ["flap", "ac", "fan"], "animate": { "k": 0 }, "seconds": 2 },
-    { "text": "もう一度折り、OとDを結びます。ODも半径なので、3つの辺が等しい[oad:三角形OAD]は正三角形です。",
+    { "text": "もう一度折り、OとDを結ぶにゃ。ODも半径なので、3つの辺が等しい[oad:三角形OAD]は正三角形だにゃ。",
       "show": ["oad", "tOA", "tOD", "tAD"], "hide": ["aO"], "highlight": ["oad", "tOA", "tOD", "tAD"], "animate": { "k": 1 }, "seconds": 2 },
-    { "text": "角OADは60°です。[ac:折り目AC]は、この角をちょうど半分に分けます。",
+    { "text": "角OADは60°だにゃ。[ac:折り目AC]は、この角をちょうど半分に分けるにゃ。",
       "formula": "60÷2=30", "show": ["aA"], "highlight": ["oad", "ac"] },
-    { "text": "[oac:三角形OAC]の、残りの角OCAを求めます。",
+    { "text": "[oac:三角形OAC]の、残りの角OCAを求めるにゃ。",
       "formula": "180−100−30=50", "show": ["oac", "aO", "c1"], "hide": ["oad", "tOA", "tOD", "tAD"], "highlight": ["oac", "ac"] },
-    { "text": "折り目の反対側の角ACDも50°です。OCBは一直線なので、180°から50°を2つひきます。",
+    { "text": "折り目の反対側の角ACDも50°だにゃ。OCBは一直線なので、180°から50°を2つひくにゃ。",
       "formula": "180−50×2=80", "show": ["c2", "xv"], "hide": ["oac", "aA"], "highlight": ["flap", "ac", "fan"] }
   ],
   "explore": {
@@ -61,5 +61,5 @@
       { "value": { "sub": [{ "length": ["C", "D"] }, { "length": ["C", "O"] }] }, "equals": 0 }
     ]
   },
-  "point": "おうぎ形を折って中心が弧に重なったら、中心とその点を結ぼう。半径と同じ長さが3本できて、正三角形になります。"
+  "point": "おうぎ形を折って中心が弧に重なったら、中心とその点を結ぼうにゃ。半径と同じ長さが3本できて、正三角形になるにゃ。"
 }

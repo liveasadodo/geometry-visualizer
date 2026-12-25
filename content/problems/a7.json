@@ -36,19 +36,19 @@
   },
   "initial": { "show": ["half", "tri", "aA", "dAB", "nA", "nB", "nC"] },
   "hints": [
-    { "text": "ABを底辺とすると、高さが分かれば面積が出ます。円の中心から、点Cに線をひいてみよう。", "highlight": ["tri", "half"] },
-    { "text": "円の中心をOとすると、OAとOCは、どちらも半径です。どんな三角形ができるかな?", "highlight": ["tri", "half"] }
+    { "text": "ABを底辺とすると、高さが分かれば面積が出るにゃ。円の中心から、点Cに線をひいてみようにゃ。", "highlight": ["tri", "half"] },
+    { "text": "円の中心をOとすると、OAとOCは、どちらも半径だにゃ。どんな三角形ができるかにゃ?", "highlight": ["tri", "half"] }
   ],
   "steps": [
-    { "text": "円の中心OとCを結びます。OAとOCは半径なので、[aoc:三角形OAC]は二等辺三角形で、角OCAも15°です。",
+    { "text": "円の中心OとCを結ぶにゃ。OAとOCは半径なので、[aoc:三角形OAC]は二等辺三角形で、角OCAも15°だにゃ。",
       "show": ["aoc", "ao", "oc", "o", "aC", "nO"], "hide": ["dAB"], "highlight": ["aoc", "ao", "oc", "o"] },
-    { "text": "角COBは、[aoc:三角形OAC]の外角です。となり合わない2つの内角の和になります。",
+    { "text": "角COBは、[aoc:三角形OAC]の外角だにゃ。となり合わない2つの内角の和になるにゃ。",
       "formula": "15+15=30", "show": ["aO"], "highlight": ["aoc", "oc", "o"] },
-    { "text": "CからABに垂直な線[ch:CH]をひきます。[och:三角形OCH]を折り返して合わせると、1辺6cmの正三角形です。",
+    { "text": "CからABに垂直な線[ch:CH]をひくにゃ。[och:三角形OCH]を折り返して合わせると、1辺6cmの正三角形だにゃ。",
       "show": ["och", "flip", "ch", "aH", "nH"], "hide": ["aoc", "aC", "ao"], "highlight": ["och", "flip", "ch", "oc", "o"], "animate": { "k": 1 }, "seconds": 2 },
-    { "text": "[ch:CH]は、正三角形の1辺のちょうど半分です。",
+    { "text": "[ch:CH]は、正三角形の1辺のちょうど半分だにゃ。",
       "formula": "6÷2=3", "show": ["dCH"], "highlight": ["och", "flip", "ch", "oc", "o"] },
-    { "text": "[tri:三角形ABC]の底辺は12cm、高さは3cmです。",
+    { "text": "[tri:三角形ABC]の底辺は12cm、高さは3cmだにゃ。",
       "formula": "12×3÷2=18", "show": ["dAB"], "hide": ["och", "flip", "aO", "dCH"], "highlight": ["tri", "ch"] }
   ],
   "explore": {
@@ -66,5 +66,5 @@
       { "value": { "length": ["C", "H"] }, "equals": 3 }
     ]
   },
-  "point": "円の問題でこまったら、円の上の点と中心を結ぼう。半径が2本できて、二等辺三角形が見つかります。"
+  "point": "円の問題でこまったら、円の上の点と中心を結ぼうにゃ。半径が2本できて、二等辺三角形が見つかるにゃ。"
 }

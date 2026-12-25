@@ -35,15 +35,15 @@
   },
   "initial": {"show": ["fan", "sq", "t20", "nO", "nA", "nB", "nP", "nQ", "nR"]},
   "hints": [
-    {"text": "おうぎ形の半径と同じ長さの線を、正方形の中にひけないかな?", "highlight": ["sq", "fan"]},
-    {"text": "円の面積は、半径×半径×3.14です。半径が分からなくても、半径×半径が分かれば求められます。", "highlight": ["fan"]}
+    {"text": "おうぎ形の半径と同じ長さの線を、正方形の中にひけないかにゃ?", "highlight": ["sq", "fan"]},
+    {"text": "円の面積は、半径×半径×3.14だにゃ。半径が分からなくても、半径×半径が分かれば求められるにゃ。", "highlight": ["fan"]}
   ],
   "steps": [
-    {"text": "OとQを結びます。Qは弧の上の点なので、[oq:OQ]はおうぎ形の半径です。", "show": ["oq"], "hide": ["t20"], "highlight": ["oq", "fan", "sq"]},
-    {"text": "[oq:OQ]を1辺とする[big:正方形]をかきます。この面積は、半径×半径です。", "show": ["big", "ov", "qw"], "hide": ["nB", "nR"], "highlight": ["big", "oq"]},
-    {"text": "[big:大きい正方形]は、[half:三角形OQR]4つ分です。三角形OQRは、面積20cm²の正方形の半分です。", "formula": "20÷2×4=40", "show": ["half", "nR"], "highlight": ["big", "half", "oq", "ov", "qw"]},
-    {"text": "半径×半径=40と分かりました。[fan:おうぎ形]は、円の4分の1です。", "formula": "40×3.14÷4=31.4", "show": ["nB"], "hide": ["big", "ov", "qw", "half"], "highlight": ["fan", "oq", "sq"]}
+    {"text": "OとQを結ぶにゃ。Qは弧の上の点なので、[oq:OQ]はおうぎ形の半径だにゃ。", "show": ["oq"], "hide": ["t20"], "highlight": ["oq", "fan", "sq"]},
+    {"text": "[oq:OQ]を1辺とする[big:正方形]をかくにゃ。この面積は、半径×半径だにゃ。", "show": ["big", "ov", "qw"], "hide": ["nB", "nR"], "highlight": ["big", "oq"]},
+    {"text": "[big:大きい正方形]は、[half:三角形OQR]4つ分だにゃ。三角形OQRは、面積20cm²の正方形の半分だにゃ。", "formula": "20÷2×4=40", "show": ["half", "nR"], "highlight": ["big", "half", "oq", "ov", "qw"]},
+    {"text": "半径×半径=40と分かったにゃ。[fan:おうぎ形]は、円の4分の1だにゃ。", "formula": "40×3.14÷4=31.4", "show": ["nB"], "hide": ["big", "ov", "qw", "half"], "highlight": ["fan", "oq", "sq"]}
   ],
   "answer": {"text": "31.4cm²", "checks": [{"value": {"sectorArea": "fan"}, "equals": 31.4}, {"value": {"area": "sq"}, "equals": 20}, {"value": {"area": "big"}, "equals": 40}]},
-  "point": "半径が分からなくても、「半径×半径」が分かれば円の面積は求められます。半径を1辺とする正方形を考えよう。"
+  "point": "半径が分からなくても、「半径×半径」が分かれば円の面積は求められるにゃ。半径を1辺とする正方形を考えようにゃ。"
 }

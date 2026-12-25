@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import nyantako from '../../assets/mascot/nyantako.svg?inline';
+import nyantako from '../../assets/mascot/nyantako.svg?raw';
 import type { Params } from '../geometry/expr';
 import type { Mark } from '../progress/store';
 import { Figure } from '../render/Figure';
@@ -158,7 +158,8 @@ export function ProblemScreen({ problem, mark, onMark }: Props) {
 function Speech({ className, title, children }: { className: string; title: string; children: ReactNode }) {
   return (
     <div className={`speech ${className}`}>
-      <img src={nyantako} alt="にゃんタコ" width="56" height="56" />
+      {/* 足をCSSで揺らせるよう、画像ではなくSVGのまま埋め込む */}
+      <div className="nyantako" dangerouslySetInnerHTML={{ __html: nyantako }} />
       <div className="bubble">
         <h2>{title}</h2>
         {children}

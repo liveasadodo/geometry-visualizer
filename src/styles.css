@@ -70,7 +70,16 @@ button:disabled { color: var(--soft); background: transparent; cursor: default; 
 .answer strong { font-size: 1.7rem; line-height: 1.4; }
 /* にゃんタコのセリフ。しっぽは、枠線を2辺だけ引いた正方形を回したもの */
 .speech { --bubble: var(--paper); display: flex; align-items: flex-start; gap: 14px; }
-.speech img { flex: none; }
+.nyantako { flex: none; width: 56px; height: 56px; }
+.nyantako svg { display: block; }
+/* 足は、頭とのつけ根を中心に、1本ずつ遅れて揺れる */
+.leg { animation: sway 0.8s ease-in-out infinite alternate; }
+.leg1 { transform-origin: 165px 296px; }
+.leg2 { transform-origin: 180px 310px; animation-delay: -0.18s; }
+.leg3 { transform-origin: 212px 325px; animation-delay: -0.36s; }
+.leg4 { transform-origin: 240px 330px; animation-delay: -0.53s; }
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .leg { animation: none; } }
 .bubble { line-break: strict; position: relative; flex: 1; min-width: 0; padding: 0.5rem 0.9rem 0.6rem; background: var(--bubble); border: 2px solid var(--line); border-radius: 14px; }
 .bubble::before {
   content: ''; position: absolute; left: -8px; top: 20px; width: 13px; height: 13px;
@@ -190,7 +199,7 @@ svg text { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-w
 /* 狭い画面: にゃんタコを吹き出しの上、前の行の空いた右側に立たせ、文に幅を全部使わせる */
 @media (max-width: 599px), (max-height: 500px) {
   .speech { position: relative; margin-inline: -0.5rem; }
-  .speech img { position: absolute; right: 14px; top: -38px; width: 44px; height: 44px; pointer-events: none; }
+  .nyantako { position: absolute; right: 14px; top: -38px; width: 44px; height: 44px; pointer-events: none; }
   .bubble { padding: 0.1rem 0.5rem 0.2rem; line-height: 1.7; }
   .bubble::before { left: auto; right: 64px; top: -8px; border-width: 2px 0 0 2px; }
   .bubble .formula { margin-top: 0; }

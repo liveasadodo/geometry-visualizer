@@ -229,3 +229,14 @@ test('立体の向きを、なぞる・矢印キーで変えて戻せる(R4.4)',
   expect(await figure(page)).not.toBe(before);
   await expect(page.getByRole('button', { name: '解き方を見る' })).toBeVisible();
 });
+
+test('にゃんタコの足が揺れる。動きを減らす設定では止まる(R3.10、N5)', async ({ page }) => {
+  await open(page, 'a1');
+  await press(page, '解き方を見る');
+  const leg = page.locator('.step .leg1').first();
+  const pose = () => leg.evaluate((e) => getComputedStyle(e).transform);
+  const before = await pose();
+  await expect.poll(pose).not.toBe(before);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await pose()).toBe('none');
+});
